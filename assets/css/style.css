@@ -703,6 +703,7 @@ footer.foot {
    "Contact AtaraxiA on FetLife" via the title attribute. No email, no link, so the
    page source has nothing for crawlers to find. */
 .contact-ico {
+  position: relative;
   width: 40px;
   height: 40px;
   flex: none;
@@ -716,6 +717,32 @@ footer.foot {
   font-size: 20px;
   line-height: 1;
   cursor: default;
+}
+
+/* Custom instant tooltip (replaces the browser's slow native title tooltip):
+   appears immediately on hover, no delay */
+.contact-ico::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 0.3em 0.6em;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.05s;
+  transition-delay: 0s;
+  z-index: 40;
+}
+
+.contact-ico:hover::after {
+  opacity: 1;
 }
 
 body.theme-light .contact-ico {

@@ -15,10 +15,10 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   ↑ (oldest first) arrows; clicking re-sorts the table live and remembers the choice in a
   cookie (default: StoryDate, newest first). If a "last read" cookie exists, an
   [Open My last Read] link appears above the table.
-- **Contact** (footer's left slot, every page incl. the title page): plain non-link
-  text — no href, no email. Hovering it shows the browser tooltip "Contact AtaraxiA on
-  FetLife" (a `title` attribute), so the page source contains no email address or link
-  for crawlers to find at all. The RNcom
+- **Contact** (footer's left slot, every page incl. the title page): an envelope icon,
+  plain non-link — no href, no email. Hovering it instantly shows a custom tooltip
+  "Contact AtaraxiA on FetLife" (pure CSS, no delay; the page source contains no email
+  address or link for crawlers to find at all). The RNcom
   version number is hidden as invisible text (background-colored) in the extreme
   lower-left corner of every page — select it with the mouse to reveal it.
 - `/chapters/<yy>-<mmdd>-<slug>/` — **Journal pages** (the Reader; clean datestamp URLs,
@@ -99,5 +99,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.34`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.35`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
