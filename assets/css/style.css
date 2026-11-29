@@ -654,12 +654,6 @@ body.pager-off .pager {
   margin: 0.4em 0;
 }
 
-.settings-panel #fs-readout {
-  color: #f90;
-  font-size: 12px;
-  margin-left: 0.3em;
-}
-
 .settings-panel button {
   background: #111;
   color: #fff;
@@ -720,8 +714,13 @@ footer.foot {
 }
 
 /* Custom instant tooltip (replaces the browser's slow native title tooltip):
-   appears immediately on hover, no delay */
-.contact-ico::after {
+   appears immediately on hover, no delay. Shared by the footer contact icon
+   (.contact-ico.tip) and the Settings zoom-hint icon (.fs-tip). */
+.tip {
+  position: relative;
+}
+
+.tip::after {
   content: attr(data-tip);
   position: absolute;
   bottom: calc(100% + 8px);
@@ -741,8 +740,20 @@ footer.foot {
   z-index: 40;
 }
 
-.contact-ico:hover::after {
+.tip:hover::after {
   opacity: 1;
+}
+
+/* Zoom-hint icon in the Settings panel: orange ⓘ, its tooltip wraps inside the panel */
+.fs-tip {
+  color: #f90;
+  font-size: 12px;
+  cursor: help;
+}
+
+.settings-panel .tip::after {
+  white-space: normal;
+  width: 230px;
 }
 
 body.theme-light .contact-ico {

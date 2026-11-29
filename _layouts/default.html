@@ -45,15 +45,8 @@
 document.addEventListener("DOMContentLoaded", function () {
 (function () {
   // Settings live in localStorage (client-side only, no server needed).
-  var KEYS = { theme: "rncom_theme", fs: "rncom_fs", cols: "rncom_cols", font: "rncom_font", pager: "rncom_pager", width: "rncom_width" };
-  var DEFAULTS = { theme: "dark", fs: "12", cols: "1", font: "default", pager: "on", width: "standard" };
-  // Reader font size in pt, clamped to the 6..18pt range (old small/normal/large
-  // values fall back to the 12pt default)
-  function fsPt() {
-    var v = parseInt(get("fs"), 10);
-    if (isNaN(v)) v = 12;
-    return Math.max(6, Math.min(18, v));
-  }
+  var KEYS = { theme: "rncom_theme", cols: "rncom_cols", font: "rncom_font", pager: "rncom_pager", width: "rncom_width" };
+  var DEFAULTS = { theme: "dark", cols: "1", font: "default", pager: "on", width: "standard" };
   function get(k) {
     try { var v = localStorage.getItem(KEYS[k]); return v || DEFAULTS[k]; } catch (e) { return DEFAULTS[k]; }
   }
@@ -64,11 +57,6 @@ document.addEventListener("DOMContentLoaded", function () {
   function apply() {
     var b = document.body;
     b.classList.toggle("theme-light", get("theme") === "light");
-    var fsp = fsPt();
-    var art = document.querySelector("article.post");
-    if (art) art.style.fontSize = fsp + "pt";
-    var fro = document.getElementById("fs-readout");
-    if (fro) fro.textContent = fsp + "pt";
     b.classList.toggle("cols-2", get("cols") === "2");
     b.classList.toggle("font-dyslexic", get("font") === "dyslexic");
     b.classList.toggle("pager-off", get("pager") === "off");
@@ -92,12 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var btns = panel.querySelectorAll("button[data-set]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
-        var step = this.getAttribute("data-step");
-        if (step) {
-          set("fs", String(fsPt() + parseInt(step, 10)));
-        } else {
-          set(this.getAttribute("data-set"), this.getAttribute("data-val"));
-        }
+        set(this.getAttribute("data-set"), this.getAttribute("data-val"));
       });
     }
     var reset = document.getElementById("settings-reset");
@@ -133,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
 {% endunless %}
 <footer class="foot"><div class="foot-inner">
 <button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
-<span class="contact-ico" data-tip="Contact AtaraxiA on FetLife">&#9993;</span>
+<span class="contact-ico tip" data-tip="Contact AtaraxiA on FetLife">&#9993;</span>
 <span class="hint">Try your arrow keys.</span>
 <button type="button" id="set-hint" class="sethint">Explore--&gt;</button>
 <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
@@ -144,12 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" data-set="theme" data-val="dark">Dark</button>
     <button type="button" data-set="theme" data-val="light">Light</button>
   </p>
-  <p>Reader font size:
-    <button type="button" data-set="fs" data-step="-1" title="1pt smaller (min 6pt)">A&minus;</button>
-    <button type="button" data-set="fs" data-val="12" title="Reset to 12pt">A</button>
-    <button type="button" data-set="fs" data-step="1" title="1pt larger (max 18pt)">A+</button>
-    <span id="fs-readout"></span>
-  </p>
+  <p>Font size: use browser zoom <span class="tip fs-tip" data-tip="Ctrl-+ / Ctrl-- ; Mac: Cmd-+ / Cmd--">&#9432;</span></p>
   <p>Reader columns:
     <button type="button" data-set="cols" data-val="1">1</button>
     <button type="button" data-set="cols" data-val="2">2</button>
