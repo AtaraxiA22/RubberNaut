@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v05: front matter now also carries an 'images:' list with every extracted
+#   image in document order, so each PostPage can show a thumbnail strip whose thumbs
+#   jump to the matching image in the text. 'image:' stays as the first image (TOC thumb).
 # Rn_pubdocx v04: chapter URLs move to the clean datestamp scheme /chapters/yy-mmdd-slug/
 #   (if that slug is already taken by another post, the -hhmm time slot is appended).
 #   Optional sidecar files next to the .docx — '<name>.teaser.txt' (~20 words, used in the
@@ -28,7 +31,7 @@ import zipfile
 import datetime
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v04"
+APP_VERSION = "v05"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -262,6 +265,9 @@ def build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
     if image_files:
         first = image_files[next(iter(image_files))]
         fm.append("image: %s" % yaml_quote("/" + first[0]))
+        fm.append("images:")
+        for relpath, _name in image_files.values():
+            fm.append("  - %s" % yaml_quote("/" + relpath))
     if teaser:
         fm.append("teaser: %s" % yaml_quote(teaser))
     if synopsis:

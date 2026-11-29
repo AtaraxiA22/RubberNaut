@@ -9,8 +9,16 @@ layout: default
 {% endfor %}
 <article class="post" data-storydate="{{ page.storydate }}">
   <h1 class="site-h1">{{ site.title }}</h1>
-  {% if page.image %}
-  <p class="postimg"><img src="{{ page.image | relative_url }}" alt="{{ page.title }}"/></p>
+  {% assign imgs = page.images %}
+  {% unless imgs %}
+    {% if page.image %}{% assign imgs = page.image | split: "," %}{% endif %}
+  {% endunless %}
+  {% if imgs %}
+  <p class="thumbs">
+    {% for img in imgs %}
+    <a class="thumb tip" data-tip="Jump to this image in the story" href="#post-img-{{ forloop.index0 }}" title="Jump to this image"><img src="{{ img | relative_url }}" alt="{{ page.title }} - image {{ forloop.index }} of {{ imgs.size }}"/></a>
+    {% endfor %}
+  </p>
   {% endif %}
   <h2 class="post-h2">{{ page.storydate }} &ndash; {{ page.title }}</h2>
   <p class="meta">Posted here: {{ page.postdate }} UTC</p>
@@ -71,11 +79,24 @@ layout: default
   var sn = document.getElementById('scr-next');
   if (sp) sp.addEventListener('click', function () { scr(-1); });
   if (sn) sn.addEventListener('click', function () { scr(1); });
-  // Click any story image (top preview or in-text) to open it full-size in a new window
-  var imgs = document.querySelectorAll('article.post .body img, .postimg img');
+  // Click any story image in the text to open it full-size in a new window.
+  // Each in-text image also gets an id (post-img-0, ...) in document order,
+  // matching the front-matter image list the thumbnail strip points at.
+  var imgs = document.querySelectorAll('article.post .body img');
   for (var i = 0; i < imgs.length; i++) {
+    imgs[i].id = 'post-img-' + i;
     imgs[i].style.cursor = 'zoom-in';
     imgs[i].addEventListener('click', function () { window.open(this.src, '_blank'); });
+  }
+  // Thumbnail strip (top of the PostPage): clicking a thumb glides to that image
+  // in the text - horizontally in column mode, vertically in scroll mode.
+  var thumbs = document.querySelectorAll('.thumbs a.thumb');
+  for (var t = 0; t < thumbs.length; t++) {
+    thumbs[t].addEventListener('click', function (e) {
+      e.preventDefault();
+      var tgt = document.getElementById(this.getAttribute('href').substring(1));
+      if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
   }
   var art = document.querySelector('article.post');
   var sd = art ? art.getAttribute('data-storydate') : '';

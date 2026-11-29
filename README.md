@@ -24,11 +24,13 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   lower-left corner of every page — select it with the mouse to reveal it.
 - `/chapters/<yy>-<mmdd>-<slug>/` — **Journal pages** (the Reader; clean datestamp URLs,
   no query strings — old `/pages/<storydate>.html` URLs keep working via the redirect
-  stubs in `redirects/`). Each PostPage carries the site title as a real-text H1 above
-  the cover image (alt text repeats the chapter title), the chapter title as an H2, an
+  stubs in `redirects/`). Each PostPage carries the site title as a real-text H1, then a
+  strip of small thumbnails — one bookmark per image in the page (front matter `images:`;
+  `image:` keeps the first image for the TOC row): clicking a thumbnail glides to that
+  image in the text, and clicking an in-text image opens it full-size in a new window.
+  The chapter title is an H2, followed by an
   optional italic top-of-page synopsis (front matter `synopsis`), and an optional teaser
-  (front matter `teaser`) shown in the TOC and used as the page's meta description. The
-  first image is previewed at the top and again where it sits in the text; prev/next
+  (front matter `teaser`) shown in the TOC and used as the page's meta description. Prev/next
   story links live in the sticky header, and a circled **TOC** button sits in the
   footer just right of the ↑ button (same circle style; hover it for the instant
   "Table of Contents" tooltip — the header's [Table of Contents] link is always
@@ -81,9 +83,9 @@ Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pubdocx.v04.py
+## Adding pages: Rn_pubdocx.v05.py
 
-Run `python3 Rn_pubdocx.v04.py` (needs PySide6 and Pillow). The script is named
+Run `python3 Rn_pubdocx.v05.py` (needs PySide6 and Pillow). The script is named
 `Rn_pubdocx.vxx.py` — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt` and
 `<name>.synopsis.txt` — are written into the post's front matter as `teaser`/`synopsis`. It opens the
@@ -105,5 +107,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.45`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.46`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

@@ -503,13 +503,31 @@ body.theme-light .crline {
   color: #555;
 }
 
-/* Top preview of the page's first image (also shown in the body where placed) */
-.postimg img {
-  max-width: 100%;
-  max-height: 60vh;
-  height: auto;
+/* Top thumbnail strip: one small bookmark per image in the PostPage. Clicking a
+   thumb glides to that image in the text (handled in post.html JS); the thumbs
+   themselves are not zoom-openers, the in-text images are. */
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0.8em 0;
+}
+
+.thumbs .thumb img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
   display: block;
-  margin: 1em auto;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+
+.thumbs .thumb:hover img {
+  border-color: #f90;
+}
+
+body.theme-light .thumbs .thumb img {
+  border-color: #999;
 }
 
 /* Reader multi-column mode (Settings: 1–4 columns): fixed-height columns that
