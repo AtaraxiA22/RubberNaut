@@ -80,8 +80,6 @@ body.theme-light .subtitle,
 body.theme-light .copyright,
 body.theme-light footer.foot .ver,
 body.theme-light footer.foot .hint,
-body.theme-light footer.foot .sethint,
-body.theme-light footer.foot .foot-toc,
 body.theme-light .sortbtn {
   color: #555;
 }
@@ -116,6 +114,12 @@ body.theme-light .settings-btn {
 }
 
 body.theme-light .to-top {
+  background: #fff;
+  color: #000;
+  border-color: #999;
+}
+
+body.theme-light .foot-toc {
   background: #fff;
   color: #000;
   border-color: #999;
@@ -701,8 +705,8 @@ body.pager-off .pager {
 }
 
 /* Footer, aligned to the content column via .foot-inner (same max-width and
-   padding as .banner-inner). One flex row: [↑] [✉] … Try your arrow
-   keys. … Explore-->; the © line wraps to its own last row (nothing sits below
+   padding as .banner-inner). One flex row: [↑] [TOC] … Try your arrow keys. …
+   [✉ flush right]; the © line wraps to its own last row (nothing sits below
    it). The settings gear + panel live in the sticky header instead. */
 footer.foot {
   position: relative;
@@ -825,33 +829,28 @@ footer.foot .hint {
   color: #888;
 }
 
-/* Footer "Explore-->" (in the row, just left of the gear) */
-footer.foot .sethint {
+/* Footer "TOC" button: same 40px circle style as the to-top arrow, holding the
+   letters TOC. Hovering it instantly shows the tooltip "Table of Contents" */
+footer.foot .foot-toc {
+  width: 40px;
+  height: 40px;
   flex: none;
-  font-family: inherit;
-  font-size: 0.8em;
-  color: #888;
-  background: none;
-  border: 0;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #555;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
   cursor: pointer;
 }
 
-footer.foot .sethint:hover {
-  color: #f90;
-}
-
-/* Footer "TOC" link: sits just right of the to-top arrow. Compact label for small
-   screens; hovering instantly shows the tooltip spelling out "Table of Contents" */
-footer.foot .foot-toc {
-  flex: none;
-  font-size: 0.8em;
-  font-weight: bold;
-  color: #888;
-  text-decoration: none;
-}
-
 footer.foot .foot-toc:hover {
+  border-color: #f90;
   color: #f90;
 }
 
