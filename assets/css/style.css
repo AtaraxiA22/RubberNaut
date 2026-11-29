@@ -726,9 +726,10 @@ footer.foot {
 }
 
 /* Footer contact icon: an envelope glyph in the same circle style as the ↑ and ⚙
-   buttons, but a plain non-link (no href) — hovering it shows the browser tooltip
-   "Contact AtaraxiA on FetLife" via the title attribute. No email, no link, so the
-   page source has nothing for crawlers to find. */
+   buttons. It is a real link to AtaraxiA's FetLife profile (opens in a new tab), so
+   visitors with a FetLife account can send a private message directly. Hovering it
+   instantly shows the custom tooltip "Contact AtaraxiA on FetLife". No email address
+   appears anywhere in the page source, so crawlers find nothing to harvest. */
 .contact-ico {
   position: relative;
   width: 40px;
@@ -743,7 +744,8 @@ footer.foot {
   color: #fff;
   font-size: 20px;
   line-height: 1;
-  cursor: default;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 /* Custom instant tooltip (replaces the browser's slow native title tooltip):
@@ -793,6 +795,12 @@ body.theme-light .contact-ico {
   background: #fff;
   color: #000;
   border-color: #999;
+}
+
+.contact-ico:hover,
+body.theme-light .contact-ico:hover {
+  border-color: #f90;
+  color: #f90;
 }
 
 /* Hidden version number: extreme lower-left corner, colored exactly like the
