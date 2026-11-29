@@ -21,10 +21,17 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   to him; after sending, the reader is forwarded to `/thanks.html`. The footer's left slot
   links here; the RNcom version number is hidden as invisible text (background-colored)
   in the extreme lower-left corner of every page — select it with the mouse to reveal it.
-- `/pages/<storydate>.html` — **Journal pages** (the Reader): the first image is previewed
-  at the top and again where it sits in the text; prev/next story pager top and bottom;
-  [Table of contents] links top and bottom. Each visit stores the page's StoryDate (and
-  scroll position) in cookies, which is what powers [Open My last Read].
+- `/chapters/<yy>-<mmdd>-<slug>/` — **Journal pages** (the Reader; clean datestamp URLs,
+  no query strings — old `/pages/<storydate>.html` URLs keep working via the redirect
+  stubs in `redirects/`). Each PostPage carries the site title as a real-text H1 above
+  the cover image (alt text repeats the chapter title), the chapter title as an H2, an
+  optional italic top-of-page synopsis (front matter `synopsis`), and an optional teaser
+  (front matter `teaser`) shown in the TOC and used as the page's meta description. The
+  first image is previewed at the top and again where it sits in the text; prev/next
+  story pager top and bottom; [Table of contents] links top and bottom. Each visit
+  stores the page's StoryDate (and scroll position) in cookies, which is what powers
+  [Open My last Read]. The title page carries an "Adult Content" label and the site
+  metadata includes adult rating tags.
 - **Every page except the title page** has a sticky header (logo + site title + [Table of
   Contents] link at 12pt, always visible) and a ⚙ **Settings** button at the lower right
   (stored in localStorage): Light/Dark theme, reader font size (A−/A/A+), 1 or 2 columns
@@ -58,18 +65,22 @@ slot (`.ss`) is chopped off. The front matter carries the machine fields:
     storydate: "yyyy.mmdd-hhmm"          # the StoryDate (from the filename stamp)
     postdate: "yyyy.mmdd-hhmm"           # the PostDate, UTC, when the page was published
     image: "/resources/Rn+yyyy.mmdd-hhmm.jpg"
-    permalink: /pages/yyyy.mmdd-hhmm.html
+    teaser: "~20 words; shown in the TOC and used as the page meta description"   # optional
+    synopsis: |                                                                # optional
+      ~1000-character italic top-of-page blurb ...
+    permalink: /chapters/yy-mmdd-slug/   # clean datestamp URL, e.g. /chapters/16-0104-the-hahnestery/
     ---
 
 Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pubdocx.v03.py
+## Adding pages: Rn_pubdocx.v04.py
 
-Run `python3 Rn_pubdocx.v03.py` (needs PySide6 and Pillow). The script is named
+Run `python3 Rn_pubdocx.v04.py` (needs PySide6 and Pillow). The script is named
 `Rn_pubdocx.vxx.py` — every new iteration increments the version number (if in doubt,
-increment it). It opens the
+increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt` and
+`<name>.synopsis.txt` — are written into the post's front matter as `teaser`/`synopsis`. It opens the
 system file picker; select one or more `.docx` files (batch or single, any order).
 Each filename must be `Rn+yyyy.mmdd-hhmm - Title.docx` — files that don't match are
 reported and skipped. For each valid file the script:
@@ -88,5 +99,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.27`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.28`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

@@ -1,7 +1,8 @@
 # AGENTS.md — Working Notes for AI Agents on RubberNaut
 
 **Terminology (user-set @26.1125):** a "PostPage" = one individual story page
-(`/pages/<storydate>.html`). "Web page" = whatever the browser shows. Use
+(`/chapters/<yy>-<mmdd>-<slug>/`; old `/pages/<storydate>.html` URLs redirect to the new
+ones). "Web page" = whatever the browser shows. Use
 "PostPage" for stories; remind Jack of this if he slips back to "page of text".
 
 This file is read at the start of every session. Keep it short and durable. Sessions
@@ -46,7 +47,7 @@ important things to the repo.
   shown to visitors; visitors see `yyyy.mmdd-hhmm - Page Title`. Any old seconds part
   (like `-1430.05`) is chopped off. The Table of Contents page builds itself from
   these files on every site build — no manual editing of the TOC.
-- New pages are added with the publisher script `Rn_pubdocx.v03.py` (repo root, current
+- New pages are added with the publisher script `Rn_pubdocx.v04.py` (repo root, current
   version), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pubdocx.vxx.py`; EVERY new iteration increments the version number in both the

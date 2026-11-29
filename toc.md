@@ -28,7 +28,7 @@ permalink: /toc.html
   <td class="col-thumb">{% if post.image %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ post.image | relative_url }}" alt="{{ post.title }}"/></a>{% endif %}</td>
   <td class="col-story">{{ post.storydate }}</td>
   <td class="col-pub">{{ post.postdate }}</td>
-  <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a></td>
+  <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a>{% if post.teaser %}<div class="teaser">{{ post.teaser }}</div>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

@@ -442,6 +442,65 @@ article.post .toclink {
   font-size: 0.9em;
 }
 
+/* Chapter-page SEO headings: H1 = site title as real text above the cover image,
+   H2 = chapter title; the cover image's alt text repeats the chapter title */
+article.post .site-h1 {
+  font-size: 1.5em;
+  margin: 0.3em 0;
+}
+
+article.post h2.post-h2 {
+  font-size: 1.25em;
+  margin: 0.2em 0;
+}
+
+/* Top-of-page italic synopsis blurb (front matter 'synopsis') */
+.synopsis {
+  font-style: italic;
+  border-left: 3px solid #f90;
+  padding: 0.2em 0 0.2em 1em;
+  margin: 0.8em 0;
+  color: #ccc;
+}
+
+body.theme-light .synopsis {
+  color: #333;
+}
+
+/* TOC teaser line under each title (front matter 'teaser'; also the page meta description) */
+.teaser {
+  font-size: 0.85em;
+  color: #888;
+  margin-top: 0.2em;
+}
+
+body.theme-light .teaser {
+  color: #555;
+}
+
+/* Adult-content label (title page) */
+.adult-label {
+  display: inline-block;
+  border: 2px solid #f90;
+  color: #f90;
+  border-radius: 4px;
+  padding: 0.2em 0.8em;
+  font-weight: bold;
+  margin: 0.6em 0;
+}
+
+/* Footer copyright line (second row of the footer) */
+.crline {
+  text-align: center;
+  font-size: 0.8em;
+  color: #888;
+  margin: 0.3em 0 0;
+}
+
+body.theme-light .crline {
+  color: #555;
+}
+
 /* Top preview of the page's first image (also shown in the body where placed) */
 .postimg img {
   max-width: 100%;

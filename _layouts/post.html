@@ -8,10 +8,14 @@ layout: default
   {% if p.storydate == page.storydate %}{% assign seen = true %}{% else %}{% assign prev_url = p.url %}{% assign prev_sd = p.storydate %}{% endif %}
 {% endfor %}
 <article class="post" data-storydate="{{ page.storydate }}">
-  <h1>{{ page.storydate }} &ndash; {{ page.title }}</h1>
-  <p class="meta">posted {{ page.postdate }} UTC</p>
+  <h1 class="site-h1">{{ site.title }}</h1>
   {% if page.image %}
   <p class="postimg"><img src="{{ page.image | relative_url }}" alt="{{ page.title }}"/></p>
+  {% endif %}
+  <h2 class="post-h2">{{ page.storydate }} &ndash; {{ page.title }}</h2>
+  <p class="meta">posted {{ page.postdate }} UTC</p>
+  {% if page.synopsis %}
+  <blockquote class="synopsis">{{ page.synopsis }}</blockquote>
   {% endif %}
   <p class="screenpager">
     <button type="button" id="scr-prev" title="Previous screen of text">&larr;</button>

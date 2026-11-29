@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v04: chapter URLs move to the clean datestamp scheme /chapters/yy-mmdd-slug/
+#   (if that slug is already taken by another post, the -hhmm time slot is appended).
+#   Optional sidecar files next to the .docx — '<name>.teaser.txt' (~20 words, used in the
+#   TOC and as the page meta description) and '<name>.synopsis.txt' (~1000-char italic
+#   top-of-page blurb) — become the post's 'teaser' and 'synopsis' front-matter fields.
 # Rn_pubdocx v03: extracted images are now auto-optimized for the web (photos become JPEG
 #   quality 85, max side 1600px; PNG kept only when the image has transparency). Needs Pillow;
 #   without it, images are stored unchanged.
@@ -23,7 +28,7 @@ import zipfile
 import datetime
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v03"
+APP_VERSION = "v04"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -82,6 +87,53 @@ def yaml_quote(s):
 
 def fname_safe(title):
     return re.sub(r'[\\/:*?"<>|]', "-", title).strip()
+
+
+def slugify(title):
+    """URL slug from a chapter title: lowercase, non-alphanumerics become dashes."""
+    s = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    return s or "chapter"
+
+
+def chapter_permalink(stamp, title, taken=()):
+    """Clean chapter URL: /chapters/yy-mmdd-slug/ (trailing slash serves as a clean URL,
+    no query string). If the slug is already taken, append the -hhmm time slot."""
+    dt = stamp_to_dt(stamp)
+    slug = slugify(title)
+    url = "/chapters/%02d-%02d%02d-%s/" % (dt.year % 100, dt.month, dt.day, slug)
+    if url in taken:
+        url = "/chapters/%02d-%02d%02d-%s-%02d%02d/" % (dt.year % 100, dt.month, dt.day, slug, dt.hour, dt.minute)
+    return url
+
+
+def existing_permalinks(site_root):
+    """Permalinks already used by posts in <site_root>/_journal/ (for collision handling)."""
+    taken = set()
+    jdir = os.path.join(site_root, "_journal")
+    if os.path.isdir(jdir):
+        for fn in sorted(os.listdir(jdir)):
+            if not fn.endswith(".md"):
+                continue
+            try:
+                with open(os.path.join(jdir, fn), encoding="utf-8") as f:
+                    for line in f:
+                        if line.startswith("permalink:"):
+                            taken.add(line.split(":", 1)[1].strip())
+                            break
+            except OSError:
+                pass
+    return taken
+
+
+def read_sidecar(docx_path, kind):
+    """Optional sidecar text next to the .docx: '<name>.teaser.txt' / '<name>.synopsis.txt'.
+    Returns the stripped text, or None if the sidecar does not exist."""
+    base = re.sub(r"\.docx$", "", docx_path, flags=re.IGNORECASE)
+    p = base + "." + kind + ".txt"
+    if os.path.isfile(p):
+        with open(p, encoding="utf-8") as f:
+            return f.read().strip()
+    return None
 
 
 def _local(tag):
@@ -183,7 +235,8 @@ def liquid_guard(text):
     return text
 
 
-def build_post_md(sni, stamp, title, blocks, images, site_root, postdate):
+def build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
+                  teaser=None, synopsis=None, permalink=None):
     """Render the _journal/*.md content. Returns (post_text, image_files) where image_files
     maps rid -> (relpath_from_site_root, filename)."""
     image_files = {}
@@ -204,22 +257,20 @@ def build_post_md(sni, stamp, title, blocks, images, site_root, postdate):
     body = "\n\n".join(lines)
     dt = stamp_to_dt(stamp)
     date_line = dt.strftime("%Y-%m-%d %H:%M:%S +0000")
-    image_line = ""
+    fm = ["---", "layout: post", "title: %s" % yaml_quote(title), "date: %s" % date_line,
+          "storydate: %s" % yaml_quote(stamp), "postdate: %s" % yaml_quote(postdate)]
     if image_files:
         first = image_files[next(iter(image_files))]
-        image_line = "image: %s\n" % yaml_quote("/" + first[0])
-    fm = (
-        "---\n"
-        "layout: post\n"
-        "title: %s\n" % yaml_quote(title) +
-        "date: %s\n" % date_line +
-        "storydate: %s\n" % yaml_quote(stamp) +
-        "postdate: %s\n" % yaml_quote(postdate) +
-        image_line +
-        "permalink: /pages/%s.html\n" % stamp +
-        "---\n"
-    )
-    return fm + "\n" + body + "\n", image_files
+        fm.append("image: %s" % yaml_quote("/" + first[0]))
+    if teaser:
+        fm.append("teaser: %s" % yaml_quote(teaser))
+    if synopsis:
+        fm.append("synopsis: |")
+        for ln in synopsis.splitlines():
+            fm.append("  " + ln)
+    fm.append("permalink: %s" % (permalink or chapter_permalink(stamp, title)))
+    fm.append("---")
+    return "\n".join(fm) + "\n\n" + body + "\n", image_files
 
 
 try:
@@ -264,7 +315,11 @@ def publish(docx_path, site_root, postdate=None):
     blocks, images = docx_to_markdown(docx_path)
     images = {rid: optimize_image(e, d) for rid, (e, d) in images.items()}
     postdate = postdate or utc_postdate()
-    post_text, image_files = build_post_md(sni, stamp, title, blocks, images, site_root, postdate)
+    teaser = read_sidecar(docx_path, "teaser")
+    synopsis = read_sidecar(docx_path, "synopsis")
+    permalink = chapter_permalink(stamp, title, taken=existing_permalinks(site_root))
+    post_text, image_files = build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
+                                           teaser=teaser, synopsis=synopsis, permalink=permalink)
     posts_dir = os.path.join(site_root, "_journal")
     res_dir = os.path.join(site_root, "resources")
     os.makedirs(posts_dir, exist_ok=True)

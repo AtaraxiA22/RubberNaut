@@ -11,6 +11,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="{% if page.teaser %}{{ page.teaser | escape }}{% else %}{{ site.description | escape }}{% endif %}"/>
+<meta name="rating" content="adult"/>
+<meta name="rating" content="RTA-5042-1996-1400-1577-RTA"/>
 <title>{% if page.title %}{{ page.title }} &mdash; {% endif %}{{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}"/>
 </head>
@@ -139,11 +142,13 @@
   if (setHint && btn && panel) {
     setHint.addEventListener("click", function () { panel.hidden = false; });
   }
+  // © year = real-world year at render time (rolls to 2027 on Jan 1 automatically)
+  document.querySelectorAll(".cy").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   apply();
 })();
 </script>
 {% endunless %}
-<footer class="foot"><div class="foot-inner"><a class="ver" href="{{ '/contact.html' | relative_url }}">Contact Author</a><span class="hint">Try your arrow keys.</span><button type="button" id="set-hint" class="sethint">Explore your settings--&gt;</button></div></footer>
+<footer class="foot"><div class="foot-inner"><a class="ver" href="{{ '/contact.html' | relative_url }}">Contact Author</a><span class="hint">Try your arrow keys.</span><button type="button" id="set-hint" class="sethint">Explore your settings--&gt;</button><p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p></div></footer>
 <span class="ver-hidden" title="site version">{{ site.rncom_version }}</span>
 </body>
 </html>
