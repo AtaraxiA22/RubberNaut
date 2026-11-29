@@ -32,13 +32,19 @@ important things to the repo.
   telling colors apart (for example the orange PostDate text on the site).
 - The author signature is always "AtaraxiA" — never "Ataraxia". Never "correct" this
   spelling anywhere: file headers, copyright lines, page text.
+- Jack works on big screens (three monitors, 2560×1440) on Linux, almost never uses a
+  phone, and has had no macOS experience since 1984 — he "thinks like a big-screen
+  Linux guy". **Standing rule (user-set @26.1129): on EVERY design decision, the agent
+  must also advocate for the small-screen (phone) users, the Windows users, and the
+  macOS users** — before recommending anything, state briefly what each of those
+  readers would experience (layout, fonts, clicks vs taps, browser quirks).
 
 ## The site (short version — full details in README.md)
 
 - RubberNaut is a static Jekyll site on GitHub Pages with the custom domain
   rubbernaut.com. There is no server and no login. Commit and push, and the site
   rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.00).
+- Site version: the `rncom_version` setting in the site config (currently v03.36).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
