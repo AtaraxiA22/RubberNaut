@@ -29,11 +29,11 @@ layout: default
   // Keyboard paging: in 2-column reader mode, left/right arrows page the screens
   // of this PostPage and up/down do nothing special; in single-column scroll
   // mode, up/down scroll one full screen and left/right go to the prev/next PostPage.
-  var PREV_URL = "{{ prev_url | relative_url }}";
-  var NEXT_URL = "{{ next_url | relative_url }}";
+  var PREV_URL = {% if prev_url != "" %}"{{ prev_url | relative_url }}"{% else %}""{% endif %};
+  var NEXT_URL = {% if next_url != "" %}"{{ next_url | relative_url }}"{% else %}""{% endif %};
   document.addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-    var twoCol = /(^|\\s)cols-[234](\\s|$)/.test(document.body.className) && !document.body.classList.contains('pager-off');
+    var twoCol = (document.body.classList.contains('cols-2') || document.body.classList.contains('cols-3') || document.body.classList.contains('cols-4')) && !document.body.classList.contains('pager-off');
     if (twoCol && e.key === 'ArrowLeft') { scr(-1); e.preventDefault(); }
     else if (twoCol && e.key === 'ArrowRight') { scr(1); e.preventDefault(); }
     else if (!twoCol && e.key === 'ArrowUp') { window.scrollBy({ top: -Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
