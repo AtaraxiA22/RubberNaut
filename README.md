@@ -43,7 +43,8 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   Contents] link at 12pt, always visible) and a ⚙ **Settings** button in the sticky header, flush right of the title line (always visible in both scroll and paging modes)
   (stored in localStorage): Light/Dark theme, fixed 12pt reader text (Settings notes to
   use browser zoom, with an instant tooltip showing the keys), 1–4 columns
-  in the reader (screens under 700px always get 1 column), Standard (Verdana) or OpenDyslexic font, width (arrow-symbol buttons:
+  in the reader (screens under 700px always get 1 column; in column mode, in-text
+  images are height-capped so they stay inline inside one column), Standard (Verdana) or OpenDyslexic font, width (arrow-symbol buttons:
   narrow 60ch / standard 80ch / wide 100ch), Prev/Next paging vs scroll only, and a
   Reset-to-defaults button. TOC links are not underlined (underline on hover) and each row's thumbnail
   opens the PostPage. PostPages page between stories with the ← / → keyboard arrow keys,
@@ -107,5 +108,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.46`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.47`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

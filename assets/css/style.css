@@ -596,6 +596,24 @@ body.pager-off .screenpager {
   }
 }
 
+/* In multi-column paging mode (screens wider than 700px, paging on) the columns
+   are fixed-height (65vh), so an in-text image must fit inside ONE column to stay
+   inline: cap its height. Without this, a full-column-width image in 2-column mode
+   (the widest columns) can be taller than the column, and the browser then straddles
+   it across the column gap instead of placing it inside a column. Scroll-only mode
+   (pager-off) and phones (<=700px, always 1 column) keep full-size images. */
+@media (min-width: 701px) {
+  body.cols-2:not(.pager-off) article.post .body img,
+  body.cols-3:not(.pager-off) article.post .body img,
+  body.cols-4:not(.pager-off) article.post .body img {
+    max-width: 100%;
+    max-height: 62vh;
+    width: auto;
+    height: auto;
+    break-inside: avoid;
+  }
+}
+
 article.post .body img {
   max-width: 100%;
   height: auto;
