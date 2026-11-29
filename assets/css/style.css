@@ -610,7 +610,6 @@ body.pager-off .screenpager {
     max-height: 62vh;
     width: auto;
     height: auto;
-    break-inside: avoid;
   }
 }
 

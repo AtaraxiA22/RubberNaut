@@ -90,12 +90,23 @@ layout: default
   }
   // Thumbnail strip (top of the PostPage): clicking a thumb glides to that image
   // in the text - horizontally in column mode, vertically in scroll mode.
+  // inline:'start' aligns the image's column flush left (whole columns visible,
+  // same as the screen pager); 'center' would slide the first column half off
+  // the left edge and make both visible columns look cut off.
   var thumbs = document.querySelectorAll('.thumbs a.thumb');
   for (var t = 0; t < thumbs.length; t++) {
     thumbs[t].addEventListener('click', function (e) {
       e.preventDefault();
       var tgt = document.getElementById(this.getAttribute('href').substring(1));
-      if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (!tgt) return;
+      tgt.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      // keep the arrow-key pager in sync with the jumped-to column
+      var step = colStep();
+      if (step && body) {
+        var x = 0, el = tgt;
+        while (el && el !== body) { x += el.offsetLeft; el = el.offsetParent; }
+        curIdx = Math.max(0, Math.round(x / step));
+      }
     });
   }
   var art = document.querySelector('article.post');
