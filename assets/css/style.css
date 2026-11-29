@@ -420,14 +420,8 @@ article.post {
   padding: 1em;
 }
 
-/* Reader font size (Settings) */
-body.fs-small article.post {
-  font-size: 14px;
-}
-
-body.fs-large article.post {
-  font-size: 19px;
-}
+/* Reader font size (Settings): the panel's A−/A/A+ steppers set article.post's
+   font-size inline in pt (6–18pt range), so no per-step classes are needed here. */
 
 article.post h1 {
   font-size: 1.4em;
@@ -647,7 +641,7 @@ body.pager-off .pager {
   right: 0;
   bottom: calc(100% + 10px);
   z-index: 30;
-  width: 240px;
+  width: 252px;
   border: 1px solid #555;
   background: #000;
   color: #fff;
@@ -658,6 +652,12 @@ body.pager-off .pager {
 
 .settings-panel p {
   margin: 0.4em 0;
+}
+
+.settings-panel #fs-readout {
+  color: #f90;
+  font-size: 12px;
+  margin-left: 0.3em;
 }
 
 .settings-panel button {

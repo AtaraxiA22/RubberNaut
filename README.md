@@ -34,10 +34,11 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   metadata includes adult rating tags.
 - **Every page except the title page** has a sticky header (logo + site title + [Table of
   Contents] link at 12pt, always visible) and a ⚙ **Settings** button at the lower right
-  (stored in localStorage): Light/Dark theme, reader font size (A−/A/A+), 1 or 2 columns
-  in the reader, Standard (Verdana) or OpenDyslexic font, content width (Narrow 60ch /
-  Standard 80ch / Wide 100ch), Prev/Next paging vs scroll only, and a Reset-to-defaults
-  button. TOC links are not underlined (underline on hover) and each row's thumbnail
+  (stored in localStorage): Light/Dark theme, reader font size (A−/A+ step 1pt through
+  6–18pt, A resets to 12pt, current size shown), 1 or 2 columns
+  in the reader, Standard (Verdana) or OpenDyslexic font, width (arrow-symbol buttons:
+  narrow 60ch / standard 80ch / wide 100ch), Prev/Next paging vs scroll only, and a
+  Reset-to-defaults button. TOC links are not underlined (underline on hover) and each row's thumbnail
   opens the PostPage. PostPages page between stories with the ← / → keyboard arrow keys,
   and in 2-column reader mode the on-screen ← / → buttons page one screen of text at a
   time. The title page scales its logo to fit the browser window.
@@ -99,5 +100,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.35`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.36`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
