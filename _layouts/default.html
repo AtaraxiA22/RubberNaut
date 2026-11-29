@@ -110,13 +110,17 @@
   }
   // © year = real-world year at render time (rolls to 2027 on Jan 1 automatically)
   document.querySelectorAll(".cy").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // Contact link: assemble the mailto at view time from fragments, so the raw page
+  // source never contains a contiguous email address (light obfuscation for crawlers)
+  var cl = document.getElementById("contact-link");
+  if (cl) cl.href = "mai" + "lto:" + "atar" + "axia" + "@" + "rubber" + "naut" + ".com";
   apply();
 })();
 </script>
 {% endunless %}
 <footer class="foot"><div class="foot-inner">
 <button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
-<a class="ver" href="{{ '/contact.html' | relative_url }}">Contact Author</a>
+<a class="ver" id="contact-link" href="#">Contact</a>
 <span class="hint">Try your arrow keys.</span>
 <button type="button" id="set-hint" class="sethint">Explore your settings--&gt;</button>
 <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>

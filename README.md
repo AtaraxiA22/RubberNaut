@@ -15,12 +15,13 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   ↑ (oldest first) arrows; clicking re-sorts the table live and remembers the choice in a
   cookie (default: StoryDate, newest first). If a "last read" cookie exists, an
   [Open My last Read] link appears above the table.
-- `/contact.html` — **Contact Author** page: a small form (name / email / message) that
-  posts to a Formspree endpoint, so readers can message AtaraxiA without his email address
-  ever appearing on the site. Submissions land in the Formspree dashboard and are emailed
-  to him; after sending, the reader is forwarded to `/thanks.html`. The footer's left slot
-  links here; the RNcom version number is hidden as invisible text (background-colored)
-  in the extreme lower-left corner of every page — select it with the mouse to reveal it.
+- **Contact** (footer's left slot, every page incl. the title page): an obfuscated
+  `mailto:` link to the author. The address is assembled by JavaScript at view time from
+  fragments, so the raw page source never contains a contiguous email address — casual
+  crawlers find nothing; only the reader's own mail program ever sees the full address
+  (in the To: field after they click). No third-party service is involved. The RNcom
+  version number is hidden as invisible text (background-colored) in the extreme
+  lower-left corner of every page — select it with the mouse to reveal it.
 - `/chapters/<yy>-<mmdd>-<slug>/` — **Journal pages** (the Reader; clean datestamp URLs,
   no query strings — old `/pages/<storydate>.html` URLs keep working via the redirect
   stubs in `redirects/`). Each PostPage carries the site title as a real-text H1 above
@@ -99,5 +100,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.31`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.32`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

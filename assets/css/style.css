@@ -623,7 +623,7 @@ body.pager-off .pager {
   color: #f90;
 }
 
-/* Back-to-top button: inline in the footer row, just left of "Contact Author" */
+/* Back-to-top button: inline in the footer row, just left of "Contact" */
 .to-top {
   width: 40px;
   height: 40px;
@@ -677,7 +677,7 @@ body.pager-off .pager {
 }
 
 /* Footer, aligned to the content column via .foot-inner (same max-width and
-   padding as .banner-inner). One flex row: [↑] Contact Author … Try your arrow
+   padding as .banner-inner). One flex row: [↑] Contact … Try your arrow
    keys. … Explore your settings--> [⚙]; the © line wraps to its own last row
    (nothing sits below it); the settings panel pops up above the footer. */
 footer.foot {
@@ -729,55 +729,6 @@ body.theme-light footer.foot .ver:hover {
 
 body.theme-light .ver-hidden {
   color: #fff; /* same as the light background */
-}
-
-/* Contact form (Formspree) on /contact.html */
-.contact-form {
-  max-width: 60ch;
-}
-
-.contact-form label {
-  font-size: 0.95em;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  margin-top: 0.3em;
-  padding: 0.4em 0.5em;
-  background: #111;
-  color: #fff;
-  border: 1px solid #555;
-  border-radius: 4px;
-  font: inherit;
-}
-
-.contact-form button {
-  background: #111;
-  color: #fff;
-  border: 1px solid #555;
-  border-radius: 4px;
-  padding: 0.4em 1.2em;
-  font: inherit;
-  cursor: pointer;
-}
-
-.contact-form button:hover {
-  border-color: #f90;
-  color: #f90;
-}
-
-body.theme-light .contact-form input,
-body.theme-light .contact-form textarea {
-  background: #fff;
-  color: #000;
-  border-color: #999;
-}
-
-body.theme-light .contact-form button {
-  background: #eee;
-  color: #000;
-  border-color: #999;
 }
 
 footer.foot .hint {
