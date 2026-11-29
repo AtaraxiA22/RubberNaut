@@ -677,7 +677,7 @@ body.pager-off .pager {
 }
 
 /* Footer, aligned to the content column via .foot-inner (same max-width and
-   padding as .banner-inner). One flex row: [↑] Contact … Try your arrow
+   padding as .banner-inner). One flex row: [↑] [✉] … Try your arrow
    keys. … Explore--> [⚙]; the © line wraps to its own last row
    (nothing sits below it); the settings panel pops up above the footer. */
 footer.foot {
@@ -698,19 +698,30 @@ footer.foot {
   gap: 0.5em;
 }
 
-footer.foot .ver {
-  font-size: 0.8em;
-  color: #888;
-  text-decoration: none;
+/* Footer contact icon: an envelope glyph in the same circle style as the ↑ and ⚙
+   buttons, but a plain non-link (no href) — hovering it shows the browser tooltip
+   "Contact AtaraxiA on FetLife" via the title attribute. No email, no link, so the
+   page source has nothing for crawlers to find. */
+.contact-ico {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #555;
+  background: #000;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: default;
 }
 
-footer.foot .ver:hover {
-  color: #f90;
-  text-decoration: underline;
-}
-
-body.theme-light footer.foot .ver:hover {
-  color: #f90;
+body.theme-light .contact-ico {
+  background: #fff;
+  color: #000;
+  border-color: #999;
 }
 
 /* Hidden version number: extreme lower-left corner, colored exactly like the
