@@ -604,7 +604,7 @@ body.pager-off .pager {
   display: none;
 }
 
-/* Settings gear: inline in the footer row, just right of "Explore your settings-->" */
+/* Settings gear: inline in the footer row, just right of "Explore-->" */
 .settings-btn {
   width: 40px;
   height: 40px;
@@ -678,7 +678,7 @@ body.pager-off .pager {
 
 /* Footer, aligned to the content column via .foot-inner (same max-width and
    padding as .banner-inner). One flex row: [↑] Contact … Try your arrow
-   keys. … Explore your settings--> [⚙]; the © line wraps to its own last row
+   keys. … Explore--> [⚙]; the © line wraps to its own last row
    (nothing sits below it); the settings panel pops up above the footer. */
 footer.foot {
   position: relative;
@@ -738,7 +738,7 @@ footer.foot .hint {
   color: #888;
 }
 
-/* Footer "Explore your settings-->" (in the row, just left of the gear) */
+/* Footer "Explore-->" (in the row, just left of the gear) */
 footer.foot .sethint {
   flex: none;
   font-family: inherit;

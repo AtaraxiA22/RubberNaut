@@ -42,6 +42,7 @@
 </main>
 {% unless page.layout == 'title' %}
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 (function () {
   // Settings live in localStorage (client-side only, no server needed).
   var KEYS = { theme: "rncom_theme", fs: "rncom_fs", cols: "rncom_cols", font: "rncom_font", pager: "rncom_pager", width: "rncom_width" };
@@ -103,7 +104,7 @@
       document.dispatchEvent(new CustomEvent("rncom-reset-scroll"));
     });
   }
-  // Footer "Explore your settings-->" text: opens the Settings panel.
+  // Footer "Explore-->" text: opens the Settings panel.
   var setHint = document.getElementById("set-hint");
   if (setHint && btn && panel) {
     setHint.addEventListener("click", function () { panel.hidden = false; });
@@ -116,13 +117,14 @@
   if (cl) cl.href = "mai" + "lto:" + "atar" + "axia" + "@" + "rubber" + "naut" + ".com";
   apply();
 })();
+});
 </script>
 {% endunless %}
 <footer class="foot"><div class="foot-inner">
 <button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
 <a class="ver" id="contact-link" href="#">Contact</a>
 <span class="hint">Try your arrow keys.</span>
-<button type="button" id="set-hint" class="sethint">Explore your settings--&gt;</button>
+<button type="button" id="set-hint" class="sethint">Explore--&gt;</button>
 <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
 <p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p>
 <div id="settings-panel" class="settings-panel" hidden>
