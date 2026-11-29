@@ -8,7 +8,7 @@ layout: default
   {% if p.storydate == page.storydate %}{% assign seen = true %}{% else %}{% assign prev_url = p.url %}{% assign prev_sd = p.storydate %}{% endif %}
 {% endfor %}
 <article class="post" data-storydate="{{ page.storydate }}">
-  <h1 class="site-h1">{{ site.title }}</h1>
+  <h1 class="site-h1 vh">{{ site.title }}</h1>
   {% assign imgs = page.images %}
   {% unless imgs %}
     {% if page.image %}{% assign imgs = page.image | split: "," %}{% endif %}
@@ -20,7 +20,7 @@ layout: default
     {% endfor %}
   </p>
   {% endif %}
-  <h2 class="post-h2">{{ page.storydate }} &ndash; {{ page.title }}</h2>
+  <h2 class="post-h2 vh">{{ page.storydate }} &ndash; {{ page.title }}</h2>
   <p class="meta">Posted here: {{ page.postdate }} UTC</p>
   {% if page.synopsis %}
   <blockquote class="synopsis">{{ page.synopsis }}</blockquote>

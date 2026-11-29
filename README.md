@@ -24,11 +24,14 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   lower-left corner of every page — select it with the mouse to reveal it.
 - `/chapters/<yy>-<mmdd>-<slug>/` — **Journal pages** (the Reader; clean datestamp URLs,
   no query strings — old `/pages/<storydate>.html` URLs keep working via the redirect
-  stubs in `redirects/`). Each PostPage carries the site title as a real-text H1, then a
-  strip of small thumbnails — one bookmark per image in the page (front matter `images:`;
-  `image:` keeps the first image for the TOC row): clicking a thumbnail glides to that
-  image in the text, and clicking an in-text image opens it full-size in a new window.
-  The chapter title is an H2, followed by an
+  stubs in `redirects/`). Each PostPage carries the site title as an H1 and the
+  storydate + chapter title as an H2, both visually hidden in the text area (they
+  repeat the sticky header; they stay in the page for search engines/screen readers,
+  and the chapter title also appears at the top of the story text from the .docx).
+  Below them: a strip of small thumbnails — one bookmark per image in the page
+  (front matter `images:`; `image:` keeps the first image for the TOC row): clicking
+  a thumbnail glides to that image in the text, and clicking an in-text image opens
+  it full-size in a new window. Then an
   optional italic top-of-page synopsis (front matter `synopsis`), and an optional teaser
   (front matter `teaser`) shown in the TOC and used as the page's meta description. Prev/next
   story links live in the sticky header, and a circled **TOC** button sits in the
@@ -108,5 +111,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.48`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.49`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
