@@ -170,6 +170,7 @@ a:hover {
 }
 
 .banner-inner {
+  position: relative;
   max-width: 80ch;
   margin: 0 auto;
   padding: 0 1em;
@@ -181,9 +182,18 @@ a:hover {
 }
 
 .hdr-title {
+  display: flex;
+  align-items: center;
   font-size: 1.35em;
   font-weight: bold;
   margin-top: 0.2em;
+}
+
+/* Settings gear sits at the right end of the header title line (flush with the
+   content column's right border), so it is always visible, in every mode */
+.hdr-title .settings-btn {
+  margin-left: auto;
+  flex: none;
 }
 
 .hdr-title .banner-home {
@@ -610,16 +620,15 @@ body.pager-off .pager {
   display: none;
 }
 
-/* Settings gear: inline in the footer row, just right of "Explore-->" */
+/* Settings gear button (in the sticky header, flush right of the title line) */
 .settings-btn {
-  width: 40px;
-  height: 40px;
-  flex: none;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid #555;
   background: #000;
   color: #fff;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1;
   cursor: pointer;
 }
@@ -651,7 +660,7 @@ body.pager-off .pager {
 .settings-panel {
   position: absolute;
   right: 0;
-  bottom: calc(100% + 10px);
+  top: calc(100% + 6px);
   z-index: 30;
   width: 252px;
   border: 1px solid #555;
@@ -684,8 +693,8 @@ body.pager-off .pager {
 
 /* Footer, aligned to the content column via .foot-inner (same max-width and
    padding as .banner-inner). One flex row: [↑] [✉] … Try your arrow
-   keys. … Explore--> [⚙]; the © line wraps to its own last row
-   (nothing sits below it); the settings panel pops up above the footer. */
+   keys. … Explore-->; the © line wraps to its own last row (nothing sits below
+   it). The settings gear + panel live in the sticky header instead. */
 footer.foot {
   position: relative;
   border-top: 1px solid #333;
