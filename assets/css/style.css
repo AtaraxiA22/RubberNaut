@@ -478,13 +478,9 @@ body.theme-light .teaser {
   color: #555;
 }
 
-/* Adult-content label (title page) */
+/* Adult-content label (title page) — plain bold text, no border (not a button/link) */
 .adult-label {
-  display: inline-block;
-  border: 2px solid #f90;
   color: #f90;
-  border-radius: 4px;
-  padding: 0.2em 0.8em;
   font-weight: bold;
   margin: 0.6em 0;
 }
