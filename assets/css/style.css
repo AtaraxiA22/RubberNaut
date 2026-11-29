@@ -81,6 +81,7 @@ body.theme-light .copyright,
 body.theme-light footer.foot .ver,
 body.theme-light footer.foot .hint,
 body.theme-light footer.foot .sethint,
+body.theme-light footer.foot .foot-toc,
 body.theme-light .sortbtn {
   color: #555;
 }
@@ -440,10 +441,6 @@ article.post h1 {
 article.post .meta {
   color: #f90;
   font-size: 8pt;
-}
-
-article.post .toclink {
-  font-size: 0.9em;
 }
 
 /* Chapter-page SEO headings: H1 = site title as real text above the cover image,
@@ -841,6 +838,20 @@ footer.foot .sethint {
 }
 
 footer.foot .sethint:hover {
+  color: #f90;
+}
+
+/* Footer "TOC" link: sits just right of the to-top arrow. Compact label for small
+   screens; hovering instantly shows the tooltip spelling out "Table of Contents" */
+footer.foot .foot-toc {
+  flex: none;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: #888;
+  text-decoration: none;
+}
+
+footer.foot .foot-toc:hover {
   color: #f90;
 }
 

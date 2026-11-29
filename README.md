@@ -15,7 +15,7 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   ↑ (oldest first) arrows; clicking re-sorts the table live and remembers the choice in a
   cookie (default: StoryDate, newest first). If a "last read" cookie exists, an
   [Open My last Read] link appears above the table.
-- **Contact** (footer's left slot, every page incl. the title page): an envelope icon
+- **Contact** (in the footer row, every page incl. the title page): an envelope icon
   linking to `https://fetlife.com/AtaraxiA`, opened in a new tab — FetLife members can
   private-message AtaraxiA straight from his profile. Hovering the icon instantly shows
   a custom tooltip "Contact AtaraxiA on FetLife" (pure CSS, no delay; the page source
@@ -29,7 +29,9 @@ custom domain). © 2026 by AtaraxiA — all rights reserved.
   optional italic top-of-page synopsis (front matter `synopsis`), and an optional teaser
   (front matter `teaser`) shown in the TOC and used as the page's meta description. The
   first image is previewed at the top and again where it sits in the text; prev/next
-  story pager top and bottom; [Table of contents] links top and bottom. Each visit
+  story links live in the sticky header, and a compact **TOC** link sits in the footer
+  just right of the ↑ button (hover it for the instant "Table of Contents" tooltip;
+  the header's [Table of Contents] link is always visible too). Each visit
   stores the page's StoryDate (and scroll position) in cookies, which is what powers
   [Open My last Read]. The title page carries an "Adult Content" label and the site
   metadata includes adult rating tags.
@@ -101,5 +103,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.43`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.44`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
