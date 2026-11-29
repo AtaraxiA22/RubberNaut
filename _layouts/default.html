@@ -28,7 +28,15 @@
       </a>
       <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
     </div>
-    <div id="settings-panel" class="settings-panel" hidden>
+    <div class="hdr-line hdr-nav">
+      {% if page.storydate and prev_url != "" %}<a class="prev" href="{{ prev_url | relative_url }}">&larr; Previous</a> &middot; {% endif %}
+      <a class="banner-toc" href="{{ '/toc.html' | relative_url }}">[Table of Contents]</a>
+      {% if page.storydate and next_url != "" %} &middot; <a class="next" href="{{ next_url | relative_url }}">Next &rarr;</a>{% endif %}
+    </div>
+    {% if page.storydate %}<div class="hdr-line hdr-page">{{ page.storydate }} &ndash; {{ page.title }}</div>{% endif %}
+    <hr class="hdr-rule"/>
+  </div>
+  <div id="settings-panel" class="settings-panel" hidden>
   <p><strong>Settings</strong></p>
   <p>Theme:
     <button type="button" data-set="theme" data-val="dark">Dark</button>
@@ -56,14 +64,6 @@
   </p>
   <p class="panel-actions"><button type="button" id="settings-reset">Reset</button><button type="button" id="settings-close">Close</button></p>
 </div>
-    <div class="hdr-line hdr-nav">
-      {% if page.storydate and prev_url != "" %}<a class="prev" href="{{ prev_url | relative_url }}">&larr; Previous</a> &middot; {% endif %}
-      <a class="banner-toc" href="{{ '/toc.html' | relative_url }}">[Table of Contents]</a>
-      {% if page.storydate and next_url != "" %} &middot; <a class="next" href="{{ next_url | relative_url }}">Next &rarr;</a>{% endif %}
-    </div>
-    {% if page.storydate %}<div class="hdr-line hdr-page">{{ page.storydate }} &ndash; {{ page.title }}</div>{% endif %}
-    <hr class="hdr-rule"/>
-  </div>
 </header>
 {% endunless %}
 <main class="page">
