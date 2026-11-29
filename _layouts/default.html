@@ -41,40 +41,6 @@
 {{ content }}
 </main>
 {% unless page.layout == 'title' %}
-<div class="dock"><div class="dock-inner">
-<button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
-<button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
-<div id="settings-panel" class="settings-panel" hidden>
-  <p><strong>Settings</strong></p>
-  <p>Theme:
-    <button type="button" data-set="theme" data-val="dark">Dark</button>
-    <button type="button" data-set="theme" data-val="light">Light</button>
-  </p>
-  <p>Reader font size:
-    <button type="button" data-set="fs" data-val="small">A&minus;</button>
-    <button type="button" data-set="fs" data-val="normal">A</button>
-    <button type="button" data-set="fs" data-val="large">A+</button>
-  </p>
-  <p>Reader columns:
-    <button type="button" data-set="cols" data-val="1">1</button>
-    <button type="button" data-set="cols" data-val="2">2</button>
-  </p>
-  <p>Font:
-    <button type="button" data-set="font" data-val="default">Standard</button>
-    <button type="button" data-set="font" data-val="dyslexic">OpenDyslexic</button>
-  </p>
-  <p>Content width:
-    <button type="button" data-set="width" data-val="narrow">Narrow</button>
-    <button type="button" data-set="width" data-val="standard">Standard</button>
-    <button type="button" data-set="width" data-val="wide">Wide</button>
-  </p>
-  <p>Paging:
-    <button type="button" data-set="pager" data-val="on">Prev/Next</button>
-    <button type="button" data-set="pager" data-val="off">Scroll only</button>
-  </p>
-  <p><button type="button" id="settings-reset">Reset all to defaults</button></p>
-</div>
-</div></div>
 <script>
 (function () {
   // Settings live in localStorage (client-side only, no server needed).
@@ -128,7 +94,7 @@
       });
     }
   }
-  // Back-to-top button (lower left, all non-title pages, always visible):
+  // Back-to-top button (inline in the footer row, all non-title pages):
   // glides to the top of the page and, in 2-column mode, back to the first screen.
   var toTop = document.getElementById("to-top");
   if (toTop) {
@@ -148,7 +114,44 @@
 })();
 </script>
 {% endunless %}
-<footer class="foot"><div class="foot-inner"><a class="ver" href="{{ '/contact.html' | relative_url }}">Contact Author</a><span class="hint">Try your arrow keys.</span><button type="button" id="set-hint" class="sethint">Explore your settings--&gt;</button><p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p></div></footer>
+<footer class="foot"><div class="foot-inner">
+<button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
+<a class="ver" href="{{ '/contact.html' | relative_url }}">Contact Author</a>
+<span class="hint">Try your arrow keys.</span>
+<button type="button" id="set-hint" class="sethint">Explore your settings--&gt;</button>
+<button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
+<p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p>
+<div id="settings-panel" class="settings-panel" hidden>
+  <p><strong>Settings</strong></p>
+  <p>Theme:
+    <button type="button" data-set="theme" data-val="dark">Dark</button>
+    <button type="button" data-set="theme" data-val="light">Light</button>
+  </p>
+  <p>Reader font size:
+    <button type="button" data-set="fs" data-val="small">A&minus;</button>
+    <button type="button" data-set="fs" data-val="normal">A</button>
+    <button type="button" data-set="fs" data-val="large">A+</button>
+  </p>
+  <p>Reader columns:
+    <button type="button" data-set="cols" data-val="1">1</button>
+    <button type="button" data-set="cols" data-val="2">2</button>
+  </p>
+  <p>Font:
+    <button type="button" data-set="font" data-val="default">Standard</button>
+    <button type="button" data-set="font" data-val="dyslexic">OpenDyslexic</button>
+  </p>
+  <p>Content width:
+    <button type="button" data-set="width" data-val="narrow">Narrow</button>
+    <button type="button" data-set="width" data-val="standard">Standard</button>
+    <button type="button" data-set="width" data-val="wide">Wide</button>
+  </p>
+  <p>Paging:
+    <button type="button" data-set="pager" data-val="on">Prev/Next</button>
+    <button type="button" data-set="pager" data-val="off">Scroll only</button>
+  </p>
+  <p><button type="button" id="settings-reset">Reset all to defaults</button></p>
+</div>
+</div></footer>
 <span class="ver-hidden" title="site version">{{ site.rncom_version }}</span>
 </body>
 </html>

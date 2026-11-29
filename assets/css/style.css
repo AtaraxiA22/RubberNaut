@@ -485,8 +485,9 @@ body.theme-light .teaser {
   margin: 0.6em 0;
 }
 
-/* Footer copyright line (second row of the footer) */
+/* Footer copyright line — wraps to its own final row; nothing below it */
 .crline {
+  flex-basis: 100%;
   text-align: center;
   font-size: 0.8em;
   color: #888;
@@ -570,39 +571,18 @@ article.post .body img {
 body.width-narrow .banner-inner,
 body.width-narrow main.page,
 body.width-narrow article.post,
-body.width-narrow .foot-inner,
-body.width-narrow .dock-inner {
+body.width-narrow .foot-inner {
   max-width: 60ch;
 }
 
 body.width-wide .banner-inner,
 body.width-wide main.page,
 body.width-wide article.post,
-body.width-wide .foot-inner,
-body.width-wide .dock-inner {
+body.width-wide .foot-inner {
   max-width: 100ch;
 }
 
-/* Floating dock (gear, settings panel, back-to-top): a fixed full-width strip
-   whose inner box is exactly the content column, so the buttons hang just
-   outside the column's vertical borders. On narrow windows they tuck inside
-   the column edge instead (see the media query near the footer). */
-.dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  pointer-events: none;
-}
-
-.dock-inner {
-  position: relative;
-  max-width: 80ch;
-  height: 0;
-  margin: 0 auto;
-  padding: 0 1em;
-}
+/* (the gear and back-to-top buttons now live inline in the footer row — see below) */
 
 /* Scroll-only mode always reverts the reader to one normal scrolling column,
    even if 2-column mode is still selected (otherwise the text stays clipped
@@ -624,21 +604,18 @@ body.pager-off .pager {
   display: none;
 }
 
-/* Settings button + panel (lower right, all non-title pages) */
+/* Settings gear: inline in the footer row, just right of "Explore your settings-->" */
 .settings-btn {
-  position: absolute;
-  right: -52px;
-  bottom: 12px;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  flex: none;
   border-radius: 50%;
   border: 1px solid #555;
   background: #000;
   color: #fff;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
-  pointer-events: auto;
 }
 
 .settings-btn:hover {
@@ -646,21 +623,18 @@ body.pager-off .pager {
   color: #f90;
 }
 
-/* Back-to-top button (lower left, all non-title pages, always visible) */
+/* Back-to-top button: inline in the footer row, just left of "Contact Author" */
 .to-top {
-  position: absolute;
-  left: -52px;
-  bottom: 12px;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  flex: none;
   border-radius: 50%;
   border: 1px solid #555;
   background: #000;
   color: #fff;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
-  pointer-events: auto;
 }
 
 .to-top:hover {
@@ -670,8 +644,9 @@ body.pager-off .pager {
 
 .settings-panel {
   position: absolute;
-  right: -252px;
-  bottom: 64px;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 30;
   width: 240px;
   border: 1px solid #555;
   background: #000;
@@ -701,9 +676,10 @@ body.pager-off .pager {
   color: #000;
 }
 
-/* Footer line, aligned to the content column via .foot-inner (same max-width
-   and padding as .banner-inner): version at left, hint centered, settings
-   link flush right — all the same small font size */
+/* Footer, aligned to the content column via .foot-inner (same max-width and
+   padding as .banner-inner). One flex row: [↑] Contact Author … Try your arrow
+   keys. … Explore your settings--> [⚙]; the © line wraps to its own last row
+   (nothing sits below it); the settings panel pops up above the footer. */
 footer.foot {
   position: relative;
   border-top: 1px solid #333;
@@ -716,6 +692,10 @@ footer.foot {
   max-width: 80ch;
   margin: 0 auto;
   padding: 0 1em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
 }
 
 footer.foot .ver {
@@ -801,19 +781,15 @@ body.theme-light .contact-form button {
 }
 
 footer.foot .hint {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-left: auto;
+  margin-right: auto;
   font-size: 0.8em;
   color: #888;
 }
 
-/* Footer "Explore your settings-->" (flush right at the text border) */
+/* Footer "Explore your settings-->" (in the row, just left of the gear) */
 footer.foot .sethint {
-  position: absolute;
-  right: 1em;
-  top: 50%;
-  transform: translateY(-50%);
+  flex: none;
   font-family: inherit;
   font-size: 0.8em;
   color: #888;
@@ -827,19 +803,4 @@ footer.foot .sethint:hover {
   color: #f90;
 }
 
-/* On narrow windows the dock buttons tuck inside the column edge (so they
-   stay on screen); keep the footer settings link clear of the gear */
-@media (max-width: 1100px) {
-  .dock .settings-btn,
-  .dock .settings-panel {
-    right: 8px;
-  }
 
-  .dock .to-top {
-    left: 8px;
-  }
-
-  footer.foot .sethint {
-    right: 60px;
-  }
-}
