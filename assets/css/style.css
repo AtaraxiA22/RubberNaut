@@ -501,16 +501,22 @@ body.theme-light .crline {
   margin: 1em auto;
 }
 
-/* Reader 2-column mode (Settings): fixed-height columns that page left/right,
-   with on-screen ←/→ buttons (.screenpager) to move one screen of text.
-   The native horizontal scrollbar stays visible as a "more text" cue. */
-body.cols-2 article.post .body {
-  column-count: 2;
+/* Reader multi-column mode (Settings: 1–4 columns): fixed-height columns that
+   page left/right, with on-screen ←/→ buttons (.screenpager) to move one screen
+   of text. The native horizontal scrollbar stays visible as a "more text" cue.
+   Screens under 700px always fall back to 1 column (see the media query below). */
+body.cols-2 article.post .body,
+body.cols-3 article.post .body,
+body.cols-4 article.post .body {
   column-gap: 2em;
   height: 65vh;
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+body.cols-2 article.post .body { column-count: 2; }
+body.cols-3 article.post .body { column-count: 3; }
+body.cols-4 article.post .body { column-count: 4; }
 
 .screenpager {
   display: none;
@@ -534,7 +540,9 @@ body.cols-2 article.post .body {
   color: #f90;
 }
 
-body.cols-2 .screenpager {
+body.cols-2 .screenpager,
+body.cols-3 .screenpager,
+body.cols-4 .screenpager {
   display: block;
 }
 
@@ -543,14 +551,18 @@ body.pager-off .screenpager {
 }
 
 @media (max-width: 700px) {
-  body.cols-2 article.post .body {
+  body.cols-2 article.post .body,
+  body.cols-3 article.post .body,
+  body.cols-4 article.post .body {
     column-count: 1;
     height: auto;
     overflow-x: visible;
     overflow-y: visible;
   }
 
-  body.cols-2 .screenpager {
+  body.cols-2 .screenpager,
+  body.cols-3 .screenpager,
+  body.cols-4 .screenpager {
     display: none;
   }
 }

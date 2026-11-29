@@ -57,7 +57,10 @@ document.addEventListener("DOMContentLoaded", function () {
   function apply() {
     var b = document.body;
     b.classList.toggle("theme-light", get("theme") === "light");
-    b.classList.toggle("cols-2", get("cols") === "2");
+    var cols = get("cols");
+    b.classList.toggle("cols-2", cols === "2");
+    b.classList.toggle("cols-3", cols === "3");
+    b.classList.toggle("cols-4", cols === "4");
     b.classList.toggle("font-dyslexic", get("font") === "dyslexic");
     b.classList.toggle("pager-off", get("pager") === "off");
     b.classList.toggle("width-narrow", get("width") === "narrow");
@@ -128,9 +131,11 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" data-set="theme" data-val="light">Light</button>
   </p>
   <p>Font size: use browser zoom <span class="tip fs-tip" data-tip="Ctrl-+ / Ctrl-- ; Mac: Cmd-+ / Cmd--">&#9432;</span></p>
-  <p>Reader columns:
+  <p>Columns:
     <button type="button" data-set="cols" data-val="1">1</button>
     <button type="button" data-set="cols" data-val="2">2</button>
+    <button type="button" data-set="cols" data-val="3">3</button>
+    <button type="button" data-set="cols" data-val="4">4</button>
   </p>
   <p>Font:
     <button type="button" data-set="font" data-val="default">Standard</button>

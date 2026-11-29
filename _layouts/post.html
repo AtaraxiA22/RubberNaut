@@ -33,7 +33,7 @@ layout: default
   var NEXT_URL = "{{ next_url | relative_url }}";
   document.addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-    var twoCol = document.body.classList.contains('cols-2') && !document.body.classList.contains('pager-off');
+    var twoCol = /(^|\\s)cols-[234](\\s|$)/.test(document.body.className) && !document.body.classList.contains('pager-off');
     if (twoCol && e.key === 'ArrowLeft') { scr(-1); e.preventDefault(); }
     else if (twoCol && e.key === 'ArrowRight') { scr(1); e.preventDefault(); }
     else if (!twoCol && e.key === 'ArrowUp') { window.scrollBy({ top: -Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
@@ -41,15 +41,18 @@ layout: default
     else if (e.key === 'ArrowLeft' && PREV_URL) { location.href = PREV_URL; }
     else if (e.key === 'ArrowRight' && NEXT_URL) { location.href = NEXT_URL; }
   });
-  // Screen paging within a long PostPage in 2-column mode: snap to whole
-  // column boundaries so a screen never starts with a partial column.
-  // curIdx tracks the logical screen index (robust against mid-animation clicks).
+  // Screen paging within a long PostPage in multi-column mode (2–4 columns):
+  // snap to whole column boundaries so a screen never starts with a partial
+  // column. curIdx tracks the logical screen index (robust against mid-animation clicks).
   var body = document.querySelector('article.post .body');
   var curIdx = 0;
   function colStep() {
     if (!body) return 0;
-    var gap = parseFloat(getComputedStyle(body).columnGap) || 32;
-    return (body.clientWidth - gap) / 2 + gap; // one column + gap
+    var cs = getComputedStyle(body);
+    var gap = parseFloat(cs.columnGap) || 32;
+    var n = parseInt(cs.columnCount, 10) || 1;
+    if (n < 2) return 0; // single column: nothing to page horizontally
+    return (body.clientWidth - gap * (n - 1)) / n + gap; // one column + one gap
   }
   function scr(dir) {
     if (!body) return;
