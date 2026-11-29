@@ -675,6 +675,16 @@ body.pager-off .pager {
   margin: 0.4em 0;
 }
 
+/* Reset (left) + Close (flush right) on one row at the bottom of the panel */
+.settings-panel .panel-actions {
+  display: flex;
+  align-items: center;
+}
+
+.settings-panel #settings-close {
+  margin-left: auto;
+}
+
 .settings-panel button {
   background: #111;
   color: #fff;

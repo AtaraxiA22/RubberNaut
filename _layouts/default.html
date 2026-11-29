@@ -54,7 +54,7 @@
     <button type="button" data-set="pager" data-val="on">Prev/Next</button>
     <button type="button" data-set="pager" data-val="off">Scroll only</button>
   </p>
-  <p><button type="button" id="settings-reset">Reset all to defaults</button></p>
+  <p class="panel-actions"><button type="button" id="settings-reset">Reset</button><button type="button" id="settings-close">Close</button></p>
 </div>
     <div class="hdr-line hdr-nav">
       {% if page.storydate and prev_url != "" %}<a class="prev" href="{{ prev_url | relative_url }}">&larr; Previous</a> &middot; {% endif %}
@@ -123,6 +123,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         apply();
       });
+    }
+    var closeBtn = document.getElementById("settings-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () { panel.hidden = true; });
     }
   }
   // Back-to-top button (inline in the footer row, all non-title pages):
