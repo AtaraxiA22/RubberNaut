@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v06: re-publishing (overwriting) an existing post no longer moves its URL -
+#   the post's own current permalink is excluded from the collision set. Also:
+#   optimize_image drops a FULLY OPAQUE alpha channel before deciding, so
+#   PNG photos with a useless opaque alpha are stored as small JPEGs, not fat PNGs.
+#   publish() now prints warnings: Pillow missing (images stored unoptimized), more than
+#   4 images in one docx (planned max per PostPage), and no Title heading at the top.
+#   New optional sidecar '<name>.alts.txt' - one alt-text line per image, in document
+#   order - overrides the title fallback for image alt text. The GUI log shows the
+#   warnings (convert() captures publish()'s stdout into the log).
 # Rn_pubdocx v05: front matter now also carries an 'images:' list with every extracted
 #   image in document order, so each PostPage can show a thumbnail strip whose thumbs
 #   jump to the matching image in the text. 'image:' stays as the first image (TOC thumb).
@@ -29,9 +38,11 @@ import re
 import sys
 import zipfile
 import datetime
+import contextlib
+import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v05"
+APP_VERSION = "v06"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -239,11 +250,14 @@ def liquid_guard(text):
 
 
 def build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
-                  teaser=None, synopsis=None, permalink=None):
+                  teaser=None, synopsis=None, permalink=None, alts=None):
     """Render the _journal/*.md content. Returns (post_text, image_files) where image_files
-    maps rid -> (relpath_from_site_root, filename)."""
+    maps rid -> (relpath_from_site_root, filename). 'alts' (optional) is a list of
+    alt-text lines, one per image in document order (from the '<name>.alts.txt' sidecar);
+    it overrides the fallback alt (the chapter title) for each image."""
     image_files = {}
     lines = []
+    img_idx = 0
     for i, (kind, text, rid) in enumerate(blocks):
         if kind == "img":
             ext = images[rid][0]
@@ -251,6 +265,9 @@ def build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
             name = "%s%s.%s" % (sni, img_stamp, ext)
             image_files[rid] = ("resources/" + name, name)
             alt = title if not text else text
+            if alts and img_idx < len(alts) and alts[img_idx].strip():
+                alt = alts[img_idx].strip()
+            img_idx += 1
             lines.append("![%s]({{ '/resources/%s' | relative_url }})" % (alt, name))
         elif kind.startswith("h"):
             n = int(kind[1])
@@ -299,6 +316,14 @@ def optimize_image(ext, data):
         im = Image.open(io.BytesIO(data))
         im.load()
         has_alpha = im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info)
+        if has_alpha and im.mode != "P":
+            # a FULLY OPAQUE alpha channel carries no information - drop it so the
+            # photo can be stored as a small JPEG instead of a fat PNG
+            try:
+                if im.getchannel("A").getextrema()[0] == 255:
+                    has_alpha = False
+            except Exception:
+                pass
         if im.width > MAX_IMG_SIDE or im.height > MAX_IMG_SIDE:
             im.thumbnail((MAX_IMG_SIDE, MAX_IMG_SIDE), Image.LANCZOS)
         if has_alpha:
@@ -319,21 +344,41 @@ def publish(docx_path, site_root, postdate=None):
     """Convert one .docx into a site post + extracted images. Returns the post path."""
     sni, stamp, title = parse_docx_name(docx_path)
     blocks, images = docx_to_markdown(docx_path)
+    if not HAVE_PIL:
+        print("WARNING: Pillow is not installed - images will be stored unoptimized")
+    img_count = sum(1 for k, _, _r in blocks if k == "img")
+    if img_count > 4:
+        print("WARNING: %d images in this docx (planned max is 4 per PostPage)" % img_count)
+    if not any(k == "h1" for k, _, _r in blocks):
+        print("WARNING: no title heading (Title style) found in the docx - the PostPage text will not start with a visible chapter title")
     images = {rid: optimize_image(e, d) for rid, (e, d) in images.items()}
     postdate = postdate or utc_postdate()
     teaser = read_sidecar(docx_path, "teaser")
     synopsis = read_sidecar(docx_path, "synopsis")
-    permalink = chapter_permalink(stamp, title, taken=existing_permalinks(site_root))
-    post_text, image_files = build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
-                                           teaser=teaser, synopsis=synopsis, permalink=permalink)
+    alts_raw = read_sidecar(docx_path, "alts")
+    alts = alts_raw.splitlines() if alts_raw else None
     posts_dir = os.path.join(site_root, "_journal")
     res_dir = os.path.join(site_root, "resources")
     os.makedirs(posts_dir, exist_ok=True)
     os.makedirs(res_dir, exist_ok=True)
     fname = "%s%s - %s.md" % (sni, stamp, fname_safe(title))
     post_path = os.path.join(posts_dir, fname)
+    taken = existing_permalinks(site_root)
     if os.path.exists(post_path):
         print("WARNING: overwriting existing post %s" % post_path)
+        # re-publishing the same post must NOT move its URL: its own current permalink
+        # is not a collision
+        try:
+            with open(post_path, encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("permalink:"):
+                        taken.discard(line.split(":", 1)[1].strip())
+                        break
+        except OSError:
+            pass
+    permalink = chapter_permalink(stamp, title, taken=taken)
+    post_text, image_files = build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
+                                           teaser=teaser, synopsis=synopsis, permalink=permalink, alts=alts)
     with open(post_path, "w", encoding="utf-8") as f:
         f.write(post_text)
     for rid, (relpath, name) in image_files.items():
@@ -440,7 +485,12 @@ class PublisherWindow(_WindowBase):
             return
         for path in self.docx_files:
             try:
-                post = publish(path, site)
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    post = publish(path, site)
+                for line in buf.getvalue().strip().splitlines():
+                    if line.strip():
+                        self.say(line)
                 self.say("published: %s" % os.path.relpath(post, site))
             except ValueError as e:
                 self.say("SKIPPED %s — %s" % (os.path.basename(path), e))

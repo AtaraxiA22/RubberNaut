@@ -87,12 +87,13 @@ Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pubdocx.v05.py
+## Adding pages: Rn_pubdocx.v06.py
 
-Run `python3 Rn_pubdocx.v05.py` (needs PySide6 and Pillow). The script is named
+Run `python3 Rn_pubdocx.v06.py` (needs PySide6 and Pillow). The script is named
 `Rn_pubdocx.vxx.py` — every new iteration increments the version number (if in doubt,
-increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt` and
-`<name>.synopsis.txt` — are written into the post's front matter as `teaser`/`synopsis`. It opens the
+increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
+`<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
+order) — are written into the post's front matter / image alt attributes. It opens the
 system file picker; select one or more `.docx` files (batch or single, any order).
 Each filename must be `Rn+yyyy.mmdd-hhmm - Title.docx` — files that don't match are
 reported and skipped. For each valid file the script:
@@ -101,9 +102,19 @@ reported and skipped. For each valid file the script:
    (PostDate stamped as the current UTC `yyyy.mmdd-hhmm`),
 2. extracts embedded images into `<site>/resources/` named by the story stamp, automatically
    optimized for the web (photos become JPEG quality 85, max side 1600px — typically ~10x
-   smaller than a raw PNG; transparency is kept as optimized PNG),
-3. logs everything in its window; the optional [Commit && push] button commits the
+   smaller than a raw PNG; a fully opaque alpha channel is dropped first, so RGBA PNG
+   photos also become JPEGs; real transparency is kept as optimized PNG),
+3. warns in the log when Pillow is missing (images stored unoptimized), when a docx has
+   more than 4 images (planned max per PostPage), when there is no Title heading at the
+   top, and when overwriting an existing post (the permalink is kept stable on
+   overwrite; a different docx with the same title gets the `-hhmm` suffix),
+4. logs everything in its window; the optional [Commit && push] button commits the
    new files in the site repo so the TOC picks them up after the next Pages build.
+
+AI-generated images for new chapters are made with the reusable recipe card in
+`docs/image-recipe-card.md` (fixed character descriptions, style line, hard rules:
+max 4 images per chapter, square 1024x1024, JPEG for photos, no text/watermark/license
+baked into the image).
 
 Point the script at the local clone of this repo once (the "site folder" box); it
 remembers the path in `RNcom_publish_docx.config.txt` next to the script.
@@ -111,5 +122,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.50`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.51`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

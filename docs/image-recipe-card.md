@@ -1,0 +1,65 @@
+# Image Recipe Card — RubberNaut chapters
+
+One page to reuse for EVERY AI-generated image, so the faces and style stay
+consistent from chapter to chapter. Jack generates the images himself (NC account,
+1 image = 1 credit; at the 4-per-chapter limit, thousands of credits last a very
+long time). Old images are ignored — only images made with this card go into a .docx.
+
+## 1. The cast (never changes — paste this into every prompt)
+
+- **Thalia Koster** — woman, about 50, silver-gray hair in a frayed ponytail, weary
+  eyes, gray jacket over a white shirt, blue jeans, carrying a duffel bag.
+- **James Hahn** — man, early 70s, silver hair in a ponytail, full gray beard,
+  scarred back of one hand, blue jacket over a vintage Moody Blues t-shirt.
+- **Lorraine Hahn** — woman, late 60s-70s, gray hair, glasses, brown jacket,
+  always seated in a wheelchair.
+
+Recurring places and props: the Thorpton public library; the Hahnestery (a house deep
+in rainforest, stone fireplace with "TO THINE OWN SELF BE TRUE" over it, wooden deck
+overlooking a waterfall); James's ancient forest-green Toyota pickup truck.
+
+## 2. The style line (edit once, then keep it)
+
+Photorealistic, soft overcast Pacific-Northwest daylight, muted natural colors,
+square 1024x1024.
+
+## 3. Hard rules (these protect the site)
+
+1. **Maximum 4 images per chapter** (PostPage). The publisher warns if there are more.
+2. Save photos as **JPEG**, not PNG. (The publisher also shrinks images automatically
+   when Pillow is installed — v06 even converts PNG photos with a useless fully-opaque
+   alpha channel.)
+3. **No text of any kind baked into the image** — no captions, no dates, no URLs, no
+   watermarks, no signatures, and NO copyright or license line. The site adds its own
+   "© year by AtaraxiA - all rights reserved" line when the page is rendered. The old
+   "Creative Commons BY-SA" wording is deprecated and must never appear, in images
+   or anywhere else (@26.1128).
+4. Give every image a one-line plain description (alt text) for screen readers — put
+   them in a sidecar file `<docxname>.alts.txt`, one line per image in the same order
+   as the images appear in the document.
+
+## 4. Copy-paste prompt template for NC
+
+Fill in the SCENE bracket, keep everything else:
+
+    Photorealistic illustration, soft overcast Pacific-Northwest daylight, muted
+    natural colors, square 1024x1024.
+    Characters (keep their faces exactly as described): [paste the cast section above;
+    include only the characters in this scene, described the same way every time].
+    Scene: [one or two sentences describing what is happening, where, and what the
+    characters are doing].
+    Negative prompt: text, words, letters, watermark, logo, signature, date, URL,
+    copyright, license notice, frame, border.
+
+## 5. Workflow per chapter
+
+1. Name the file exactly `Rn+yyyy.mmdd-hhmm - Title.docx` (the publisher skips
+   anything else).
+2. Put the chapter **title as the first line** (Title style) — the site hides its own
+   title line now, so the story text must open with the title.
+3. Embed at most 4 images, in the order they should appear in the text.
+4. Optional: `<docxname>.alts.txt` with one alt-text line per image; also optional
+   `<docxname>.teaser.txt` (TOC blurb) and `<docxname>.synopsis.txt` (top-of-page blurb).
+5. Run `Rn_pubdocx.v06.py` (raw link:
+   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pubdocx.v06.py),
+   choose the .docx, convert, then commit & push.
