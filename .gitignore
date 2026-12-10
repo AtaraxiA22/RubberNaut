@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 RNcom_publish_docx.config.txt
+# never commit .docx sources or stray old/new script copies that land in the clone root
+*.docx
+Rn_pubdocx.v*.py

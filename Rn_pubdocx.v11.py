@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v11: the Commit&&push button first ABORTS any stuck rebase
+#   (git rebase --abort when .git/rebase-merge exists), so a conflicted rebase left
+#   behind by an earlier run can never wedge the button ("not currently on a branch").
+#   .gitignore now excludes *.docx and stray Rn_pubdocx.v*.py copies, so 'git add -A'
+#   only ever sweeps real site content.
 # Rn_pubdocx v10: the Commit&&push button stages EVERYTHING ('git add -A') before
 #   committing, so the working tree is always clean when 'git pull --rebase' runs -
 #   previously an unrelated modified/untracked file in the clone (e.g. the freshly
@@ -59,7 +64,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v10"
+APP_VERSION = "v11"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -558,6 +563,13 @@ class PublisherWindow(_WindowBase):
             self.say("$ %s" % " ".join(args))
             self.say((r.stdout + r.stderr).strip() or "(ok)")
             return r
+
+        # if a previous run left a rebase in progress (conflicted), abort it first -
+        # otherwise every git command below fails with "not currently on a branch"
+        if os.path.isdir(os.path.join(site, ".git", "rebase-merge")) or \
+           os.path.isdir(os.path.join(site, ".git", "rebase-apply")):
+            self.say("found a stuck rebase from an earlier run - aborting it first")
+            run(["git", "rebase", "--abort"])
 
         # stage EVERYTHING, not just _journal/resources: any other modified or untracked
         # file in the clone (e.g. the downloaded script itself) would otherwise leave the
