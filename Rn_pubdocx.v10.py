@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v10: the Commit&&push button stages EVERYTHING ('git add -A') before
+#   committing, so the working tree is always clean when 'git pull --rebase' runs -
+#   previously an unrelated modified/untracked file in the clone (e.g. the freshly
+#   downloaded script itself) made the rebase refuse with "You have unstaged changes"
+#   and the push was then rejected. Order now: add -A -> commit if staged -> pull
+#   --rebase -> push.
 # Rn_pubdocx v09: the Commit&&push button now runs 'git pull --rebase' BEFORE 'git push',
 #   so a local clone that is behind the remote (e.g. after the agent pushed site updates)
 #   no longer fails with "rejected: fetch first" - it rebases the local publish commit on
@@ -53,7 +59,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v09"
+APP_VERSION = "v10"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -553,8 +559,11 @@ class PublisherWindow(_WindowBase):
             self.say((r.stdout + r.stderr).strip() or "(ok)")
             return r
 
-        run(["git", "add", "_journal", "resources"])
-        staged = subprocess.run(["git", "status", "--porcelain", "--", "_journal", "resources"],
+        # stage EVERYTHING, not just _journal/resources: any other modified or untracked
+        # file in the clone (e.g. the downloaded script itself) would otherwise leave the
+        # tree dirty and make 'git pull --rebase' refuse with "unstaged changes"
+        run(["git", "add", "-A"])
+        staged = subprocess.run(["git", "status", "--porcelain"],
                                 cwd=site, capture_output=True, text=True)
         if staged.stdout.strip():
             run(["git", "commit", "-m", "RNcom: publish docx pages @%s" % utc_postdate()])
