@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v08: the Site folder is resolved to the repo ROOT automatically - if it is
+#   pointed at a subfolder (e.g. .../_journal), the script walks up to the nearest folder
+#   containing _config.yml, says so in the log, and saves the corrected path. This avoids
+#   the doubled _journal/_journal write and the "not a git clone" error on push.
 # Rn_pubdocx v07: if the .docx has no Title/Heading line, the chapter title (from the
 #   filename) is inserted as an H1 at the very top of the story text, so every PostPage
 #   opens with a visible chapter title even when the docx was not styled in Word.
@@ -45,7 +49,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v07"
+APP_VERSION = "v08"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -420,6 +424,25 @@ def save_site_to_config(site):
         f.write("SITE: %s\n" % site)
 
 
+def resolve_site(site):
+    """The site folder must be the repo ROOT (the folder that contains _config.yml,
+    _journal/, resources/, .git). If it points at a subfolder such as .../_journal,
+    walk up (max 4 levels) to the nearest ancestor containing _config.yml.
+    Returns (resolved_path, note) - note is None when no adjustment was needed."""
+    cur = os.path.abspath(site)
+    if os.path.isfile(os.path.join(cur, "_config.yml")):
+        return cur, None
+    for _ in range(4):
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+        if os.path.isfile(os.path.join(cur, "_config.yml")):
+            return cur, "site folder adjusted up to the repo root: %s" % cur
+    return os.path.abspath(site), ("WARNING: %s does not look like the site repo root "
+                                   "(no _config.yml found in it or its parents)" % site)
+
+
 _WindowBase = QMainWindow if HAVE_QT else object
 
 
@@ -482,8 +505,13 @@ class PublisherWindow(_WindowBase):
     def convert(self):
         site = self.site_edit.text().strip()
         if not site or not os.path.isdir(site):
-            self.say("ERROR: set a valid site folder first.")
+            self.say("ERROR: set a valid site folder first (the TOP folder of your RubberNaut clone).")
             return
+        site, note = resolve_site(site)
+        if note:
+            self.say(note)
+            self.site_edit.setText(site)
+            save_site_to_config(site)
         if not self.docx_files:
             self.say("ERROR: choose .docx file(s) first.")
             return
@@ -502,8 +530,17 @@ class PublisherWindow(_WindowBase):
     def commit_push(self):
         import subprocess
         site = self.site_edit.text().strip()
-        if not site or not os.path.isdir(os.path.join(site, ".git")):
-            self.say("ERROR: site folder is not a git clone.")
+        if not site or not os.path.isdir(site):
+            self.say("ERROR: set a valid site folder first (the TOP folder of your RubberNaut clone).")
+            return
+        site, note = resolve_site(site)
+        if note:
+            self.say(note)
+            self.site_edit.setText(site)
+            save_site_to_config(site)
+        if not os.path.isdir(os.path.join(site, ".git")):
+            self.say("ERROR: no .git found in %s - set the Site folder to the TOP folder of "
+                     "your RubberNaut clone (the one containing .git, _config.yml, _journal)." % site)
             return
         for args in (["git", "add", "_journal", "resources"],
                      ["git", "commit", "-m", "RNcom: publish docx pages @%s" % utc_postdate()],
