@@ -55,11 +55,12 @@ Fill in the SCENE bracket, keep everything else:
 
 1. Name the file exactly `Rn+yyyy.mmdd-hhmm - Title.docx` (the publisher skips
    anything else).
-2. Put the chapter **title as the first line** (Title style) — the site hides its own
-   title line now, so the story text must open with the title.
+2. Optionally put the chapter **title as the first line** (Title style). With publisher
+   v07 this is automatic: if the .docx has no Title-styled line, the title from the
+   filename is inserted at the top of the story anyway.
 3. Embed at most 4 images, in the order they should appear in the text.
 4. Optional: `<docxname>.alts.txt` with one alt-text line per image; also optional
    `<docxname>.teaser.txt` (TOC blurb) and `<docxname>.synopsis.txt` (top-of-page blurb).
-5. Run `Rn_pubdocx.v06.py` (raw link:
-   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pubdocx.v06.py),
+5. Run `Rn_pubdocx.v07.py` (raw link:
+   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pubdocx.v07.py),
    choose the .docx, convert, then commit & push.

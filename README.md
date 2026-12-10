@@ -87,9 +87,9 @@ Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pubdocx.v06.py
+## Adding pages: Rn_pubdocx.v07.py
 
-Run `python3 Rn_pubdocx.v06.py` (needs PySide6 and Pillow). The script is named
+Run `python3 Rn_pubdocx.v07.py` (needs PySide6 and Pillow). The script is named
 `Rn_pubdocx.vxx.py` — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
@@ -104,10 +104,12 @@ reported and skipped. For each valid file the script:
    optimized for the web (photos become JPEG quality 85, max side 1600px — typically ~10x
    smaller than a raw PNG; a fully opaque alpha channel is dropped first, so RGBA PNG
    photos also become JPEGs; real transparency is kept as optimized PNG),
-3. warns in the log when Pillow is missing (images stored unoptimized), when a docx has
-   more than 4 images (planned max per PostPage), when there is no Title heading at the
-   top, and when overwriting an existing post (the permalink is kept stable on
-   overwrite; a different docx with the same title gets the `-hhmm` suffix),
+3. if the docx has no Title/Heading-styled line, inserts the chapter title (from the
+   filename) as an H1 at the very top of the story text, so every PostPage opens with a
+   visible chapter title; otherwise warns in the log when Pillow is missing (images
+   stored unoptimized), when a docx has more than 4 images (planned max per PostPage),
+   and when overwriting an existing post (the permalink is kept stable on overwrite;
+   a different docx with the same title gets the `-hhmm` suffix),
 4. logs everything in its window; the optional [Commit && push] button commits the
    new files in the site repo so the TOC picks them up after the next Pages build.
 
@@ -122,5 +124,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.51`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.52`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

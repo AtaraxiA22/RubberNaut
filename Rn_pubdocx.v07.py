@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v07: if the .docx has no Title/Heading line, the chapter title (from the
+#   filename) is inserted as an H1 at the very top of the story text, so every PostPage
+#   opens with a visible chapter title even when the docx was not styled in Word.
 # Rn_pubdocx v06: re-publishing (overwriting) an existing post no longer moves its URL -
 #   the post's own current permalink is excluded from the collision set. Also:
 #   optimize_image drops a FULLY OPAQUE alpha channel before deciding, so
@@ -42,7 +45,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v06"
+APP_VERSION = "v07"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -350,7 +353,8 @@ def publish(docx_path, site_root, postdate=None):
     if img_count > 4:
         print("WARNING: %d images in this docx (planned max is 4 per PostPage)" % img_count)
     if not any(k == "h1" for k, _, _r in blocks):
-        print("WARNING: no title heading (Title style) found in the docx - the PostPage text will not start with a visible chapter title")
+        print("NOTE: no Title/Heading line in the docx - inserting the chapter title from the filename at the top of the story")
+        blocks.insert(0, ("h1", title, None))
     images = {rid: optimize_image(e, d) for rid, (e, d) in images.items()}
     postdate = postdate or utc_postdate()
     teaser = read_sidecar(docx_path, "teaser")

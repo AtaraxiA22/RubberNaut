@@ -634,6 +634,13 @@ article.post .body img {
   height: auto;
 }
 
+/* Chapter title at the top of the story text (publisher v07 inserts it as an H1
+   when the .docx has no Title-styled line) */
+article.post .body h1 {
+  font-size: 1.4em;
+  margin: 0.4em 0;
+}
+
 /* Content width (Settings) — readability research puts the ideal line at
    ~50–75 characters, so Standard = 80ch, Narrow = 60ch, Wide = 100ch */
 body.width-narrow .banner-inner,

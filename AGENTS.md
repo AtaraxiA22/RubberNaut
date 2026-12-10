@@ -44,7 +44,7 @@ important things to the repo.
 - RubberNaut is a static Jekyll site on GitHub Pages with the custom domain
   rubbernaut.com. There is no server and no login. Commit and push, and the site
   rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.51).
+- Site version: the `rncom_version` setting in the site config (currently v03.52).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
@@ -53,7 +53,7 @@ important things to the repo.
   shown to visitors; visitors see `yyyy.mmdd-hhmm - Page Title`. Any old seconds part
   (like `-1430.05`) is chopped off. The Table of Contents page builds itself from
   these files on every site build — no manual editing of the TOC.
-- New pages are added with the publisher script `Rn_pubdocx.v06.py` (repo root, current
+- New pages are added with the publisher script `Rn_pubdocx.v07.py` (repo root, current
   version), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pubdocx.vxx.py`; EVERY new iteration increments the version number in both the
@@ -80,8 +80,10 @@ important things to the repo.
   date, URL, or copyright/license line baked into the image — the site renders its own
   "©{year} by AtaraxiA - all rights reserved" (@26.1128; CC BY-SA is deprecated and must
   never appear). Alt text per image via the `<name>.alts.txt` sidecar.
-- The publisher script warns (in its log) when a docx has >4 images, no Title heading
-  at the top, or Pillow missing, and keeps a post's permalink stable when re-published.
+- The publisher script (v07+) inserts the chapter title (from the filename) as an H1 at
+  the top of the story text when the docx has no Title/Heading-styled line, so every
+  PostPage opens with a visible title. It also warns (in its log) when a docx has >4
+  images or Pillow is missing, and keeps a post's permalink stable when re-published.
 
 ## Delivery
 
