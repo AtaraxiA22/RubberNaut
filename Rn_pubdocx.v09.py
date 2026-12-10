@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Rn_pubdocx v09: the Commit&&push button now runs 'git pull --rebase' BEFORE 'git push',
+#   so a local clone that is behind the remote (e.g. after the agent pushed site updates)
+#   no longer fails with "rejected: fetch first" - it rebases the local publish commit on
+#   top of the latest main and pushes. If there is nothing new to commit, it just pushes.
 # Rn_pubdocx v08: the Site folder is resolved to the repo ROOT automatically - if it is
 #   pointed at a subfolder (e.g. .../_journal), the script walks up to the nearest folder
 #   containing _config.yml, says so in the log, and saves the corrected path. This avoids
@@ -49,7 +53,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v08"
+APP_VERSION = "v09"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -542,12 +546,24 @@ class PublisherWindow(_WindowBase):
             self.say("ERROR: no .git found in %s - set the Site folder to the TOP folder of "
                      "your RubberNaut clone (the one containing .git, _config.yml, _journal)." % site)
             return
-        for args in (["git", "add", "_journal", "resources"],
-                     ["git", "commit", "-m", "RNcom: publish docx pages @%s" % utc_postdate()],
-                     ["git", "push"]):
+
+        def run(args):
             r = subprocess.run(args, cwd=site, capture_output=True, text=True)
             self.say("$ %s" % " ".join(args))
             self.say((r.stdout + r.stderr).strip() or "(ok)")
+            return r
+
+        run(["git", "add", "_journal", "resources"])
+        staged = subprocess.run(["git", "status", "--porcelain", "--", "_journal", "resources"],
+                                cwd=site, capture_output=True, text=True)
+        if staged.stdout.strip():
+            run(["git", "commit", "-m", "RNcom: publish docx pages @%s" % utc_postdate()])
+        else:
+            self.say("nothing new to commit - just pulling and pushing the existing commit")
+        # pull --rebase BEFORE push: if the remote main moved ahead (e.g. agent pushed site
+        # updates), the local publish commit is replayed on top instead of being rejected
+        run(["git", "pull", "--rebase"])
+        run(["git", "push"])
 
 
 def main():
