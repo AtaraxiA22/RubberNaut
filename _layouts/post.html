@@ -34,8 +34,10 @@ layout: default
 <script>
 (function () {
   // Keyboard paging: in 2-column reader mode, left/right arrows page the screens
-  // of this PostPage and up/down do nothing special; in single-column scroll
-  // mode, up/down scroll one full screen and left/right go to the prev/next PostPage.
+  // Keyboard: up/down ALWAYS go to the next/previous PostPage (next = newer story,
+  // matching the header's Next link; at the first/last entry they fall back to
+  // scrolling one screen in single-column scroll mode). Left/right page screens
+  // in multi-column mode and go to the prev/next PostPage in scroll mode.
   var PREV_URL = {% if prev_url != "" %}"{{ prev_url | relative_url }}"{% else %}""{% endif %};
   var NEXT_URL = {% if next_url != "" %}"{{ next_url | relative_url }}"{% else %}""{% endif %};
   document.addEventListener('keydown', function (e) {
@@ -43,8 +45,14 @@ layout: default
     var twoCol = (document.body.classList.contains('cols-2') || document.body.classList.contains('cols-3') || document.body.classList.contains('cols-4')) && !document.body.classList.contains('pager-off');
     if (twoCol && e.key === 'ArrowLeft') { scr(-1); e.preventDefault(); }
     else if (twoCol && e.key === 'ArrowRight') { scr(1); e.preventDefault(); }
-    else if (!twoCol && e.key === 'ArrowUp') { window.scrollBy({ top: -Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
-    else if (!twoCol && e.key === 'ArrowDown') { window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') {
+      if (NEXT_URL) { location.href = NEXT_URL; }
+      else if (!twoCol) { window.scrollBy({ top: -Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
+    }
+    else if (e.key === 'ArrowDown') {
+      if (PREV_URL) { location.href = PREV_URL; }
+      else if (!twoCol) { window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
+    }
     else if (e.key === 'ArrowLeft' && PREV_URL) { location.href = PREV_URL; }
     else if (e.key === 'ArrowRight' && NEXT_URL) { location.href = NEXT_URL; }
   });
