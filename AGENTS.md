@@ -44,7 +44,7 @@ important things to the repo.
 - RubberNaut is a static Jekyll site on GitHub Pages with the custom domain
   rubbernaut.com. There is no server and no login. Commit and push, and the site
   rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.60).
+- Site version: the `rncom_version` setting in the site config (currently v03.61).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
