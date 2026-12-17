@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Rn_pub v15: fix_md_images now percent-encodes unsafe chars in image destinations
+#   (space -> %20 etc.) instead of wrapping them in <...> - Jekyll/kramdown parses the
+#   classic ![alt](url "title") form reliably, so no stray brackets in the URL.
 # Rn_pub v14: .md image links are repaired at publish time (fix_md_images): escaped
 #   brackets \[ \] are unescaped, site-relative paths get the _config.yml baseurl
 #   prefix (baseurl is read from the site folder), existing {{ ... | relative_url }}
@@ -76,7 +79,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v14"
+APP_VERSION = "v15"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -432,8 +435,9 @@ def fix_md_images(text, base):
             new = dest
         else:
             new = (base.rstrip("/") + "/" + dest.lstrip("/")) if base else ("/" + dest.lstrip("/"))
-        if any(c.isspace() for c in new):
-            new = "<" + new + ">"
+        # percent-encode anything unsafe in the destination (spaces -> %20 etc.);
+        # kramdown parses the classic ![alt](url "title") form reliably
+        new = re.sub(r"[^A-Za-z0-9\-._~+@/']", lambda mm: "%%%02X" % ord(mm.group(0)), new)
         out = "![%s](%s" % (alt, new)
         if title:
             out += " " + title
