@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# Rn_pub v14: .md image links are repaired at publish time (fix_md_images): escaped
+#   brackets \[ \] are unescaped, site-relative paths get the _config.yml baseurl
+#   prefix (baseurl is read from the site folder), existing {{ ... | relative_url }}
+#   image paths are converted to plain baseurl paths, and destinations with spaces
+#   are wrapped in <...> - so images in /assets/img/ or /resources/ actually render.
 # Rn_pub v13: the file picker and publish() now also accept .md journal files
 #   (picker filter "*.docx *.md", button "Choose journal file(s)..."); a .md file
 #   named Rn+yyyy.mmdd-hhmm - Title.md is published as-is (markdown body, no image
@@ -71,7 +76,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v13"
+APP_VERSION = "v14"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -387,12 +392,62 @@ def md_to_blocks(text):
     return blocks
 
 
+def site_baseurl(site_root):
+    """baseurl from the site's _config.yml (e.g. '/RubberNaut'), or '' if absent."""
+    try:
+        with open(os.path.join(site_root, "_config.yml"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("baseurl:"):
+                    return line.split(":", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return ""
+
+
+IMG_MD_RE = re.compile(r"!\[([^\]]*)\]\(([^)]*)\)")
+
+
+def fix_md_images(text, base):
+    """Make image links in a plain .md manuscript actually render on the built site:
+    unescape '\\[' '\\]' (which print literally), prefix site-relative paths with the
+    baseurl, convert {{ ... | relative_url }} destinations to plain baseurl paths,
+    and wrap destinations containing spaces in <...>."""
+    text = text.replace("\\[", "[").replace("\\]", "]")
+
+    def repl(m):
+        alt, inner = m.group(1), m.group(2).strip()
+        title = ""
+        tm = re.search(r'\s+("[^"]*")\s*$', inner)
+        if tm:
+            title = tm.group(1)
+            dest = inner[:tm.start()].strip()
+        else:
+            dest = inner
+        if dest.startswith("<") and dest.endswith(">"):
+            dest = dest[1:-1]
+        pm = re.match(r"\{\{\s*[\'\"]([^\'\"]+)[\'\"][^}]*relative_url[^}]*\}\}", dest)
+        if pm:
+            dest = pm.group(1)
+        if re.match(r"(?i)^https?://", dest):
+            new = dest
+        else:
+            new = (base.rstrip("/") + "/" + dest.lstrip("/")) if base else ("/" + dest.lstrip("/"))
+        if any(c.isspace() for c in new):
+            new = "<" + new + ">"
+        out = "![%s](%s" % (alt, new)
+        if title:
+            out += " " + title
+        return out + ")"
+
+    return IMG_MD_RE.sub(repl, text)
+
+
 def publish(docx_path, site_root, postdate=None):
     """Convert one .docx into a site post + extracted images. Returns the post path."""
     sni, stamp, title = parse_docx_name(docx_path)
     if re.search(r"\.md$", docx_path, re.IGNORECASE):
         with open(docx_path, encoding="utf-8") as f:
-            blocks = md_to_blocks(f.read())
+            blocks = md_to_blocks(fix_md_images(f.read(), site_baseurl(site_root)))
         images = {}
     else:
         blocks, images = docx_to_markdown(docx_path)

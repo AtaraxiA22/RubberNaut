@@ -44,7 +44,7 @@ important things to the repo.
 - RubberNaut is a static Jekyll site on GitHub Pages with the custom domain
   rubbernaut.com. There is no server and no login. Commit and push, and the site
   rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.63).
+- Site version: the `rncom_version` setting in the site config (currently v03.64).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
@@ -53,7 +53,7 @@ important things to the repo.
   shown to visitors; visitors see `yyyy.mmdd-hhmm - Page Title`. Any old seconds part
   (like `-1430.05`) is chopped off. The Table of Contents page builds itself from
   these files on every site build — no manual editing of the TOC.
-- New pages are added with the publisher script `Rn_pub.v13.py` (repo root, current
+- New pages are added with the publisher script `Rn_pub.v14.py` (repo root, current
   version), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the

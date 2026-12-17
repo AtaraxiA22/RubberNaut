@@ -89,10 +89,10 @@ Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pub.v13.py
+## Adding pages: Rn_pub.v14.py
 
-Run `python3 Rn_pub.v13.py` (needs PySide6 and Pillow). The script is named
-`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13) — every new iteration increments the version number (if in doubt,
+Run `python3 Rn_pub.v14.py` (needs PySide6 and Pillow). The script is named
+`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, spaces wrapped) — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
 order) — are written into the post's front matter / image alt attributes. It opens the
@@ -130,5 +130,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.63`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.64`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
