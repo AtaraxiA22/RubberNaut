@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Rn_pub v12: renamed from Rn_pubdocx.vxx.py to the shorter Rn_pub.vxx.py (user-set
+#   @26.1214); version still increments per iteration (v11 -> v12), file name and
+#   APP_VERSION match, window title shows "Rn_pub <ver>".
 # Rn_pubdocx v11: the Commit&&push button first ABORTS any stuck rebase
 #   (git rebase --abort when .git/rebase-merge exists), so a conflicted rebase left
 #   behind by an earlier run can never wedge the button ("not currently on a branch").
@@ -64,7 +67,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v11"
+APP_VERSION = "v12"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -466,7 +469,7 @@ class PublisherWindow(_WindowBase):
         if not HAVE_QT:
             raise RuntimeError("PySide6 is not installed; GUI unavailable")
         super().__init__()
-        self.setWindowTitle("Rn_pubdocx %s" % APP_VERSION)
+        self.setWindowTitle("Rn_pub %s" % APP_VERSION)
         self.resize(720, 520)
         self.docx_files = []
         central = QWidget(self)

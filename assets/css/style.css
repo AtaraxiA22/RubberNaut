@@ -215,6 +215,11 @@ a:hover {
   margin: 0.15em 0;
 }
 
+/* prev/next entry arrows (and TOC link) stand out bold in the header nav */
+.hdr-nav a {
+  font-weight: bold;
+}
+
 .hdr-page {
   font-size: 1.1em;
   font-weight: bold;
