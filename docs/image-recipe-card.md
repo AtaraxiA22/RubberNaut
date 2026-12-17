@@ -61,8 +61,8 @@ Fill in the SCENE bracket, keep everything else:
 3. Embed at most 4 images, in the order they should appear in the text.
 4. Optional: `<docxname>.alts.txt` with one alt-text line per image; also optional
    `<docxname>.teaser.txt` (TOC blurb) and `<docxname>.synopsis.txt` (top-of-page blurb).
-5. Run `Rn_pub.v15.py` (raw link:
-   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v15.py).
+5. Run `Rn_pub.v16.py` (raw link:
+   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v16.py).
    The picker accepts .docx and .md (a .md named Rn+yyyy.mmdd-hhmm - Title.md is
    published as-is).
    Set the Site folder to the TOP folder of your RubberNaut clone (v08 auto-corrects

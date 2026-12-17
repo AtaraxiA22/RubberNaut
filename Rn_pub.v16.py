@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Rn_pub v16: fix_md_images unescapes ANY number of backslashes before brackets
+#   (\[ , \\[ ... all become plain brackets) and only percent-encodes site-relative
+#   destinations - absolute http(s):// URLs are left untouched.
 # Rn_pub v15: fix_md_images now percent-encodes unsafe chars in image destinations
 #   (space -> %20 etc.) instead of wrapping them in <...> - Jekyll/kramdown parses the
 #   classic ![alt](url "title") form reliably, so no stray brackets in the URL.
@@ -79,7 +82,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v15"
+APP_VERSION = "v16"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -414,8 +417,10 @@ def fix_md_images(text, base):
     """Make image links in a plain .md manuscript actually render on the built site:
     unescape '\\[' '\\]' (which print literally), prefix site-relative paths with the
     baseurl, convert {{ ... | relative_url }} destinations to plain baseurl paths,
-    and wrap destinations containing spaces in <...>."""
-    text = text.replace("\\[", "[").replace("\\]", "]")
+    and percent-encode unsafe destination chars (spaces -> %20)."""
+    # unescape any number of backslashes before a bracket (\[ , \\[ ...) so the
+    # image syntax is recognized no matter how the editor escaped it
+    text = re.sub(r"\\+(?=[\[\]])", "", text)
 
     def repl(m):
         alt, inner = m.group(1), m.group(2).strip()
@@ -432,12 +437,12 @@ def fix_md_images(text, base):
         if pm:
             dest = pm.group(1)
         if re.match(r"(?i)^https?://", dest):
-            new = dest
+            new = dest  # absolute web URL: leave untouched
         else:
             new = (base.rstrip("/") + "/" + dest.lstrip("/")) if base else ("/" + dest.lstrip("/"))
-        # percent-encode anything unsafe in the destination (spaces -> %20 etc.);
-        # kramdown parses the classic ![alt](url "title") form reliably
-        new = re.sub(r"[^A-Za-z0-9\-._~+@/']", lambda mm: "%%%02X" % ord(mm.group(0)), new)
+            # percent-encode anything unsafe in a site-relative destination (spaces -> %20 etc.);
+            # kramdown parses the classic ![alt](url "title") form reliably
+            new = re.sub(r"[^A-Za-z0-9\-._~+@/']", lambda mm: "%%%02X" % ord(mm.group(0)), new)
         out = "![%s](%s" % (alt, new)
         if title:
             out += " " + title
