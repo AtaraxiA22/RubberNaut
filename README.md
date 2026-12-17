@@ -89,16 +89,16 @@ Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pub.v12.py
+## Adding pages: Rn_pub.v13.py
 
-Run `python3 Rn_pub.v12.py` (needs PySide6 and Pillow). The script is named
-`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12) — every new iteration increments the version number (if in doubt,
+Run `python3 Rn_pub.v13.py` (needs PySide6 and Pillow). The script is named
+`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13) — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
 order) — are written into the post's front matter / image alt attributes. It opens the
 system file picker; select one or more `.docx` files (batch or single, any order).
-Each filename must be `Rn+yyyy.mmdd-hhmm - Title.docx` — files that don't match are
-reported and skipped. For each valid file the script:
+Each filename must be `Rn+yyyy.mmdd-hhmm - Title.docx` (or `.md`, published as-is) —
+files that don't match are reported and skipped. For each valid file the script:
 
 1. converts the .docx to a Markdown post in `<site>/_journal/Rn+yyyy.mmdd-hhmm - Title.md`
    (PostDate stamped as the current UTC `yyyy.mmdd-hhmm`),
@@ -130,5 +130,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.62`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.63`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

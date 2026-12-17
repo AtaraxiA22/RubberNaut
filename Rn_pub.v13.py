@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Rn_pub v13: the file picker and publish() now also accept .md journal files
+#   (picker filter "*.docx *.md", button "Choose journal file(s)..."); a .md file
+#   named Rn+yyyy.mmdd-hhmm - Title.md is published as-is (markdown body, no image
+#   extraction) - NAME_RE and read_sidecar accept .md too.
 # Rn_pub v12: renamed from Rn_pubdocx.vxx.py to the shorter Rn_pub.vxx.py (user-set
 #   @26.1214); version still increments per iteration (v11 -> v12), file name and
 #   APP_VERSION match, window title shows "Rn_pub <ver>".
@@ -67,7 +71,7 @@ import contextlib
 import io
 import xml.etree.ElementTree as ET
 
-APP_VERSION = "v12"
+APP_VERSION = "v13"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -77,7 +81,7 @@ NAME_RE = re.compile(
     r"(?P<h>\d{2})(?P<mi>\d{2})"
     r"(?P<ss>\.\d+)?"                      # optional legacy seconds slot — chopped off
     r" - (?P<title>.+?)"
-    r"\.docx$",
+    r"\.(docx|md)$",
     re.IGNORECASE,
 )
 
@@ -90,7 +94,7 @@ def parse_docx_name(filename):
     base = os.path.basename(filename)
     m = NAME_RE.match(base)
     if not m:
-        raise ValueError("filename must be 'Rn+yyyy.mmdd-hhmm - Title.docx' (SNI + stamp + ' - ' + title)")
+        raise ValueError("filename must be 'Rn+yyyy.mmdd-hhmm - Title.docx' or '.md' (SNI + stamp + ' - ' + title)")
     y, mo, d, h, mi = (int(m.group(k)) for k in ("y", "mo", "d", "h", "mi"))
     try:
         datetime.datetime(y, mo, d, h, mi)
@@ -167,7 +171,7 @@ def existing_permalinks(site_root):
 def read_sidecar(docx_path, kind):
     """Optional sidecar text next to the .docx: '<name>.teaser.txt' / '<name>.synopsis.txt'.
     Returns the stripped text, or None if the sidecar does not exist."""
-    base = re.sub(r"\.docx$", "", docx_path, flags=re.IGNORECASE)
+    base = re.sub(r"\.(docx|md)$", "", docx_path, flags=re.IGNORECASE)
     p = base + "." + kind + ".txt"
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:
@@ -365,10 +369,33 @@ def optimize_image(ext, data):
         return ext, data
 
 
+def md_to_blocks(text):
+    """Turn a plain .md manuscript into blocks: '#'-prefixed single-line paragraphs
+    become headings, the rest become plain paragraphs. Markdown image syntax inside
+    paragraphs passes through untouched (no image extraction from .md)."""
+    blocks = []
+    for para in re.split(r"\n\s*\n", text.strip()):
+        lines = [l for l in para.splitlines() if l.strip()]
+        if not lines:
+            continue
+        first = lines[0].lstrip()
+        hm = re.match(r"^(#{1,6})\s+(.*)$", first)
+        if hm and len(lines) == 1:
+            blocks.append(("h%d" % len(hm.group(1)), hm.group(2).strip(), None))
+        else:
+            blocks.append(("p", para.strip(), None))
+    return blocks
+
+
 def publish(docx_path, site_root, postdate=None):
     """Convert one .docx into a site post + extracted images. Returns the post path."""
     sni, stamp, title = parse_docx_name(docx_path)
-    blocks, images = docx_to_markdown(docx_path)
+    if re.search(r"\.md$", docx_path, re.IGNORECASE):
+        with open(docx_path, encoding="utf-8") as f:
+            blocks = md_to_blocks(f.read())
+        images = {}
+    else:
+        blocks, images = docx_to_markdown(docx_path)
     if not HAVE_PIL:
         print("WARNING: Pillow is not installed - images will be stored unoptimized")
     img_count = sum(1 for k, _, _r in blocks if k == "img")
@@ -485,7 +512,7 @@ class PublisherWindow(_WindowBase):
         row.addWidget(browse)
         lay.addLayout(row)
 
-        pick = QPushButton("Choose .docx file(s)…")
+        pick = QPushButton("Choose journal file(s)…")
         pick.clicked.connect(self.pick_docx)
         lay.addWidget(pick)
 
@@ -513,7 +540,7 @@ class PublisherWindow(_WindowBase):
 
     def pick_docx(self):
         files, _ = QFileDialog.getOpenFileNames(
-            self, "Choose journal .docx files", "", "Word documents (*.docx)")
+            self, "Choose journal file(s)\u2026", "", "Journal files (*.docx *.md);;Word documents (*.docx);;Markdown (*.md);;All files (*)")
         if files:
             self.docx_files = files
             self.say("selected %d file(s):" % len(files))
