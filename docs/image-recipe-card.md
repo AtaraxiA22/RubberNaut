@@ -29,7 +29,7 @@ square 1024x1024.
 2. Save photos as **JPEG**, not PNG. (The publisher also shrinks images automatically
    when Pillow is installed — v06 even converts PNG photos with a useless fully-opaque
    alpha channel.)
-3. **No text of any kind baked into the image** — no captions, no dates, no URLs, no
+3. **No text of any kind baked into the image** — and note (decision @26.1217): Rn_pub will NEVER add a watermark; images stay pixel-clean. Provenance/tracking for the NC/Taggerist side lives in the JPEG EXIF comment, not in pixels; the site renders its own copyright line at view time. — no captions, no dates, no URLs, no
    watermarks, no signatures, and NO copyright or license line. The site adds its own
    "© year by AtaraxiA - all rights reserved" line when the page is rendered. The old
    "Creative Commons BY-SA" wording is deprecated and must never appear, in images

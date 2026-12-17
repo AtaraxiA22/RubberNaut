@@ -75,6 +75,7 @@ important things to the repo.
   recipe card at `docs/image-recipe-card.md` so faces/style stay consistent (fixed
   character descriptions for Thalia, James, Lorraine; one style line; a copy-paste
   prompt template).
+- Decision @26.1217: Rn_pub does NOT watermark images (recipe-card rule stands; tracking lives in the EXIF comment on the NC/Taggerist side, the site renders its own © line).
 - Hard rules: max 4 images per PostPage; square 1024x1024; photos as JPEG (publisher (v06+) shrinks them automatically, dropping fully-opaque alpha); NO text, watermark,
   date, URL, or copyright/license line baked into the image — the site renders its own
   "©{year} by AtaraxiA - all rights reserved" (@26.1128; CC BY-SA is deprecated and must
