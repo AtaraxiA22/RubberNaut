@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Rn_pub v17: .md-published entries now also get thumbnails - image links found in the
+#   .md (site-relative ones, after fix_md_images) are collected into the 'image:'/'images:'
+#   front matter, so the TOC row and the PostPage thumb strip work for .md posts exactly
+#   like for .docx posts. External http(s) images are not collected.
 # Rn_pub v16: fix_md_images unescapes ANY number of backslashes before brackets
 #   (\[ , \\[ ... all become plain brackets) and only percent-encodes site-relative
 #   destinations - absolute http(s):// URLs are left untouched.
@@ -81,8 +85,9 @@ import datetime
 import contextlib
 import io
 import xml.etree.ElementTree as ET
+from urllib.parse import unquote
 
-APP_VERSION = "v16"
+APP_VERSION = "v17"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "RNcom_publish_docx.config.txt")
 
@@ -290,7 +295,7 @@ def liquid_guard(text):
 
 
 def build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
-                  teaser=None, synopsis=None, permalink=None, alts=None):
+                  teaser=None, synopsis=None, permalink=None, alts=None, md_images=None):
     """Render the _journal/*.md content. Returns (post_text, image_files) where image_files
     maps rid -> (relpath_from_site_root, filename). 'alts' (optional) is a list of
     alt-text lines, one per image in document order (from the '<name>.alts.txt' sidecar);
@@ -325,6 +330,12 @@ def build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
         fm.append("images:")
         for relpath, _name in image_files.values():
             fm.append("  - %s" % yaml_quote("/" + relpath))
+    elif md_images:
+        # .md post: use its site-relative image links as TOC thumb + PostPage thumbs
+        fm.append("image: %s" % yaml_quote(md_images[0]))
+        fm.append("images:")
+        for p in md_images:
+            fm.append("  - %s" % yaml_quote(p))
     if teaser:
         fm.append("teaser: %s" % yaml_quote(teaser))
     if synopsis:
@@ -454,15 +465,30 @@ def fix_md_images(text, base):
 def publish(docx_path, site_root, postdate=None):
     """Convert one .docx into a site post + extracted images. Returns the post path."""
     sni, stamp, title = parse_docx_name(docx_path)
+    md_images = []
     if re.search(r"\.md$", docx_path, re.IGNORECASE):
+        base = site_baseurl(site_root)
         with open(docx_path, encoding="utf-8") as f:
-            blocks = md_to_blocks(fix_md_images(f.read(), site_baseurl(site_root)))
+            fixed = fix_md_images(f.read(), base)
+        blocks = md_to_blocks(fixed)
         images = {}
+        for mm in IMG_MD_RE.finditer(fixed):
+            inner = mm.group(2).strip()
+            tm = re.search(r'\s+("[^"]*")\s*$', inner)
+            dest = inner[:tm.start()].strip() if tm else inner
+            if dest.startswith("<") and dest.endswith(">"):
+                dest = dest[1:-1]
+            if re.match(r"(?i)^https?://", dest) or dest.startswith("{{"):
+                continue  # external or already-liquid: not a site thumbnail
+            p = unquote(dest)
+            if base and p.startswith(base + "/"):
+                p = p[len(base):]  # back to site-root-relative "/assets/img/..."
+            md_images.append(p)
     else:
         blocks, images = docx_to_markdown(docx_path)
     if not HAVE_PIL:
         print("WARNING: Pillow is not installed - images will be stored unoptimized")
-    img_count = sum(1 for k, _, _r in blocks if k == "img")
+    img_count = sum(1 for k, _, _r in blocks if k == "img") + len(md_images)
     if img_count > 4:
         print("WARNING: %d images in this docx (planned max is 4 per PostPage)" % img_count)
     if not any(k == "h1" for k, _, _r in blocks):
@@ -495,7 +521,7 @@ def publish(docx_path, site_root, postdate=None):
             pass
     permalink = chapter_permalink(stamp, title, taken=taken)
     post_text, image_files = build_post_md(sni, stamp, title, blocks, images, site_root, postdate,
-                                           teaser=teaser, synopsis=synopsis, permalink=permalink, alts=alts)
+                                           teaser=teaser, synopsis=synopsis, permalink=permalink, alts=alts, md_images=md_images)
     with open(post_path, "w", encoding="utf-8") as f:
         f.write(post_text)
     for rid, (relpath, name) in image_files.items():
