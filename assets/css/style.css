@@ -276,25 +276,27 @@ body.titlepage {
 body.titlepage main.title-main {
   max-width: 70ch;
   margin: 0 auto;
-  padding: 6vh 1em 2em;
+  padding: 12vh 1em 2em;
   text-align: center;
 }
 
+/* v03.71 minimal text-first title page: small logo, huge title */
 .title-main .logo {
-  /* enlarge to fit the browser window, keeping proportions */
-  width: clamp(260px, 55vw, 680px);
-  max-width: 92vw;
+  width: clamp(96px, 18vw, 160px);
+  max-width: 40vw;
   height: auto;
+  border-radius: 10px;
+  border: 1px solid #555;
 }
 
 .site-title {
-  font-size: clamp(1.7em, 4.5vw, 2.6em);
-  letter-spacing: 0.06em;
-  margin: 0.7em 0 0.2em;
+  font-size: clamp(2.4em, 8vw, 4.2em);
+  letter-spacing: 0.08em;
+  margin: 0.5em 0 0.15em;
 }
 
 .subtitle {
-  font-size: clamp(1em, 2.2vw, 1.25em);
+  font-size: clamp(0.95em, 2vw, 1.15em);
   color: #ccc;
 }
 
@@ -304,16 +306,20 @@ body.titlepage main.title-main {
 
 .biglink {
   display: inline-block;
-  border: 1px solid #fff;
-  padding: 0.6em 1.4em;
+  background: #f90;
+  color: #000;
+  border: 1px solid #f90;
+  border-radius: 999px;
+  padding: 0.55em 1.6em;
   text-decoration: none;
   font-size: 1.1em;
+  font-weight: bold;
 }
 
 .biglink:hover {
-  background: #f90;
+  background: #fff;
   color: #000;
-  border-color: #f90;
+  border-color: #fff;
 }
 
 .copyright {

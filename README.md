@@ -7,7 +7,7 @@ github.io address is the working one). © 2026 by AtaraxiA — all rights reserv
 
 ## Site layout (RNcom v03)
 
-- `/` — **Title Page**: logo, title, subtitle, "By AtaraxiA", © 2026, and a
+- `/` — **Title Page** (minimal text-first, v03.71): small rounded logo, huge title, subtitle, "By AtaraxiA", © year, and a
   [Table of Contents] link.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
   `_journal/` collection. Each row starts with a 50×50 thumbnail of the page's first
@@ -54,8 +54,8 @@ github.io address is the working one). © 2026 by AtaraxiA — all rights reserv
   opens the PostPage. PostPages jump between stories with the ↑ / ↓ keyboard arrow keys
   (↑ = next entry, ↓ = previous entry; at the first/last entry they scroll one screen
   instead), while ← / → page between stories in scroll mode, and in 2-4 column reader
-  mode the on-screen ← / → buttons page one screen of text at a time. The title page
-  scales its logo to fit the browser window.
+  mode the on-screen ← / → buttons page one screen of text at a time. The title page is minimal text-first (v03.71): small rounded logo,
+  huge title, orange pill enter button.
 
 The TOC is generated from the `_journal/` collection at every site build, so adding,
 renaming, or deleting a page file automatically updates the table on the next build —
@@ -131,5 +131,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.70`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.71`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
