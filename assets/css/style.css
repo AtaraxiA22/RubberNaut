@@ -392,6 +392,71 @@ td.col-thumb {
   display: block;
 }
 
+/* Hub page (/hub.html): 'RubberNaut' header + two single-cell columns */
+.hub-title {
+  text-align: center;
+  font-size: clamp(2em, 6vw, 3.2em);
+  letter-spacing: 0.08em;
+  margin: 0.6em 0;
+}
+
+/* v03.74: hub = stacked ROWS with full-size images, not side-by-side thumbnail columns */
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2em;
+  max-width: 70ch;
+  margin: 1em auto;
+}
+
+.hub-cell {
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 1em;
+}
+
+.hub-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #555;
+  margin: 0 0 0.8em;
+}
+
+.hub-link {
+  display: block;
+  font-size: 1.25em;
+  font-weight: bold;
+  color: #f90;
+  text-decoration: none;
+  margin: 0.2em 0;
+}
+
+.hub-link:hover {
+  text-decoration: underline;
+}
+
+.hub-syn {
+  color: #999;
+  font-size: 0.95em;
+  margin: 0.3em 0 0;
+}
+
+.hublink {
+  margin-top: 1.2em;
+}
+
+.hublink a {
+  color: #f90;
+}
+
+body.theme-light .hub-cell { border-color: #bbb; }
+body.theme-light .hub-syn { color: #555; }
+body.theme-light .hub-link, body.theme-light .hublink a { color: #c60; }
+
 /* Date columns: fixed 14ch so the full 14-char stamp (yyyy.mmdd-hhmm) never clips;
    data cells nowrap; header cells may still wrap the sort buttons */
 th.col-story,

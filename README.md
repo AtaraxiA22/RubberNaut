@@ -7,8 +7,8 @@ github.io address is the working one). © 2026 by AtaraxiA — all rights reserv
 
 ## Site layout (RNcom v03)
 
-- `/hub.html` — **hub page** (v03.73): "RubberNaut" header + two cells (thumbnail, linked title,
-  ~20-word synopsis) for the Manifesto site and the Journal; linked from the title page.
+- `/hub.html` — **hub page** (v03.73): "RubberNaut" header + two stacked rows, each with a full-width image, linked title and
+  ~20-word synopsis, for the Manifesto site and the Journal; linked from the title page.
 - `/` — **Title Page** (minimal text-first, v03.71): small rounded logo, huge title, subtitle, "By AtaraxiA", © year, and a
   [Table of Contents] link.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
@@ -135,5 +135,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.73`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.74`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
