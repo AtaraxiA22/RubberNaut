@@ -635,6 +635,12 @@ body.theme-light .synopsis {
   font-size: 0.85em;
   color: #888;
   margin-top: 0.2em;
+  /* v03.94: clamp the TOC teaser to 2 lines with an ellipsis so rows stay compact;
+     the full text is still in the page meta description and on hover (title attr) */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 body.theme-light .teaser {
