@@ -20,8 +20,18 @@ title: "RubberNaut — two sites"
 <meta name="twitter:title" content="{{ page.title | escape }}"/>
 <meta name="twitter:description" content="RubberNaut — two sites: the Latexistentialism Manifesto for Elders and The Journal of Thalia."/>
 <meta name="twitter:image" content="{{ site.url }}/assets/img/og-card.jpg"/>
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} - RSS feed" href="{{ site.url }}/feed.xml"/>
 <title>{{ page.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RubberNaut",
+  "url": "{{ site.url }}/",
+  "description": "RubberNaut — two sites: the Latexistentialism Manifesto for Elders and The Journal of Thalia."
+}
+</script>
 </head>
 <body class="hubpage">
 <main class="page">

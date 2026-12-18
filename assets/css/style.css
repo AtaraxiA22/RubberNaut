@@ -450,6 +450,12 @@ td.col-thumb {
   font-size: 1em;
 }
 
+/* v03.88: reserve square space for story/hub images (all are 1024x1024 per the recipe card) so the page
+   does not jump while images load - helps slow phone connections most */
+.hub-thumb, .thumbs .thumb img, article.post .body img {
+  aspect-ratio: 1 / 1;
+}
+
 .hub-syn {
   color: #999;
   font-size: 0.95em;

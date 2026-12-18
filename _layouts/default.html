@@ -25,8 +25,25 @@
 <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }} &mdash; {% endif %}{{ site.title | escape }}"/>
 <meta name="twitter:description" content="{% if page.teaser %}{{ page.teaser | escape }}{% else %}{{ site.description | escape }}{% endif %}"/>
 <meta name="twitter:image" content="{{ site.url }}/assets/img/og-card.jpg"/>
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} - RSS feed" href="{{ site.url }}/feed.xml"/>
 <title>{% if page.title %}{{ page.title }} &mdash; {% endif %}{{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}"/>
+<script type="application/ld+json">
+{% if page.storydate %}{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ page.title | escape }}",
+  "author": { "@type": "Person", "name": "{{ site.author | escape }}" },
+  "datePublished": "{{ site.time | date_to_xmlschema }}",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ site.url }}{{ page.url }}" }{% if page.image %},
+  "image": "{{ site.url }}{{ page.image }}"{% endif %}
+}{% else %}{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title | escape }}",
+  "url": "{{ site.url }}{{ page.url }}"
+}{% endif %}
+</script>
 </head>
 <body>
 {% unless page.layout == 'title' %}

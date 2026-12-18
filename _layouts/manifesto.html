@@ -18,8 +18,17 @@
 <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }} &mdash; {% endif %}ElderRubber Manifesto"/>
 <meta name="twitter:description" content="Latexistentialism Manifesto for Elders{% if page.title %} &mdash; {{ page.title | escape }}{% endif %}"/>
 <meta name="twitter:image" content="{{ site.url }}/assets/img/og-card.jpg"/>
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} - RSS feed" href="{{ site.url }}/feed.xml"/>
 <title>{% if page.title %}{{ page.title }} &mdash; {% endif %}ElderRubber Manifesto</title>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ElderRubber Manifesto{% if page.title %} - {{ page.title | escape }}{% endif %}",
+  "url": "{{ site.url }}{{ page.url }}"
+}
+</script>
 </head>
 <body class="manifestopage">
 <main class="page">

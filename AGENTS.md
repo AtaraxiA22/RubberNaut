@@ -55,7 +55,9 @@ important things to the repo.
 - SEO (v03.87): canonical link + Open Graph/Twitter cards on all layouts (card image
   /assets/img/og-card.jpg, JPEG not webp); redirect stubs are noindex; /sitemap.xml generated from
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
-- Site version: the `rncom_version` setting in the site config (currently v03.87).
+- SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
+  /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
+- Site version: the `rncom_version` setting in the site config (currently v03.88).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like

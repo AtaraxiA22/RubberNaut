@@ -1,0 +1,23 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | escape }}</title>
+    <link>{{ site.url }}/</link>
+    <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>{{ site.description | escape }}</description>
+    <language>en-us</language>
+    <lastBuildDate>{{ site.time | date_to_rss }}</lastBuildDate>
+    {% assign posts = site.journal | sort: "date" | reverse %}
+    {% for post in posts %}
+    <item>
+      <title>{{ post.title | escape }}</title>
+      <link>{{ site.url }}{{ post.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+      <pubDate>{{ post.date | date_to_rss }}</pubDate>
+      <description>{% if post.teaser %}{{ post.teaser | escape }}{% else %}{{ post.title | escape }} (storydate {{ post.storydate }}){% endif %}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

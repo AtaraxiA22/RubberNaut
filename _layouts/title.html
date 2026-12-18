@@ -19,8 +19,18 @@
 <meta name="twitter:title" content="{{ site.title | escape }}"/>
 <meta name="twitter:description" content="{{ site.description | escape }}"/>
 <meta name="twitter:image" content="{{ site.url }}/assets/img/og-card.jpg"/>
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} - RSS feed" href="{{ site.url }}/feed.xml"/>
 <title>{{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site.title | escape }}",
+  "url": "{{ site.url }}/",
+  "description": "{{ site.description | escape }}"
+}
+</script>
 </head>
 <body class="titlepage">
 <main class="title-main">
