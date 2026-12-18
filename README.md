@@ -21,8 +21,9 @@ expected). © 2026 by AtaraxiA — all rights reserved.
 - **SEO extras** (v03.88): JSON-LD structured data on every layout (WebSite on hub/title, BlogPosting on
   PostPages with author AtaraxiA); RSS feed at `/feed.xml` (auto-discovered via a head link, lists all chapters
   newest first); square `aspect-ratio` reserved for images so pages don't jump while loading.
-- `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): small rounded logo, huge title,
-  subtitle, "By AtaraxiA", © year, adult label, and a [Table of Contents] link.
+- `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): rounded logo and title
+  (logo much larger, title ~33% smaller since v03.89), subtitle, "By AtaraxiA", © year, adult label, and a
+  [Table of Contents] link.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
   `_journal/` collection. Each row starts with a 50×50 thumbnail of the page's first
   image, then StoryDate, PostDate (UTC, orange), and the title link (soft-wrap at 80
@@ -147,5 +148,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.88`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.89`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

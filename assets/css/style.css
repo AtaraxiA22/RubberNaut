@@ -284,17 +284,17 @@ body.titlepage main.title-main {
   text-align: center;
 }
 
-/* v03.71 minimal text-first title page: small logo, huge title */
+/* v03.71 minimal text-first title page; v03.89: logo much larger, title ~33% smaller */
 .title-main .logo {
-  width: clamp(96px, 18vw, 160px);
-  max-width: 40vw;
+  width: clamp(160px, 34vw, 460px);
+  max-width: 80vw;
   height: auto;
   border-radius: 10px;
   border: 1px solid #555;
 }
 
 .site-title {
-  font-size: clamp(2.4em, 8vw, 4.2em);
+  font-size: clamp(1.6em, 5.3vw, 2.8em);
   letter-spacing: 0.08em;
   margin: 0.5em 0 0.15em;
 }
