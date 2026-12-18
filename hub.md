@@ -6,7 +6,7 @@ permalink: /hub.html
 <h1 class="hub-title">RubberNaut</h1>
 <div class="hub-grid">
   <div class="hub-cell">
-    <a href="https://raw.githubusercontent.com/AtaraxiA22/ElderRubber/main/README.md" target="_blank" rel="noopener"><img class="hub-thumb" src="{{ '/assets/img/toc-placeholder.png' | relative_url }}" alt="Latexistentialism Manifesto for Elders"/></a>
+    <a href="https://raw.githubusercontent.com/AtaraxiA22/ElderRubber/main/README.md" target="_blank" rel="noopener"><img class="hub-thumb" src="{{ '/assets/img/manifesto.jpg' | relative_url }}" alt="Latexistentialism Manifesto for Elders"/></a>
     <a class="hub-link" href="https://raw.githubusercontent.com/AtaraxiA22/ElderRubber/main/README.md" target="_blank" rel="noopener">Latexistentialism Manifesto for Elders</a>
     <p class="hub-syn">A plain-spoken manifesto on latex, dignity, and meaning in later life &mdash; essays for elders, not erotica.</p>
   </div>
