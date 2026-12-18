@@ -25,7 +25,7 @@ permalink: /toc.html
 {% assign posts = site.journal | sort: "storydate" %}
 {% for post in posts %}
 <tr data-story="{{ post.storydate }}" data-pub="{{ post.postdate }}">
-  <td class="col-thumb">{% if post.image %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ post.image | relative_url }}" alt="{{ post.title }}"/></a>{% endif %}</td>
+  <td class="col-thumb">{% if post.image %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ post.image | relative_url }}" alt="{{ post.title }}"/></a>{% else %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ '/assets/img/toc-placeholder.png' | relative_url }}" alt=""/></a>{% endif %}</td>
   <td class="col-story">{{ post.storydate }}</td>
   <td class="col-pub">{{ post.postdate }}</td>
   <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a>{% if post.teaser %}<div class="teaser">{{ post.teaser }}</div>{% endif %}</td>
