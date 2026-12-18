@@ -304,6 +304,15 @@ body.titlepage main.title-main {
   color: #ccc;
 }
 
+/* v03.90: the Nietzsche quote baked into the cover image, repeated as real text (readable on phones, indexable) */
+.cover-quote {
+  max-width: 46ch;
+  margin: 0.8em auto 0;
+  color: #aaa;
+  font-style: italic;
+  font-size: clamp(0.85em, 1.6vw, 1em);
+}
+
 .byline {
   margin: 0.2em 0 1.5em;
 }
