@@ -11,7 +11,8 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   header + two stacked full-width image rows, Journal first then Manifesto, each with a linked title and ~20-word
   synopsis; the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to local
   permalinks, CC BY-SA lines replaced per @26.1128, no bare email) so it shows as a real page with no GitHub
-  chrome. The old `/home.html` and `/hub.html` addresses redirect here.
+  chrome. The old `/home.html` and `/hub.html` addresses redirect here. The Journal row links to `/title.html`
+  (the journal title page, v03.86+), whose Table of Contents button then leads to `/toc.html`.
 - `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): small rounded logo, huge title,
   subtitle, "By AtaraxiA", © year, adult label, and a [Table of Contents] link.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
@@ -138,5 +139,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.85`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.86`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

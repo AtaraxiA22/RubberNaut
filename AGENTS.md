@@ -52,7 +52,7 @@ important things to the repo.
   (custom domain rubbernaut.com, HTTPS enforced since @26.1219; the old github.io address no
   longer serves the site - expected). There is no server and no login. Commit and push, and
   the site rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.85).
+- Site version: the `rncom_version` setting in the site config (currently v03.86).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
