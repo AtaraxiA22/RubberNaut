@@ -51,7 +51,9 @@ github.io address is the working one). © 2026 by AtaraxiA — all rights reserv
   images are height-capped so they stay inline inside one column), Standard (Verdana) or OpenDyslexic font, width (arrow-symbol buttons:
   narrow 60ch / standard 80ch / wide 100ch), Prev/Next paging vs scroll only, and a
   Reset-to-defaults button. TOC links are not underlined (underline on hover) and each row's thumbnail
-  opens the PostPage. PostPages jump between stories with the ↑ / ↓ keyboard arrow keys
+  opens the PostPage (posts without an image get an orange-bordered placeholder thumb,
+  v03.72), and a ~20-word `teaser` line under the title when the post has one (from the
+  `<name>.teaser.txt` sidecar at publish time). PostPages jump between stories with the ↑ / ↓ keyboard arrow keys
   (↑ = next entry, ↓ = previous entry; at the first/last entry they scroll one screen
   instead), while ← / → page between stories in scroll mode, and in 2-4 column reader
   mode the on-screen ← / → buttons page one screen of text at a time. The title page is minimal text-first (v03.71): small rounded logo,
@@ -131,5 +133,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.71`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.72`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
