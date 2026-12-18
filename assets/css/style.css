@@ -421,6 +421,7 @@ td.col-thumb {
   height: auto;
   max-height: 340px;
   object-fit: cover;
+  object-position: 50% 30%; /* crop band biased upward so faces/hats stay in frame */
   border-radius: 8px;
   border: 1px solid #555;
   margin: 0 0 0.8em;
