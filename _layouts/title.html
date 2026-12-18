@@ -34,9 +34,10 @@
 </head>
 <body class="titlepage">
 <main class="title-main">
-  <img class="logo" src="{{ '/assets/img/cover.webp' | relative_url }}" alt="{{ site.title }}" width="1024" height="1024"/>
+  <a class="logo-link" href="{{ '/cover.html' | relative_url }}" target="_blank" title="Open the cover full-size in a new tab"><img class="logo" src="{{ '/assets/img/cover.webp' | relative_url }}" alt="{{ site.title }}" width="1024" height="1024"/></a>
   <p class="cover-quote">&ldquo;For those who were seen dancing were thought to be insane by those who could not hear the music.&rdquo; &mdash; Nietzsche</p>
-  <h1 class="site-title">{{ site.title }}</h1>
+  {% assign tparts = site.title | split: ": " %}
+  <h1 class="site-title">{{ tparts[0] }}<span class="site-sub">{{ tparts[1] }}</span></h1>
   <p class="subtitle">{{ site.description }}</p>
   <p class="byline">By {{ site.author }}</p>
   <p class="adult-label">Adult Content &mdash; readers 18+ only</p>

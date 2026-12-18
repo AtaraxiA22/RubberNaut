@@ -313,6 +313,44 @@ body.titlepage main.title-main {
   font-size: clamp(0.85em, 1.6vw, 1em);
 }
 
+/* v03.91: title-page logo opens /cover.html (full-screen viewer) in a new tab; title split into two fixed lines */
+.title-main .logo-link {
+  display: inline-block;
+  cursor: zoom-in;
+}
+.site-sub {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.55em;
+  letter-spacing: 0.14em;
+  margin-top: 0.25em;
+}
+body.coverpage {
+  background: #000;
+  margin: 0;
+}
+body.coverpage .cover-main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.coverpage .cover-full {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  display: block;
+}
+body.coverpage .cover-back {
+  position: fixed;
+  top: 10px;
+  left: 14px;
+  color: #f90;
+  text-decoration: none;
+  z-index: 2;
+}
+
 .byline {
   margin: 0.2em 0 1.5em;
 }
