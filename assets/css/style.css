@@ -386,14 +386,16 @@ td.col-thumb {
   display: block;
 }
 
+/* Date columns: fixed 14ch so the full 14-char stamp (yyyy.mmdd-hhmm) never clips;
+   data cells nowrap; header cells may still wrap the sort buttons */
 th.col-story,
-td.col-story {
-  width: 16%;
+th.col-pub {
+  width: 14ch;
 }
 
-th.col-pub,
+td.col-story,
 td.col-pub {
-  width: 16%;
+  white-space: nowrap;
 }
 
 td.col-pub {
