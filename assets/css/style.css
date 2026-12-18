@@ -754,6 +754,18 @@ body.pager-off .screenpager {
   body.cols-4 .screenpager {
     display: none;
   }
+
+  /* v03.96: on phones the TOC grows with the page (one scroll, no nested scroll box)
+     and the PostDate column is hidden - the title text already begins with the story date */
+  .toctable {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  table.toc th.col-pub,
+  table.toc td.col-pub {
+    display: none;
+  }
 }
 
 /* In multi-column paging mode (screens wider than 700px, paging on) the columns

@@ -33,7 +33,8 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   StoryDate column was removed in v03.95) plus the teaser line clamped to 2 lines, then PostDate (UTC,
   orange, fixed 14ch, also ↓/↑ sortable). Clicking re-sorts the table live and remembers the choice in a
   cookie (default: title/date, newest first). If a "last read" cookie exists, an
-  [Open My last Read] link appears above the table.
+  [Open My last Read] link appears above the table. On phones (<=700px, v03.96) the table grows with
+  the page (single scroll, no inner scroll box) and the PostDate column is hidden.
 - **Contact** (flush right in the footer row, every page incl. the title page): an envelope icon
   linking to `https://fetlife.com/AtaraxiA`, opened in a new tab — FetLife members can
   private-message AtaraxiA straight from his profile. Hovering the icon instantly shows
@@ -151,5 +152,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.95`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.96`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
