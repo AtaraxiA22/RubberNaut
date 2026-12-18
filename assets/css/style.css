@@ -521,19 +521,15 @@ body.theme-light .hub-cell { border-color: #bbb; }
 body.theme-light .hub-syn { color: #555; }
 body.theme-light .hub-link, body.theme-light .hublink a { color: #c60; }
 
-/* Date columns: fixed 14ch so the full 14-char stamp (yyyy.mmdd-hhmm) never clips;
-   data cells nowrap; header cells may still wrap the sort buttons */
-th.col-story,
+/* v03.95: StoryDate column removed; the Title column is wide (table-layout: fixed gives it
+   all remaining width) and its link text begins with the storydate, so its sort buttons
+   order by date. PostDate keeps a fixed 14ch so the full stamp never clips */
 th.col-pub {
   width: 14ch;
 }
 
-td.col-story,
 td.col-pub {
   white-space: nowrap;
-}
-
-td.col-pub {
   color: #f90;
 }
 

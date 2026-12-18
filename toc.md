@@ -10,15 +10,14 @@ permalink: /toc.html
 <thead>
 <tr>
   <th class="col-thumb"></th>
-  <th class="col-story">StoryDate:<br/>
-    <button type="button" class="sortbtn" data-sort="story-desc" title="newest first">&#9660;</button>
-    <button type="button" class="sortbtn" data-sort="story-asc" title="oldest first">&#9650;</button>
+  <th class="col-title">Title (begins with story date):<br/>
+    <button type="button" class="sortbtn" data-sort="title-desc" title="newest first">&#9660;</button>
+    <button type="button" class="sortbtn" data-sort="title-asc" title="oldest first">&#9650;</button>
   </th>
   <th class="col-pub">PostDate:<br/>
     <button type="button" class="sortbtn" data-sort="pub-desc" title="newest first">&#9660;</button>
     <button type="button" class="sortbtn" data-sort="pub-asc" title="oldest first">&#9650;</button>
   </th>
-  <th class="col-title">Title</th>
 </tr>
 </thead>
 <tbody id="tocbody">
@@ -26,9 +25,8 @@ permalink: /toc.html
 {% for post in posts %}
 <tr data-story="{{ post.storydate }}" data-pub="{{ post.postdate }}">
   <td class="col-thumb">{% if post.image %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ post.image | relative_url }}" alt="{{ post.title }}"/></a>{% else %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ '/assets/img/toc-placeholder.png' | relative_url }}" alt=""/></a>{% endif %}</td>
-  <td class="col-story">{{ post.storydate }}</td>
-  <td class="col-pub">{{ post.postdate }}</td>
   <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a>{% if post.teaser %}<div class="teaser" title="{{ post.teaser | escape }}">{{ post.teaser }}</div>{% endif %}</td>
+  <td class="col-pub">{{ post.postdate }}</td>
 </tr>
 {% endfor %}
 </tbody>
@@ -46,13 +44,15 @@ permalink: /toc.html
     document.cookie = name + '=' + encodeURIComponent(value) + ';path=/;max-age=31536000';
   }
   var SORTS = {
-    'story-desc': ['data-story', true],
-    'story-asc': ['data-story', false],
+    /* v03.95: the StoryDate column is gone; the Title text begins with the storydate,
+       so sorting by data-story is exactly sorting by the (date-prefixed) title */
+    'title-desc': ['data-story', true],
+    'title-asc': ['data-story', false],
     'pub-desc': ['data-pub', true],
     'pub-asc': ['data-pub', false]
   };
   function applySort(mode) {
-    if (!SORTS[mode]) mode = 'story-desc';
+    if (!SORTS[mode]) mode = 'title-desc';
     setCookie('rncom_sort', mode);
     var btns = document.querySelectorAll('.sortbtn');
     for (var i = 0; i < btns.length; i++) {
