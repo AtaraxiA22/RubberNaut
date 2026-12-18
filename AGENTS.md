@@ -41,10 +41,11 @@ important things to the repo.
 
 ## The site (short version — full details in README.md)
 
-- RubberNaut is a static Jekyll site on GitHub Pages with the custom domain
-  rubbernaut.com. There is no server and no login. Commit and push, and the site
+- RubberNaut is a static Jekyll site on GitHub Pages. Live URL: https://ataraxia22.github.io/RubberNaut/
+  (custom domain rubbernaut.com is configured but its Pages cname is not set, so it does not
+  resolve yet - corrected @26.1218). There is no server and no login. Commit and push, and the site
   rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.69).
+- Site version: the `rncom_version` setting in the site config (currently v03.70).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like

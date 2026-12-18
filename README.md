@@ -1,8 +1,9 @@
 # RUBBERNAUT: The Thalia Journals
 
 An epistolary tale of deep rubber fetishism in the winter of life, published as
-illustrated journal pages. Live at **https://rubbernaut.com** (GitHub Pages + Jekyll,
-custom domain). © 2026 by AtaraxiA — all rights reserved.
+illustrated journal pages. Live at **https://ataraxia22.github.io/RubberNaut/** (GitHub Pages +
+Jekyll; custom domain rubbernaut.com is configured but its Pages cname is not set yet, so the
+github.io address is the working one). © 2026 by AtaraxiA — all rights reserved.
 
 ## Site layout (RNcom v03)
 
@@ -130,5 +131,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.69`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.70`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
