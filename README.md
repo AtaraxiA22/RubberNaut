@@ -13,6 +13,11 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   permalinks, CC BY-SA lines replaced per @26.1128, no bare email) so it shows as a real page with no GitHub
   chrome. The old `/home.html` and `/hub.html` addresses redirect here. The Journal row links to `/title.html`
   (the journal title page, v03.86+), whose Table of Contents button then leads to `/toc.html`.
+- **SEO** (v03.87): every layout emits a canonical link and Open Graph/Twitter card tags (card image
+  `/assets/img/og-card.jpg` — a JPEG, because some link-preview apps won't render webp); redirect stubs are
+  `noindex`; `/sitemap.xml` is generated from the site pages + `_journal` collection (new chapters appear
+  automatically) and `/robots.txt` points to it. Submit `https://rubbernaut.com/sitemap.xml` in Google
+  Search Console. Hub row titles are real `<h2>` headings.
 - `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): small rounded logo, huge title,
   subtitle, "By AtaraxiA", © year, adult label, and a [Table of Contents] link.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
@@ -139,5 +144,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.86`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.87`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
