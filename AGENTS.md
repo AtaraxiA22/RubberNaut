@@ -44,7 +44,7 @@ important things to the repo.
 - Custom-domain decision (user-set @26.1218, option A): rubbernaut.com will be the Pages custom
   domain of THIS repo (apex A records -> GitHub Pages IPs 185.199.108-111.153; optional www
   CNAME -> ataraxia22.github.io). The ElderRubber repo stays without Pages; it is linked from
-  /hub.html via its raw README (no GitHub chrome). When Jack confirms the domain is live, set
+  /home.html via its raw README (no GitHub chrome). When Jack confirms the domain is live, set
   _config.yml url: https://rubbernaut.com and baseurl: "" (root-level URLs). Until then the
   live URL is https://ataraxia22.github.io/RubberNaut/ (the github.io address will look broken
   after the switch - that is expected).
@@ -52,7 +52,7 @@ important things to the repo.
   (custom domain rubbernaut.com is configured but its Pages cname is not set, so it does not
   resolve yet - corrected @26.1218). There is no server and no login. Commit and push, and the site
   rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.81).
+- Site version: the `rncom_version` setting in the site config (currently v03.82).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
