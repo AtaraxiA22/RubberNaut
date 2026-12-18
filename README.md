@@ -111,10 +111,12 @@ Images extracted from .docx pages are stored in `resources/` named
 `Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pub.v17.py
+## Adding pages: Rn_pub.v18.py
 
-Run `python3 Rn_pub.v17.py` (needs PySide6 and Pillow). The script is named
-`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17) — every new iteration increments the version number (if in doubt,
+Run `python3 Rn_pub.v18.py` (needs PySide6 and Pillow). Raw download link:
+https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v18.py
+The script is named
+`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18) — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
 order) — are written into the post's front matter / image alt attributes. It opens the
