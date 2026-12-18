@@ -260,6 +260,10 @@ body.theme-light .hdr-rule {
   font-size: 12pt;
 }
 
+.banner-home-link {
+  font-size: 12pt;
+}
+
 /* Main content */
 main.page {
   max-width: 80ch;

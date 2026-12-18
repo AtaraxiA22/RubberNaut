@@ -30,6 +30,7 @@
     </div>
     <div class="hdr-line hdr-nav">
       {% if page.storydate and prev_url != "" %}<a class="prev" href="{{ prev_url | relative_url }}">&darr; Previous</a> &middot; {% endif %}
+      <a class="banner-home-link" href="{{ '/home.html' | relative_url }}">[Home]</a> &middot;
       <a class="banner-toc" href="{{ '/toc.html' | relative_url }}">[Table of Contents]</a>
       {% if page.storydate and next_url != "" %} &middot; <a class="next" href="{{ next_url | relative_url }}">Next &uarr;</a>{% endif %}
     </div>
