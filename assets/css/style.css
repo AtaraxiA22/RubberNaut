@@ -713,6 +713,23 @@ article.post .body img {
   height: auto;
 }
 
+/* any image in a normal content page (e.g. /manifesto/) never overflows the margins */
+main.page img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* manifesto pages: small back-link instead of the journal banner */
+.mani-back {
+  margin: 0 0 1em;
+}
+
+.mani-back a {
+  color: #f90;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
 /* Chapter title at the top of the story text (publisher v07 inserts it as an H1
    when the .docx has no Title-styled line) */
 article.post .body h1 {

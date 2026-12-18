@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: manifesto
 title: "DEEP DIVE: PILLAR III - ELDERRUBBER"
 permalink: /manifesto/pillar-3-elderrubber/
 ---

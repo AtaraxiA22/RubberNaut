@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: manifesto
 title: "DEEP DIVE: PILLAR II - THE ZEN OF RUBBER"
 permalink: /manifesto/zen-of-rubber/
 ---

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: manifesto
 title: "ELDERRUBBER - A MANIFESTO OF LATEXISTENTIALISM FOR SENIORS"
 permalink: /manifesto/
 ---

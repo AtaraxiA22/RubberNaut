@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: manifesto
 title: "DEEP DIVE: PILLAR I - EXISTENCE PRECEDES ESSENCE"
 permalink: /manifesto/existence-precedes-essence/
 ---

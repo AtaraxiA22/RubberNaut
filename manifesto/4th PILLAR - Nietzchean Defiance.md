@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: manifesto
 title: "DEEP DIVE: PILLAR IV: NIETZSCHEAN DEFIANCE"
 permalink: /manifesto/nietzschean-defiance/
 ---
