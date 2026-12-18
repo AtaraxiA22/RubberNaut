@@ -7,14 +7,13 @@ expected). © 2026 by AtaraxiA — all rights reserved.
 
 ## Site layout (RNcom v03)
 
-- `/home.html` — **hub page** (standalone, no header/footer, v03.77): Journal row first, then Manifesto row;
-  the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to
-  local permalinks, CC BY-SA lines replaced per @26.1128, no bare email) so it shows as a real
-  page with no GitHub chrome.
-- `/home.html` — **hub page** (v03.73): "RubberNaut" header + two stacked rows, each with a full-width image, linked title and
-  ~20-word synopsis, for the Manifesto site and the Journal; linked from the title page.
-- `/` — **Title Page** (minimal text-first, v03.71): small rounded logo, huge title, subtitle, "By AtaraxiA", © year, and a
-  [Table of Contents] link.
+- `/` — **hub page** (standalone, no header/footer; at the root since v03.85, was `/home.html` until v03.84): "RubberNaut"
+  header + two stacked full-width image rows, Journal first then Manifesto, each with a linked title and ~20-word
+  synopsis; the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to local
+  permalinks, CC BY-SA lines replaced per @26.1128, no bare email) so it shows as a real page with no GitHub
+  chrome. The old `/home.html` and `/hub.html` addresses redirect here.
+- `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): small rounded logo, huge title,
+  subtitle, "By AtaraxiA", © year, adult label, and a [Table of Contents] link.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
   `_journal/` collection. Each row starts with a 50×50 thumbnail of the page's first
   image, then StoryDate, PostDate (UTC, orange), and the title link (soft-wrap at 80
@@ -139,5 +138,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.84`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.85`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

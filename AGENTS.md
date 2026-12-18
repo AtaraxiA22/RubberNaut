@@ -45,14 +45,14 @@ important things to the repo.
   domain of THIS repo (apex A records -> GitHub Pages IPs 185.199.108-111.153; optional www
   CNAME -> ataraxia22.github.io; Pages wrote the CNAME file itself; Enforce HTTPS on since
   @26.1219). The ElderRubber repo stays without Pages; it is mirrored into this repo at
-  /manifesto/ and linked from /home.html. Since @26.1219 (v03.84) _config.yml is
+  /manifesto/ and linked from the hub page at /. Since @26.1219 (v03.84) _config.yml is
   url: https://rubbernaut.com with baseurl: "" (root-level URLs); the old
   ataraxia22.github.io/RubberNaut/ address looks broken from now on - that is expected.
 - RubberNaut is a static Jekyll site on GitHub Pages. Live URL: https://rubbernaut.com/
   (custom domain rubbernaut.com, HTTPS enforced since @26.1219; the old github.io address no
   longer serves the site - expected). There is no server and no login. Commit and push, and
   the site rebuilds by itself.
-- Site version: the `rncom_version` setting in the site config (currently v03.84).
+- Site version: the `rncom_version` setting in the site config (currently v03.85).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - Journal pages live in the `_journal/` collection as files named like
