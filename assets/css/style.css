@@ -643,18 +643,23 @@ body.theme-light .teaser {
   color: #555;
 }
 
-/* v03.97: per-reader read/unread badge after each TOC title (localStorage rncom_read) */
+/* v03.97: per-reader read/unread badge (localStorage rncom_read); v03.98: smaller, sits under the thumbnail */
+.thumbwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
 .readbadge {
-  font-size: 0.72em;
+  font-size: 0.62em;
   font-weight: bold;
+  white-space: nowrap;
   border-radius: 999px;
-  padding: 0.05em 0.6em;
-  margin-left: 0.5em;
+  padding: 0.02em 0.5em;
   cursor: pointer;
   border: 1px solid #f90;
   background: #f90;
   color: #000;
-  vertical-align: middle;
 }
 .readbadge.is-read {
   background: transparent;
