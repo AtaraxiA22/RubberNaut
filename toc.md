@@ -4,8 +4,7 @@ title: "Table of Contents"
 permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
-<p class="lastread" hidden><a id="lastread-link" href="#">[Open My last Read]</a></p>
-<p class="markbtns"><button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button></p>
+<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="lastread-link" href="">[Open last read]</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button> <span class="tocbar-hint">(click badge to toggle)</span></p>
 <div class="toctable">
 <table class="toc" id="toctable">
 <thead>

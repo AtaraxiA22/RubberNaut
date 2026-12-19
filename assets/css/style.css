@@ -667,8 +667,25 @@ body.theme-light .teaser {
   border-color: #555;
   font-weight: normal;
 }
-.markbtns {
+/* v03.99: one compact toolbar line above the TOC - small font, not bold except the [Open last read] link */
+.tocbar {
+  font-size: 0.8em;
   margin: 0.2em 0 0.6em;
+}
+.tocbar .lastread-link {
+  font-weight: bold;
+  font-style: italic;
+}
+.sortbtn.markall {
+  font-weight: normal;
+  font-size: 0.85em;
+  padding: 0.1em 0.55em;
+}
+.tocbar-hint {
+  color: #888;
+}
+body.theme-light .tocbar-hint {
+  color: #666;
 }
 tr.is-read td.col-title a {
   color: #999;

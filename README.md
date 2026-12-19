@@ -36,8 +36,9 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   [Open My last Read] link appears above the table. On phones (<=700px, v03.96) the table grows with
   the page (single scroll, no inner scroll box) and the PostDate column is hidden. Each title carries a
   read/unread badge (v03.97; smaller and moved under the thumbnail since v03.98): per-browser in localStorage
-  (`rncom_read`), defaults to unread, flips to read when the chapter is opened, click the badge to toggle;
-  Mark-all-read / Mark-all-unread buttons above the table.
+  (`rncom_read`), defaults to unread, flips to read when the chapter is opened, click the badge to toggle.
+  Above the table one small toolbar line (v03.99): [Open last read] (bold-italic, when available),
+  Mark all read / Mark all unread buttons (not bold), and a '(click badge to toggle)' hint.
 - **Contact** (flush right in the footer row, every page incl. the title page): an envelope icon
   linking to `https://fetlife.com/AtaraxiA`, opened in a new tab — FetLife members can
   private-message AtaraxiA straight from his profile. Hovering the icon instantly shows
@@ -157,5 +158,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.98`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.99`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
