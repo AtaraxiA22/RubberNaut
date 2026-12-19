@@ -169,6 +169,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   // © year = real-world year at render time (rolls to 2027 on Jan 1 automatically)
   document.querySelectorAll(".cy").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // v03.97: opening a journal page marks it read (localStorage rncom_read) - the TOC badges read this
+  var postEl = document.querySelector("article.post[data-storydate]");
+  if (postEl) {
+    try {
+      var sd = postEl.getAttribute("data-storydate");
+      var read = JSON.parse(localStorage.getItem("rncom_read") || "[]");
+      if (read.indexOf(sd) === -1) { read.push(sd); localStorage.setItem("rncom_read", JSON.stringify(read)); }
+    } catch (e) {}
+  }
   apply();
 })();
 });

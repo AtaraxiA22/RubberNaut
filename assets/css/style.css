@@ -643,6 +643,35 @@ body.theme-light .teaser {
   color: #555;
 }
 
+/* v03.97: per-reader read/unread badge after each TOC title (localStorage rncom_read) */
+.readbadge {
+  font-size: 0.72em;
+  font-weight: bold;
+  border-radius: 999px;
+  padding: 0.05em 0.6em;
+  margin-left: 0.5em;
+  cursor: pointer;
+  border: 1px solid #f90;
+  background: #f90;
+  color: #000;
+  vertical-align: middle;
+}
+.readbadge.is-read {
+  background: transparent;
+  color: #888;
+  border-color: #555;
+  font-weight: normal;
+}
+.markbtns {
+  margin: 0.2em 0 0.6em;
+}
+tr.is-read td.col-title a {
+  color: #999;
+}
+body.theme-light .readbadge { background: #c60; color: #fff; border-color: #c60; }
+body.theme-light .readbadge.is-read { background: transparent; color: #777; border-color: #bbb; }
+body.theme-light tr.is-read td.col-title a { color: #777; }
+
 /* Adult-content label (title page) — plain bold text, no border (not a button/link) */
 .adult-label {
   color: #f90;

@@ -5,6 +5,7 @@ permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
 <p class="lastread" hidden><a id="lastread-link" href="#">[Open My last Read]</a></p>
+<p class="markbtns"><button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button></p>
 <div class="toctable">
 <table class="toc" id="toctable">
 <thead>
@@ -25,7 +26,7 @@ permalink: /toc.html
 {% for post in posts %}
 <tr data-story="{{ post.storydate }}" data-pub="{{ post.postdate }}">
   <td class="col-thumb">{% if post.image %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ post.image | relative_url }}" alt="{{ post.title }}"/></a>{% else %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ '/assets/img/toc-placeholder.png' | relative_url }}" alt=""/></a>{% endif %}</td>
-  <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a>{% if post.teaser %}<div class="teaser" title="{{ post.teaser | escape }}">{{ post.teaser }}</div>{% endif %}</td>
+  <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a><button type="button" class="readbadge" data-story="{{ post.storydate }}" title="Click to toggle read/unread">unread</button>{% if post.teaser %}<div class="teaser" title="{{ post.teaser | escape }}">{{ post.teaser }}</div>{% endif %}</td>
   <td class="col-pub">{{ post.postdate }}</td>
 </tr>
 {% endfor %}
@@ -71,6 +72,42 @@ permalink: /toc.html
     btns[i].addEventListener('click', function () { applySort(this.getAttribute('data-sort')); });
   }
   applySort(getCookie('rncom_sort'));
+  // v03.97: per-reader unread tracking in localStorage (rncom_read = JSON array of storydates)
+  var READKEY = 'rncom_read';
+  function getRead() { try { return JSON.parse(localStorage.getItem(READKEY) || '[]'); } catch (e) { return []; } }
+  function setRead(a) { try { localStorage.setItem(READKEY, JSON.stringify(a)); } catch (e) {} }
+  function paintRead() {
+    var read = getRead();
+    var rows = tbody.querySelectorAll('tr');
+    for (var i = 0; i < rows.length; i++) {
+      var sd = rows[i].getAttribute('data-story');
+      var isRead = read.indexOf(sd) !== -1;
+      rows[i].classList.toggle('is-read', isRead);
+      var b = rows[i].querySelector('.readbadge');
+      if (b) { b.classList.toggle('is-read', isRead); b.textContent = isRead ? 'read' : 'unread'; }
+    }
+  }
+  tbody.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.readbadge') : null;
+    if (!b) return;
+    var sd = b.getAttribute('data-story');
+    var read = getRead();
+    var ix = read.indexOf(sd);
+    if (ix === -1) { read.push(sd); } else { read.splice(ix, 1); }
+    setRead(read); paintRead();
+  });
+  var markBtns = document.querySelectorAll('.markall');
+  for (var i = 0; i < markBtns.length; i++) {
+    markBtns[i].addEventListener('click', function () {
+      var all = [];
+      if (this.getAttribute('data-mark') === 'all-read') {
+        var rows = tbody.querySelectorAll('tr');
+        for (var j = 0; j < rows.length; j++) all.push(rows[j].getAttribute('data-story'));
+      }
+      setRead(all); paintRead();
+    });
+  }
+  paintRead();
   var last = getCookie('rncom_last');
   var lr = document.querySelector('.lastread');
   var link = document.getElementById('lastread-link');
