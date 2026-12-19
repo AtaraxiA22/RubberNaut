@@ -53,17 +53,17 @@ Fill in the SCENE bracket, keep everything else:
 
 ## 5. Workflow per chapter
 
-1. Name the file exactly `Rn+yyyy.mmdd-hhmm - Title.docx` (the publisher skips
-   anything else).
+1. Name the file exactly `yyyy.mmdd-hhmm - Title.docx` — stamp format `yyyy.mmdd-HHMM - `
+   (the old `Rn+` prefix is deprecated; the publisher skips anything else).
 2. Optionally put the chapter **title as the first line** (Title style). With publisher
    v07 this is automatic: if the .docx has no Title-styled line, the title from the
    filename is inserted at the top of the story anyway.
 3. Embed at most 4 images, in the order they should appear in the text.
 4. Optional: `<docxname>.alts.txt` with one alt-text line per image; also optional
    `<docxname>.teaser.txt` (TOC blurb) and `<docxname>.synopsis.txt` (top-of-page blurb).
-5. Run `Rn_pub.v18.py` (raw link:
-   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v18.py).
-   The picker accepts .docx and .md (a .md named Rn+yyyy.mmdd-hhmm - Title.md is
+5. Run `Rn_pub.v19.py` (raw link:
+   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v19.py).
+   The picker accepts .docx and .md (a .md named yyyy.mmdd-hhmm - Title.md is
    published as-is).
    Set the Site folder to the TOP folder of your RubberNaut clone (v08 auto-corrects
    if you point at a subfolder),

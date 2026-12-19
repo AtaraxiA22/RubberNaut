@@ -57,19 +57,22 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.99).
+- Site version: the `rncom_version` setting in the site config (currently v03.100).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
-- Journal pages live in the `_journal/` collection as files named like
-  `Rn+yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the Rn+ names
-  are collected by Jekyll as-is). "Rn+" is the internal story marker and is never
-  shown to visitors; visitors see `yyyy.mmdd-hhmm - Page Title`. Any old seconds part
-  (like `-1430.05`) is chopped off. The Table of Contents page builds itself from
-  these files on every site build — no manual editing of the TOC.
-- New pages are added with the publisher script `Rn_pub.v18.py` (repo root, current version; raw link:
-  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v18.py), which
+- Journal pages live in the `_journal/` collection as files named exactly
+  `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
+  as-is). The Table of Contents page builds itself from these files on every site build — no
+  manual editing of the TOC.
+- **Date/time stamp standard (user-set @26.1219):** every stamp is exactly `yyyy.mmdd-HHMM - `
+  (space-hyphen-space before any following text; `.ssnn` seconds/nanos only for bulk file renames).
+  The `Rn+` prefix, conventional date formats, and `@1000`-style watermark stamps are DEPRECATED.
+  Story years: RubberNaut 2016-2020, Song of Mykora 4000-4030. Rn_pub.v19+ never emits the old
+  prefix and prints a warning on out-of-range story years.
+- New pages are added with the publisher script `Rn_pub.v19.py` (repo root, current version; raw link:
+  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v19.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the
   file name and APP_VERSION (v02 → v03 …) — if in doubt, increment it. **If Jack ever

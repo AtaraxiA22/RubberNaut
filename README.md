@@ -86,17 +86,18 @@ The TOC is generated from the `_journal/` collection at every site build, so add
 renaming, or deleting a page file automatically updates the table on the next build —
 there is no separate TOC file to edit. (The folder is `_journal/`, not `_posts/`, because
 Jekyll only auto-collects date-prefixed filenames from `_posts/`; a collection accepts
-our `Rn+…` names as-is.)
+our `yyyy.mmdd-hhmm - Title` names as-is.)
 
 ## Page files
 
 Each journal page is one file in `_journal/` named:
 
-    Rn+yyyy.mmdd-hhmm - Page Title.md
+    yyyy.mmdd-hhmm - Page Title.md
 
-(`Rn+` is the internal StoryNameIndicator; visitors see only `yyyy.mmdd-hhmm - Page Title`.)
-The stamp is always 4-digit year, 2-digit everything, 24-hour clock; any old seconds
-slot (`.ss`) is chopped off. The front matter carries the machine fields:
+The stamp is exactly `yyyy.mmdd-HHMM - ` (4-digit year, 2-digit everything, 24-hour clock,
+space-hyphen-space; `.ssnn` only for bulk renames). The old `Rn+` prefix is deprecated
+(removed at v03.100; Rn_pub.v19 still accepts it on input but never emits it).
+The front matter carries the machine fields:
 
     ---
     layout: post
@@ -104,7 +105,7 @@ slot (`.ss`) is chopped off. The front matter carries the machine fields:
     date: yyyy-mm-dd hh:mm:ss +0000      # Jekyll's internal date
     storydate: "yyyy.mmdd-hhmm"          # the StoryDate (from the filename stamp)
     postdate: "yyyy.mmdd-hhmm"           # the PostDate, UTC, when the page was published
-    image: "/resources/Rn+yyyy.mmdd-hhmm.jpg"
+    image: "/resources/yyyy.mmdd-hhmm.jpg"
     teaser: "~20 words; shown in the TOC and used as the page meta description"   # optional
     synopsis: |                                                                # optional
       ~1000-character italic top-of-page blurb ...
@@ -112,23 +113,24 @@ slot (`.ss`) is chopped off. The front matter carries the machine fields:
     ---
 
 Images extracted from .docx pages are stored in `resources/` named
-`Rn+yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
+`yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pub.v18.py
+## Adding pages: Rn_pub.v19.py
 
-Run `python3 Rn_pub.v18.py` (needs PySide6 and Pillow). Raw download link:
-https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v18.py
+Run `python3 Rn_pub.v19.py` (needs PySide6 and Pillow). Raw download link:
+https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v19.py
 The script is named
-`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18) — every new iteration increments the version number (if in doubt,
+`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18); the deprecated `Rn+` prefix is never emitted and out-of-range story years warn (v19) — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
 order) — are written into the post's front matter / image alt attributes. It opens the
 system file picker; select one or more `.docx` files (batch or single, any order).
-Each filename must be `Rn+yyyy.mmdd-hhmm - Title.docx` (or `.md`, published as-is) —
-files that don't match are reported and skipped. For each valid file the script:
+Each filename must be `yyyy.mmdd-hhmm - Title.docx` (or `.md`, published as-is; a legacy
+`Rn+` prefix is still accepted but deprecated) — files that don't match are reported and
+skipped. For each valid file the script:
 
-1. converts the .docx to a Markdown post in `<site>/_journal/Rn+yyyy.mmdd-hhmm - Title.md`
+1. converts the .docx to a Markdown post in `<site>/_journal/yyyy.mmdd-hhmm - Title.md`
    (PostDate stamped as the current UTC `yyyy.mmdd-hhmm`),
 2. extracts embedded images into `<site>/resources/` named by the story stamp, automatically
    optimized for the web (photos become JPEG quality 85, max side 1600px — typically ~10x
@@ -158,5 +160,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.99`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.100`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
