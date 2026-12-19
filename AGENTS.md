@@ -70,9 +70,14 @@ important things to the repo.
   (space-hyphen-space before any following text; `.ssnn` seconds/nanos only for bulk file renames).
   The `Rn+` prefix, conventional date formats, and `@1000`-style watermark stamps are DEPRECATED.
   Story years: RubberNaut 2016-2020, Song of Mykora 4000-4030. Rn_pub.v19+ never emits the old
-  prefix and prints a warning on out-of-range story years.
-- New pages are added with the publisher script `Rn_pub.v19.py` (repo root, current version; raw link:
-  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v19.py), which
+  prefix and prints a warning on out-of-range story years. v20 adds FOLDER MODE: point the picker (or the
+  headless CLI `python3 Rn_pub.v20.py --site ROOT <folder>`) at a chapter folder `yyyy.mmdd-hhmm - Title/`
+  and every letter inside is published; sidecars named `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` /
+  `<stamp>.alts.txt` in the folder are used (letter-basename form still works); loose image files in the
+  folder are staged into `resources/` with ticked-up minute names and links rewritten; if both .md and
+  .docx exist for the same stamp+title, the .md wins (curated text) and the .docx is skipped with a warning.
+- New pages are added with the publisher script `Rn_pub.v20.py` (repo root, current version; raw link:
+  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v20.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the
   file name and APP_VERSION (v02 → v03 …) — if in doubt, increment it. **If Jack ever
