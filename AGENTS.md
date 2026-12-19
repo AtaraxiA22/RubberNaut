@@ -76,6 +76,10 @@ important things to the repo.
   `<stamp>.alts.txt` in the folder are used (letter-basename form still works); loose image files in the
   folder are staged into `resources/` with ticked-up minute names and links rewritten; if both .md and
   .docx exist for the same stamp+title, the .md wins (curated text) and the .docx is skipped with a warning.
+- **Teaser length ruling (@26.1219, Jack's gavel: 20 wins):** `teaser` = ~20 words (15-25) because it doubles
+  as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
+  (~1000 chars, italic top-of-page blurb). Existing ~40-word teasers stay as-is (the TOC clamps them to
+  2 lines); all NEW teasers follow the ~20-word rule.
 - New pages are added with the publisher script `Rn_pub.v20.py` (repo root, current version; raw link:
   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v20.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
