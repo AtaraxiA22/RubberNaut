@@ -9,7 +9,11 @@ Hi Genie — workflow and conventions update from Jack, agreed with the site age
 - `.ssnn` seconds/nanoseconds are used ONLY for bulk file-renaming disambiguation, never in normal names.
 - DEPRECATED: the `Rn+` prefix, conventional date formats, and `@1000`-style watermark stamps.
   Do not use them in any new filename, folder name, watermark, or EXIF provenance block.
-- Story years: RubberNaut 2016-2020, Song of Mykora 4000-4030. (Rn_pub v20 warns if a year is outside these.)
+- Story years: RubberNaut 2016-2020, Song of Mykora 4000-4030. (Rn_pub warns if a year is outside these.)
+- **Image versioning is MANUAL, by seconds:** when a chapter has several images, name them
+  `2016.0109-1006.01.jpg`, `…1006.02.jpg`, … (two-digit seconds, zero-padded, so they sort right).
+  The publisher NEVER renames or bumps image files (v21 keeps your names exactly); `.ssnn` together
+  stays reserved for bulk renames.
 - In NC provenance blocks (FILENAME== etc. inside image EXIF), use the new stamp format for all future images.
 - Image rules unchanged (docs/image-recipe-card.md): max 4 per PostPage, square 1024x1024, JPEG for photos,
   no text/watermark/license baked into the pixels; provenance lives only in the EXIF comment.
@@ -38,13 +42,13 @@ and the agent runs Rn_pub.v20 and verifies the live page. Jack gives final appro
 
 ## 4. Publisher
 
-Rn_pub.v20.py — raw link: https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v20.py
+Rn_pub.v21.py — raw link: https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v21.py
 - GUI: "Choose chapter folder(s)…" button accepts a folder like above and publishes every letter inside.
 - Headless: `python3 Rn_pub.v20.py --site <clone-root> <file-or-folder>...`
-- v20 behaviors: sidecars read stamp-named first (letter-basename still works); loose images in the folder
-  are copied to resources/ as `<stamp>.jpg`, `<stamp+1min>.jpg`, … and links rewritten; both .md and .docx
-  with same stamp+title -> the .md is published, the .docx skipped with a printed warning; legacy `Rn+`
-  names are still accepted on input but never emitted.
+- v20/v21 behaviors: sidecars read stamp-named first (letter-basename still works); loose images in the
+  folder are copied to resources/ KEEPING THEIR OWN hand-versioned names (no auto-bumping, v21) with links
+  rewritten; both .md and .docx with same stamp+title -> the .md is published, the .docx skipped with a
+  printed warning; legacy `Rn+` names are still accepted on input but never emitted.
 
 ## 5. Checkpoint
 

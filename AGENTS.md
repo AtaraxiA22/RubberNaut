@@ -67,10 +67,13 @@ important things to the repo.
   as-is). The Table of Contents page builds itself from these files on every site build — no
   manual editing of the TOC.
 - **Date/time stamp standard (user-set @26.1219):** every stamp is exactly `yyyy.mmdd-HHMM - `
-  (space-hyphen-space before any following text; `.ssnn` seconds/nanos only for bulk file renames).
-  The `Rn+` prefix, conventional date formats, and `@1000`-style watermark stamps are DEPRECATED.
-  Story years: RubberNaut 2016-2020, Song of Mykora 4000-4030. Rn_pub.v19+ never emits the old
-  prefix and prints a warning on out-of-range story years. v20 adds FOLDER MODE: point the picker (or the
+  (space-hyphen-space before any following text). The `Rn+` prefix, conventional date formats, and
+  `@1000`-style watermark stamps are DEPRECATED. Story years: RubberNaut 2016-2020, Song of Mykora
+  4000-4030. Rn_pub.v19+ never emits the old prefix and prints a warning on out-of-range story years.
+  **Image versions within a chapter use two-digit SECONDS, assigned MANUALLY by Jack/Genie at
+  creation** (e.g. `2016.0109-1006.01.jpg`, `…1006.02.jpg`) — the publisher NEVER renames or bumps
+  loose images (v21 keeps their original filenames). `.ssnn` (seconds+nanos together) remains
+  reserved for bulk file renames only. Letter/post stamps stay plain `HHMM`. v20 adds FOLDER MODE: point the picker (or the
   headless CLI `python3 Rn_pub.v20.py --site ROOT <folder>`) at a chapter folder `yyyy.mmdd-hhmm - Title/`
   and every letter inside is published; sidecars named `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` /
   `<stamp>.alts.txt` in the folder are used (letter-basename form still works); loose image files in the
@@ -80,8 +83,8 @@ important things to the repo.
   as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
   (~1000 chars, italic top-of-page blurb). Existing ~40-word teasers stay as-is (the TOC clamps them to
   2 lines); all NEW teasers follow the ~20-word rule.
-- New pages are added with the publisher script `Rn_pub.v20.py` (repo root, current version; raw link:
-  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v20.py), which
+- New pages are added with the publisher script `Rn_pub.v21.py` (repo root, current version; raw link:
+  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v21.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the
   file name and APP_VERSION (v02 → v03 …) — if in doubt, increment it. **If Jack ever
