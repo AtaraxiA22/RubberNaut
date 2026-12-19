@@ -5,3 +5,6 @@ RNcom_publish_docx.config.txt
 *.docx
 Rn_pubdocx.v*.py
 Rn_pub.v*.py
+# chapter source folders at the clone root (yyyy.mmdd-hhmm[- Title]/) are never committed
+/20*/
+/40*/

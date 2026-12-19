@@ -1,7 +1,7 @@
 title: "RUBBERNAUT: The Thalia Journals"
 description: "An Epistolary Tale of Deep Rubber Fetishism in the Winter of Life"
 author: AtaraxiA
-rncom_version: "v03.100"
+rncom_version: "v03.101"
 # custom domain rubbernaut.com is LIVE (Pages wrote the CNAME file, DNS check successful, Enforce HTTPS on @26.1219) - the old github.io/RubberNaut address looks broken from now on, expected
 url: "https://rubbernaut.com"
 baseurl: ""
@@ -16,3 +16,9 @@ defaults:
       path: "_journal"
     values:
       layout: post
+
+# chapter SOURCE folders at the repo root (yyyy.mmdd-hhmm[- Title]/ with the letter, sidecars,
+# images) must never be rendered as pages - only their published output in _journal/ is public
+exclude:
+  - "20*"
+  - "40*"

@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.100).
+- Site version: the `rncom_version` setting in the site config (currently v03.101).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -79,6 +79,11 @@ important things to the repo.
   `<stamp>.alts.txt` in the folder are used (letter-basename form still works); loose image files in the
   folder are staged into `resources/` with ticked-up minute names and links rewritten; if both .md and
   .docx exist for the same stamp+title, the .md wins (curated text) and the .docx is skipped with a warning.
+  NOTE: the letter FILENAME must match `yyyy.mmdd-hhmm - Title.docx|.md` exactly (dot after the year,
+  hyphen before the time) or v20/v21 reports "no letter files found" - e.g. `2016-0109-1006 - X.md`
+  (hyphen after the year) is WRONG, `2016.0109-1006 - X.md` is right. Chapter source folders at the repo
+  root are excluded from the build (_config exclude 20*/40*) and from git (/20*/ /40*/ in .gitignore,
+  v03.101) - better yet, keep them outside the clone entirely (e.g. ~/chapters/).
 - **Teaser length ruling (@26.1219, Jack's gavel: 20 wins):** `teaser` = ~20 words (15-25) because it doubles
   as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
   (~1000 chars, italic top-of-page blurb). Existing ~40-word teasers stay as-is (the TOC clamps them to
