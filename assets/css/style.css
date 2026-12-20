@@ -373,25 +373,32 @@ body.coverpage .cover-back {
   border-color: #fff;
 }
 
-/* v03.102: handwriting-style 'Start here' label with hand-drawn arrow, left of the biglink */
+/* v03.102/v03.103: handwriting-style 'Start here' label with hand-drawn arrow; absolutely anchored to the
+   biglink's left edge so the BUTTON stays centered (the label hangs off to its left) */
+.enter-wrap {
+  position: relative;
+  display: inline-block;
+}
 .starthere {
   font-family: "Caveat", "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
   font-weight: 600;
   font-size: 1.7em;
   color: #f90;
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 0.35em;
-  transform: rotate(-6deg);
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-58%) rotate(-6deg);
+  margin-right: 0.5em;
+  white-space: nowrap;
   text-shadow: 1px 1px 0 #000;
 }
 .st-arrow {
   margin-left: 0.15em;
-  vertical-align: baseline;
 }
 
 @media (max-width: 700px) {
   .starthere {
+    position: static;
     display: block;
     font-size: 1.35em;
     transform: rotate(-3deg);
