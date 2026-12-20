@@ -21,6 +21,9 @@
 <meta name="twitter:image" content="{{ site.url }}/assets/img/og-card.jpg"/>
 <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} - RSS feed" href="{{ site.url }}/feed.xml"/>
 <title>{{ site.title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.rncom_version }}"/>
 <script type="application/ld+json">
 {
@@ -41,7 +44,7 @@
   <p class="subtitle">{{ site.description }}</p>
   <p class="byline">By {{ site.author }}</p>
   <p class="adult-label">Adult Content &mdash; readers 18+ only</p>
-  <p class="enter"><a class="biglink" href="{{ '/toc.html' | relative_url }}">Table of Contents</a></p>
+  <p class="enter"><span class="starthere">Start here<svg class="st-arrow" viewBox="0 0 64 26" width="46" height="19" aria-hidden="true"><path d="M3 16 C 16 4, 34 24, 56 11 M 47 5 L 58 10 L 49 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="biglink" href="{{ '/toc.html' | relative_url }}">Table of Contents</a></p>
   <p class="hublink"><a href="{{ '/' | relative_url }}">RubberNaut sites: manifesto + journal &rarr;</a></p>
   <p class="copyright">&copy; <span class="cy">2026</span> by AtaraxiA &mdash; all rights reserved</p>
 </main>

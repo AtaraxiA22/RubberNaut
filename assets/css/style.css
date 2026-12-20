@@ -373,6 +373,32 @@ body.coverpage .cover-back {
   border-color: #fff;
 }
 
+/* v03.102: handwriting-style 'Start here' label with hand-drawn arrow, left of the biglink */
+.starthere {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+  font-weight: 600;
+  font-size: 1.7em;
+  color: #f90;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.35em;
+  transform: rotate(-6deg);
+  text-shadow: 1px 1px 0 #000;
+}
+.st-arrow {
+  margin-left: 0.15em;
+  vertical-align: baseline;
+}
+
+@media (max-width: 700px) {
+  .starthere {
+    display: block;
+    font-size: 1.35em;
+    transform: rotate(-3deg);
+    margin: 0 0 0.15em;
+  }
+}
+
 .copyright {
   margin-top: 3em;
   color: #888;
