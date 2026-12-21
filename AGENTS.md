@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.108).
+- Site version: the `rncom_version` setting in the site config (currently v03.109).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -66,6 +66,7 @@ important things to the repo.
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no
   manual editing of the TOC.
+- **Standing subtitle (gavel'd @26.1221):** "An Epistolary Tale of Deep Rubber Fetish Mysticism in the Winter of Life" - TITLE PAGE ONLY (visible subtitle + its meta/OG on title.html), never on individual letters; replaces the prior '...Fetishism...' wording there. Site-wide meta description in _config.yml intentionally left unchanged.
 - **Date/time stamp standard (user-set @26.1219):** every stamp is exactly `yyyy.mmdd-HHMM - `
   (space-hyphen-space before any following text). The `Rn+` prefix, conventional date formats, and
   `@1000`-style watermark stamps are DEPRECATED. Story years: RubberNaut 2016-2020, Song of Mykora
