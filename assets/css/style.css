@@ -720,6 +720,35 @@ body.theme-light .teaser {
 body.theme-light .tocbar-hint {
   color: #666;
 }
+
+/* v03.104: read/unread sort toggle in the TOC toolbar (same look as the mark-all buttons) */
+.readsort {
+  background: none;
+  border: 2px solid #666;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: normal;
+  font-size: 0.85em;
+  padding: 0.1em 0.55em;
+  line-height: 1;
+}
+.readsort:hover {
+  border-color: #f90;
+}
+.readsort.active {
+  background: #f90;
+  border-color: #f90;
+  color: #000;
+}
+body.theme-light .readsort {
+  color: #222;
+}
+body.theme-light .readsort.active {
+  background: #f90;
+  border-color: #f90;
+  color: #000;
+}
 tr.is-read td.col-title a {
   color: #999;
 }

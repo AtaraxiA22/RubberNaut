@@ -4,7 +4,7 @@ title: "Table of Contents"
 permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
-<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="lastread-link" href="">[Open last read]</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button> <span class="tocbar-hint">(click badge to toggle)</span></p>
+<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="lastread-link" href="">[Open last read]</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button> <button type="button" class="readsort" id="sortread" data-sort="read-unread" title="Sort by read/unread: unread first, tap again to flip">Sort: read &#8693;</button> <span class="tocbar-hint">(click badge to toggle)</span></p>
 <div class="toctable">
 <table class="toc" id="toctable">
 <thead>
@@ -49,7 +49,10 @@ permalink: /toc.html
     'title-desc': ['data-story', true],
     'title-asc': ['data-story', false],
     'pub-desc': ['data-pub', true],
-    'pub-asc': ['data-pub', false]
+    'pub-asc': ['data-pub', false],
+    /* v03.104: read/unread sorts use the synthetic __read key (row's is-read class) */
+    'read-unread': ['__read', false],
+    'read-read': ['__read', true]
   };
   function applySort(mode) {
     if (!SORTS[mode]) mode = 'title-desc';
@@ -61,15 +64,33 @@ permalink: /toc.html
     var attr = SORTS[mode][0], desc = SORTS[mode][1];
     var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
     rows.sort(function (a, b) {
-      var ka = a.getAttribute(attr) || '', kb = b.getAttribute(attr) || '';
+      var ka, kb;
+      if (attr === '__read') {
+        ka = a.classList.contains('is-read') ? '1' : '0';
+        kb = b.classList.contains('is-read') ? '1' : '0';
+      } else {
+        ka = a.getAttribute(attr) || ''; kb = b.getAttribute(attr) || '';
+      }
       return desc ? (ka < kb ? 1 : ka > kb ? -1 : 0) : (ka < kb ? -1 : ka > kb ? 1 : 0);
     });
     rows.forEach(function (r) { tbody.appendChild(r); });
+    var rb = document.getElementById('sortread');
+    if (rb) {
+      var isRead = (mode === 'read-unread' || mode === 'read-read');
+      rb.classList.toggle('active', isRead);
+      rb.textContent = isRead ? (mode === 'read-unread' ? 'Sort: read \u25BC unread first' : 'Sort: read \u25B2 read first') : 'Sort: read \u21C5';
+    }
   }
   var btns = document.querySelectorAll('.sortbtn');
   for (var i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', function () { applySort(this.getAttribute('data-sort')); });
   }
+  /* v03.104: read/unread sort toggle - unread first, tap again to flip */
+  var readBtn = document.getElementById('sortread');
+  if (readBtn) readBtn.addEventListener('click', function () {
+    var cur = getCookie('rncom_sort');
+    applySort(cur === 'read-unread' ? 'read-read' : 'read-unread');
+  });
   applySort(getCookie('rncom_sort'));
   // v03.97: per-reader unread tracking in localStorage (rncom_read = JSON array of storydates)
   var READKEY = 'rncom_read';
@@ -94,6 +115,7 @@ permalink: /toc.html
     var ix = read.indexOf(sd);
     if (ix === -1) { read.push(sd); } else { read.splice(ix, 1); }
     setRead(read); paintRead();
+    applySort(getCookie('rncom_sort'));  // v03.104: keep a read-sort live while toggling badges
   });
   var markBtns = document.querySelectorAll('.markall');
   for (var i = 0; i < markBtns.length; i++) {
@@ -104,9 +126,11 @@ permalink: /toc.html
         for (var j = 0; j < rows.length; j++) all.push(rows[j].getAttribute('data-story'));
       }
       setRead(all); paintRead();
+      applySort(getCookie('rncom_sort'));  // v03.104: re-apply after mark-all
     });
   }
   paintRead();
+  applySort(getCookie('rncom_sort'));  // v03.104: paint badges BEFORE the initial sort so read-sort sees them
   var last = getCookie('rncom_last');
   var lr = document.querySelector('.lastread');
   var link = document.getElementById('lastread-link');
