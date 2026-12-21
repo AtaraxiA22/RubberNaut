@@ -79,17 +79,18 @@ important things to the repo.
   `<stamp>.alts.txt` in the folder are used (letter-basename form still works); loose image files in the
   folder are staged into `resources/` with ticked-up minute names and links rewritten; if both .md and
   .docx exist for the same stamp+title, the .md wins (curated text) and the .docx is skipped with a warning.
-  NOTE: the letter FILENAME must match `yyyy.mmdd-hhmm - Title.docx|.md` exactly (dot after the year,
-  hyphen before the time) or v20/v21 reports "no letter files found" - e.g. `2016-0109-1006 - X.md`
-  (hyphen after the year) is WRONG, `2016.0109-1006 - X.md` is right. Chapter source folders at the repo
+  NOTE: the letter FILENAME must match `yyyy.mmdd-hhmm - Title.docx|.md` (dot after the year, hyphen
+  before the time) - e.g. `2016.0109-1006 - X.md` is right. Canvas-sanitized slugs
+  (`2016-0109-1006-x.md`, lowercase-hyphen) are auto-converted by v22+ with a printed NOTE, so either
+  form works in the picker and in folder mode. Chapter source folders at the repo
   root are excluded from the build (_config exclude 20*/40*) and from git (/20*/ /40*/ in .gitignore,
   v03.101) - better yet, keep them outside the clone entirely (e.g. ~/chapters/).
 - **Teaser length ruling (@26.1219, Jack's gavel: 20 wins):** `teaser` = ~20 words (15-25) because it doubles
   as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
   (~1000 chars, italic top-of-page blurb). Existing ~40-word teasers stay as-is (the TOC clamps them to
   2 lines); all NEW teasers follow the ~20-word rule.
-- New pages are added with the publisher script `Rn_pub.v21.py` (repo root, current version; raw link:
-  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v21.py), which
+- New pages are added with the publisher script `Rn_pub.v22.py` (repo root, current version; raw link:
+  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v22.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the
   file name and APP_VERSION (v02 → v03 …) — if in doubt, increment it. **If Jack ever
