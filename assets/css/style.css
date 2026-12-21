@@ -469,6 +469,11 @@ td.col-thumb {
   width: 56px;
 }
 
+/* v03.105: the '(by story date)' title header is plain weight, not bold */
+th.col-title {
+  font-weight: normal;
+}
+
 .toc-thumb {
   width: 50px;
   height: 50px;

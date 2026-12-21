@@ -10,7 +10,7 @@ permalink: /toc.html
 <thead>
 <tr>
   <th class="col-thumb"></th>
-  <th class="col-title">Title (begins with story date):<br/>
+  <th class="col-title">(by story date):<br/>
     <button type="button" class="sortbtn" data-sort="title-desc" title="newest first">&#9660;</button>
     <button type="button" class="sortbtn" data-sort="title-asc" title="oldest first">&#9650;</button>
   </th>
