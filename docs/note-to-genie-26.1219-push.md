@@ -42,7 +42,10 @@ and the agent runs Rn_pub.v20 and verifies the live page. Jack gives final appro
 
 ## 4. Publisher
 
-Rn_pub.v23.py — raw link: https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v23.py
+Rn_pub.v24.py — raw link: https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py
+  (v24 image-pull: bare-filename image links whose files are not in the chapter folder are pulled from the
+  clone's resources/ or assets/img/ - so your zip of texts+sidecars+manifest is the whole job when the
+  images are already keepers in the repo; brand-new canvas images still get one manual drop into the folder)
   (v22 also auto-converts canvas-sanitized slug filenames like `2016-0104-0905-i-need-a-job.md` into the
   protocol `2016.0104-0905 - I Need a Job.md` - so the canvas download button's slugs are fine as-is). NOTE: if your packaged .md already contains a front matter block, v23 strips it before publishing (the publisher writes its own) - it will not appear as visible text
 - GUI: "Choose chapter folder(s)…" button accepts a folder like above and publishes every letter inside.

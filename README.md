@@ -117,13 +117,13 @@ Images extracted from .docx pages are stored in `resources/` named
 `yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pub.v23.py
+## Adding pages: Rn_pub.v24.py
 
-Run `python3 Rn_pub.v23.py` (needs PySide6 and Pillow; without arguments it opens the GUI; with
-arguments it runs headless: `python3 Rn_pub.v23.py --site ROOT <file-or-folder>...`). Raw download link:
-https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v23.py
+Run `python3 Rn_pub.v24.py` (needs PySide6 and Pillow; without arguments it opens the GUI; with
+arguments it runs headless: `python3 Rn_pub.v24.py --site ROOT <file-or-folder>...`). Raw download link:
+https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py
 The script is named
-`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18); the deprecated `Rn+` prefix is never emitted and out-of-range story years warn (v19); folder mode (v20): pick a whole chapter folder `yyyy.mmdd-hhmm - Title/` and every letter inside is published — sidecars `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` / `<stamp>.alts.txt` in the folder are used (letter-basename form still works), loose image files are staged into `resources/` KEEPING their hand-versioned names (no auto-bumping, v21); canvas-sanitized slug filenames auto-converted to protocol (v22); a front matter block already in a source .md is stripped (v23), and if both .md and .docx share a stamp+title the .md wins — every new iteration increments the version number (if in doubt,
+`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18); the deprecated `Rn+` prefix is never emitted and out-of-range story years warn (v19); folder mode (v20): pick a whole chapter folder `yyyy.mmdd-hhmm - Title/` and every letter inside is published — sidecars `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` / `<stamp>.alts.txt` in the folder are used (letter-basename form still works), loose image files are staged into `resources/` KEEPING their hand-versioned names (no auto-bumping, v21); canvas-sanitized slug filenames auto-converted to protocol (v22); a front matter block already in a source .md is stripped (v23); images referenced but not in the folder are pulled from the clone's resources//assets/img/ (v24), and if both .md and .docx share a stamp+title the .md wins — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
 order) — are written into the post's front matter / image alt attributes. It opens the

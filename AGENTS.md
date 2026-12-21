@@ -84,7 +84,10 @@ important things to the repo.
   (`2016-0109-1006-x.md`, lowercase-hyphen) are auto-converted by v22+ with a printed NOTE, so either
   form works in the picker and in folder mode. Chapter source folders at the repo
   root are excluded from the build (_config exclude 20*/40*) and from git (/20*/ /40*/ in .gitignore,
-  v03.101). ARCHIVE CONVENTION (v03.106): superseded letters (e.g. the four 2016.0104 parts replaced by
+  v03.101). IMAGE-PULL (v24, per Genie's zip-package workflow): a bare-filename image link whose file is
+  not in the chapter folder is pulled from the clone's resources/ or assets/img/ (keeper JPGs), so a
+  zip of texts+sidecars+manifest is the whole job when the images are already in the repo; brand-new
+  canvas images still get dropped into the chapter folder once. ARCHIVE CONVENTION (v03.106): superseded letters (e.g. the four 2016.0104 parts replaced by
   Parts A/B) are git-mv'd to `archive/` at the repo root - committed (the vault, originals of record),
   excluded from the Jekyll build via `exclude: archive`, and their old permalinks get redirect stubs in
   `redirects/` (layout: redirect, redirect_to the replacement). Images stay in resources/ untouched.
@@ -93,8 +96,8 @@ important things to the repo.
   as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
   (~1000 chars, italic top-of-page blurb). Existing ~40-word teasers stay as-is (the TOC clamps them to
   2 lines); all NEW teasers follow the ~20-word rule.
-- New pages are added with the publisher script `Rn_pub.v23.py` (repo root, current version; raw link:
-  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v23.py), which
+- New pages are added with the publisher script `Rn_pub.v24.py` (repo root, current version; raw link:
+  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the
   file name and APP_VERSION (v02 → v03 …) — if in doubt, increment it. **If Jack ever

@@ -61,8 +61,8 @@ Fill in the SCENE bracket, keep everything else:
 3. Embed at most 4 images, in the order they should appear in the text.
 4. Optional: `<docxname>.alts.txt` with one alt-text line per image; also optional
    `<docxname>.teaser.txt` (TOC blurb) and `<docxname>.synopsis.txt` (top-of-page blurb).
-5. Run `Rn_pub.v23.py` (raw link:
-   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v23.py).
+5. Run `Rn_pub.v24.py` (raw link:
+   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py).
    The picker accepts .docx and .md files (a .md named yyyy.mmdd-hhmm - Title.md is
    published as-is) — or pick a whole chapter folder `yyyy.mmdd-hhmm - Title/` containing
    the letter plus `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` sidecars and loose image
