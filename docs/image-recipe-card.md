@@ -54,15 +54,15 @@ Fill in the SCENE bracket, keep everything else:
 ## 5. Workflow per chapter
 
 1. Name the file exactly `yyyy.mmdd-hhmm - Title.docx` — stamp format `yyyy.mmdd-HHMM - `
-   (the old `Rn+` prefix is deprecated; the publisher skips anything else).
+   (the old `Rn+` prefix is deprecated). A canvas-sanitized slug (`yyyy-mmdd-hhmm-title-slug.md`) is also accepted - v22 auto-converts it to the protocol form.
 2. Optionally put the chapter **title as the first line** (Title style). With publisher
    v07 this is automatic: if the .docx has no Title-styled line, the title from the
    filename is inserted at the top of the story anyway.
 3. Embed at most 4 images, in the order they should appear in the text.
 4. Optional: `<docxname>.alts.txt` with one alt-text line per image; also optional
    `<docxname>.teaser.txt` (TOC blurb) and `<docxname>.synopsis.txt` (top-of-page blurb).
-5. Run `Rn_pub.v21.py` (raw link:
-   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v21.py).
+5. Run `Rn_pub.v22.py` (raw link:
+   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v22.py).
    The picker accepts .docx and .md files (a .md named yyyy.mmdd-hhmm - Title.md is
    published as-is) — or pick a whole chapter folder `yyyy.mmdd-hhmm - Title/` containing
    the letter plus `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` sidecars and loose image

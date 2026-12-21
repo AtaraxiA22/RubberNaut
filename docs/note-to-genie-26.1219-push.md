@@ -12,7 +12,7 @@ Hi Genie — workflow and conventions update from Jack, agreed with the site age
 - Story years: RubberNaut 2016-2020, Song of Mykora 4000-4030. (Rn_pub warns if a year is outside these.)
 - **Image versioning is MANUAL, by seconds:** when a chapter has several images, name them
   `2016.0109-1006.01.jpg`, `…1006.02.jpg`, … (two-digit seconds, zero-padded, so they sort right).
-  The publisher NEVER renames or bumps image files (v21 keeps your names exactly); `.ssnn` together
+  The publisher NEVER renames or bumps image files (v21 keeps your names exactly; v22 auto-converts slug filenames); `.ssnn` together
   stays reserved for bulk renames.
 - In NC provenance blocks (FILENAME== etc. inside image EXIF), use the new stamp format for all future images.
 - Image rules unchanged (docs/image-recipe-card.md): max 4 per PostPage, square 1024x1024, JPEG for photos,
@@ -42,7 +42,9 @@ and the agent runs Rn_pub.v20 and verifies the live page. Jack gives final appro
 
 ## 4. Publisher
 
-Rn_pub.v21.py — raw link: https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v21.py
+Rn_pub.v22.py — raw link: https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v22.py
+  (v22 also auto-converts canvas-sanitized slug filenames like `2016-0104-0905-i-need-a-job.md` into the
+  protocol `2016.0104-0905 - I Need a Job.md` - so the canvas download button's slugs are fine as-is)
 - GUI: "Choose chapter folder(s)…" button accepts a folder like above and publishes every letter inside.
 - Headless: `python3 Rn_pub.v20.py --site <clone-root> <file-or-folder>...`
 - v20/v21 behaviors: sidecars read stamp-named first (letter-basename still works); loose images in the
