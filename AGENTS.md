@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.105).
+- Site version: the `rncom_version` setting in the site config (currently v03.106).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -84,6 +84,10 @@ important things to the repo.
   (`2016-0109-1006-x.md`, lowercase-hyphen) are auto-converted by v22+ with a printed NOTE, so either
   form works in the picker and in folder mode. Chapter source folders at the repo
   root are excluded from the build (_config exclude 20*/40*) and from git (/20*/ /40*/ in .gitignore,
+  v03.101). ARCHIVE CONVENTION (v03.106): superseded letters (e.g. the four 2016.0104 parts replaced by
+  Parts A/B) are git-mv'd to `archive/` at the repo root - committed (the vault, originals of record),
+  excluded from the Jekyll build via `exclude: archive`, and their old permalinks get redirect stubs in
+  `redirects/` (layout: redirect, redirect_to the replacement). Images stay in resources/ untouched.
   v03.101) - better yet, keep them outside the clone entirely (e.g. ~/chapters/).
 - **Teaser length ruling (@26.1219, Jack's gavel: 20 wins):** `teaser` = ~20 words (15-25) because it doubles
   as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
