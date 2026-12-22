@@ -1255,6 +1255,13 @@ footer.foot {
   opacity: 1;
 }
 
+/* v03.124: tooltips inside the header tools row open LEFTWARD (right-anchored) so the
+   rightmost icons (contact, gear area) never clip off the right edge of the screen */
+.hdr-tools .tip::after {
+  left: auto;
+  right: 0;
+}
+
 /* Zoom-hint icon in the Settings panel: orange ⓘ, its tooltip wraps inside the panel */
 .fs-tip {
   color: #f90;
