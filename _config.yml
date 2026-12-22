@@ -1,7 +1,7 @@
 title: "RUBBERNAUT: The Thalia Journals"
 description: "An Epistolary Tale of Deep Rubber Fetishism in the Winter of Life"
 author: AtaraxiA
-rncom_version: "v03.113"
+rncom_version: "v03.114"
 # custom domain rubbernaut.com is LIVE (Pages wrote the CNAME file, DNS check successful, Enforce HTTPS on @26.1219) - the old github.io/RubberNaut address looks broken from now on, expected
 url: "https://rubbernaut.com"
 baseurl: ""

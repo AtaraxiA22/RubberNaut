@@ -62,10 +62,18 @@
       <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
     </div>
     <div class="hdr-line hdr-nav">
-      {% if page.storydate and prev_url != "" %}<a class="prev" href="{{ prev_url | relative_url }}">&uarr; Previous</a> &middot; {% endif %}
+      {% if page.storydate %}
+      <p class="pagenav hdr-pagenav">
+        <button type="button" id="nav-prev-entry" class="tip" data-tip="Previous date" title="Previous date (older entry)"{% unless prev_url != "" %} hidden{% endunless %}>&uarr;</button>
+        <button type="button" id="scr-prev" class="tip" data-tip="Previous page" title="Previous screen of text">&larr;</button>
+        <button type="button" id="nav-last" class="tip" data-tip="Jump to the date you were last reading" title="Last read" hidden>&#128278; Last Read</button>
+        <button type="button" id="scr-next" class="tip" data-tip="Next page" title="Next screen of text">&rarr;</button>
+        <button type="button" id="nav-next-entry" class="tip" data-tip="Next date" title="Next date (newer entry)"{% unless next_url != "" %} hidden{% endunless %}>&darr;</button>
+      </p>
+      {% else %}
       <a class="banner-home-link" href="{{ '/' | relative_url }}">[Home]</a> &middot;
       <a class="banner-toc" href="{{ '/toc.html' | relative_url }}">[Table of Contents]</a>
-      {% if page.storydate and next_url != "" %} &middot; <a class="next" href="{{ next_url | relative_url }}">Next &darr;</a>{% endif %}
+      {% endif %}
     </div>
     {% if page.storydate %}<div class="hdr-line hdr-page">{{ page.storydate }} &ndash; {{ page.title }}</div>{% endif %}
     <hr class="hdr-rule"/>
