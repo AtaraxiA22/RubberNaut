@@ -50,12 +50,10 @@
 <header class="banner" id="top">
   <div class="banner-inner">
     <div class="hdr-line hdr-title">
-      <a class="banner-home" href="{{ '/title.html' | relative_url }}" title="RUBBERNAUT">
-        <img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="RUBBERNAUT logo" title="Home"/>
-        <span class="banner-title">{{ site.title }}</span>
-      </a>
+      <a class="banner-logo-link" href="{{ '/title.html' | relative_url }}" title="go to Journal Title Page"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="RUBBERNAUT logo"/></a>
+      <a class="banner-home" href="{{ '/toc.html' | relative_url }}" title="Go to Journal Table of Contents"><span class="banner-title">{{ site.title }}</span></a>
       <div class="hdr-tools">
-        <a id="to-top" class="to-top" href="#top" title="Back to top" aria-label="Back to top">&#8593;</a>
+        <a class="lib-link tip" data-tip="go to Library index" href="{{ '/' | relative_url }}" title="go to Library index">LIB</a>
         <a class="foot-toc tip" data-tip="Table of Contents" href="{{ '/toc.html' | relative_url }}" title="Table of Contents">TOC</a>
         <a class="contact-ico tip" data-tip="Contact AtaraxiA on FetLife" href="https://fetlife.com/AtaraxiA" target="_blank" rel="noopener noreferrer" aria-label="Contact AtaraxiA on FetLife">&#9993;</a>
       </div>

@@ -245,6 +245,31 @@ body.theme-light .hdr-rule {
   color: #fff;
 }
 
+/* v03.121: logo and title are separate links now (title page vs TOC) */
+.banner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.6em;
+}
+
+/* v03.121: LIB link in the header tools (replaces the old back-to-top arrow) - bold, not underlined */
+.lib-link {
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.95em;
+  letter-spacing: 0.06em;
+}
+.lib-link:hover {
+  color: #f90;
+}
+body.theme-light .lib-link {
+  color: #222;
+}
+body.theme-light .lib-link:hover {
+  color: #c60;
+}
+
 .banner-logo {
   height: 2.2em;
   width: auto;
