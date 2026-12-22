@@ -171,15 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
       closeBtn.addEventListener("click", function () { panel.hidden = true; });
     }
   }
-  // Back-to-top button (inline in the footer row, all non-title pages):
-  // glides to the top of the page and, in 2-column mode, back to the first screen.
-  var toTop = document.getElementById("to-top");
-  if (toTop) {
-    toTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      document.dispatchEvent(new CustomEvent("rncom-reset-scroll"));
-    });
-  }
+  // Back-to-top is bound by delegation in the standalone script at the end of <body> (v03.118).
   // © year = real-world year at render time (rolls to 2027 on Jan 1 automatically)
   document.querySelectorAll(".cy").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   // v03.97: opening a journal page marks it read (localStorage rncom_read) - the TOC badges read this
@@ -201,5 +193,15 @@ document.addEventListener("DOMContentLoaded", function () {
 <p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p>
 </div></footer>
 <span class="ver-hidden" title="site version">{{ site.rncom_version }}</span>
+<script>
+/* v03.118: Back-to-top via event delegation in its own script - immune to any error in the main
+   script. Glides the window to the top and (in column mode) back to the first screen. */
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target.closest("#to-top") : null;
+  if (!t) return;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.dispatchEvent(new CustomEvent("rncom-reset-scroll"));
+});
+</script>
 </body>
 </html>
