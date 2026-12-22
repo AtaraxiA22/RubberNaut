@@ -170,7 +170,7 @@ a:hover {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid #333;
-  padding: 0.5em 0;
+  padding: 0.3em 0;
   background: #000;
 }
 
@@ -229,7 +229,7 @@ a:hover {
 .hdr-rule {
   border: 0;
   border-top: 1px solid #555;
-  margin: 0.3em 0 0;
+  margin: 0.15em 0 0;
   width: 100%;
 }
 
@@ -268,7 +268,7 @@ body.theme-light .hdr-rule {
 main.page {
   max-width: 80ch;
   margin: 0 auto;
-  padding: 1em;
+  padding: 0.6em 1em;
 }
 
 /* Title page */
@@ -608,7 +608,7 @@ td.col-title a {
 article.post {
   max-width: 80ch;
   margin: 0 auto;
-  padding: 1em;
+  padding: 0.6em 1em;
 }
 
 /* Reader font size (Settings): the panel's A−/A/A+ steppers set article.post's
@@ -770,11 +770,11 @@ body.theme-light tr.is-read td.col-title a { color: #777; }
 
 /* Footer copyright line — wraps to its own final row; nothing below it */
 .crline {
-  flex-basis: 100%;
-  text-align: center;
+  margin-left: auto;
+  text-align: right;
   font-size: 0.8em;
   color: #888;
-  margin: 0.3em 0 0;
+  margin: 0;
 }
 
 body.theme-light .crline {
@@ -1129,8 +1129,8 @@ body.pager-off .pager {
 footer.foot {
   position: relative;
   border-top: 1px solid #333;
-  margin-top: 2em;
-  padding: 0.5em 0;
+  margin-top: 1em;
+  padding: 0.3em 0;
 }
 
 .foot-inner {
