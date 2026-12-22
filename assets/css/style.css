@@ -829,6 +829,16 @@ body.theme-light .crline {
   color: #555;
 }
 
+/* v03.127: tiny visible build-version number in the footer, right of the contact icon */
+.ver {
+  font-size: 0.65em;
+  color: #666;
+  margin-left: 0.6em;
+}
+body.theme-light .ver {
+  color: #999;
+}
+
 /* Top thumbnail strip: one small bookmark per image in the PostPage. Clicking a
    thumb glides to that image in the text (handled in post.html JS); the thumbs
    themselves are not zoom-openers, the in-text images are. */
