@@ -47,7 +47,7 @@
 </head>
 <body>
 {% unless page.layout == 'title' %}
-<header class="banner">
+<header class="banner" id="top">
   <div class="banner-inner">
     <div class="hdr-line hdr-title">
       <a class="banner-home" href="{{ '/title.html' | relative_url }}" title="RUBBERNAUT">
@@ -55,7 +55,7 @@
         <span class="banner-title">{{ site.title }}</span>
       </a>
       <div class="hdr-tools">
-        <button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
+        <a id="to-top" class="to-top" href="#top" title="Back to top" aria-label="Back to top">&#8593;</a>
         <a class="foot-toc tip" data-tip="Table of Contents" href="{{ '/toc.html' | relative_url }}" title="Table of Contents">TOC</a>
         <a class="contact-ico tip" data-tip="Contact AtaraxiA on FetLife" href="https://fetlife.com/AtaraxiA" target="_blank" rel="noopener noreferrer" aria-label="Contact AtaraxiA on FetLife">&#9993;</a>
       </div>
@@ -199,6 +199,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("click", function (e) {
   var t = e.target && e.target.closest ? e.target.closest("#to-top") : null;
   if (!t) return;
+  if (e.preventDefault) e.preventDefault();  // the href="#top" fallback covers the no-JS case
   window.scrollTo({ top: 0, behavior: "smooth" });
   document.dispatchEvent(new CustomEvent("rncom-reset-scroll"));
 });
