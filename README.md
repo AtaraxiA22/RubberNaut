@@ -77,8 +77,8 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   Reset-to-defaults button. TOC links are not underlined (underline on hover) and each row's thumbnail
   opens the PostPage (posts without an image get an orange-bordered placeholder thumb,
   v03.72), and a ~20-word `teaser` line under the title when the post has one (from the
-  `<name>.teaser.txt` sidecar at publish time). PostPages jump between stories with the ↑ / ↓ keyboard arrow keys
-  (↑ = next entry, ↓ = previous entry; at the first/last entry they scroll one screen
+  `<name>.teaser.txt` sidecar at publish time). PostPages jump between dated entries with the ↑ / ↓ keyboard arrow keys
+  (↓ = next/newer date - scroll down for new material, ↑ = previous/older date; at the first/last entry they scroll one screen
   instead), while ← / → page between stories in scroll mode, and in 2-4 column reader
   mode the on-screen ← / → buttons page one screen of text at a time. The title page is minimal text-first (v03.71): small rounded logo,
   huge title, orange pill enter button.
