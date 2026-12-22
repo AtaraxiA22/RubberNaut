@@ -988,6 +988,30 @@ body.pager-off .pager {
   color: #f90;
 }
 
+/* v03.110: header tool icons (to-top, TOC, contact) live in the sticky banner, left of the gear */
+.hdr-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.hdr-title .settings-btn {
+  margin-left: 0.5em;
+}
+
+@media (max-width: 700px) {
+  .hdr-title {
+    flex-wrap: wrap;
+  }
+  .hdr-tools .to-top,
+  .hdr-tools .foot-toc,
+  .hdr-tools .contact-ico {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+}
+
 /* Back-to-top button: inline in the footer row, just left of "Contact" */
 .to-top {
   width: 40px;

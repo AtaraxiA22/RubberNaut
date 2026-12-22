@@ -54,6 +54,11 @@
         <img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="RUBBERNAUT logo"/>
         <span class="banner-title">{{ site.title }}</span>
       </a>
+      <div class="hdr-tools">
+        <button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
+        <a class="foot-toc tip" data-tip="Table of Contents" href="{{ '/toc.html' | relative_url }}" title="Table of Contents">TOC</a>
+        <a class="contact-ico tip" data-tip="Contact AtaraxiA on FetLife" href="https://fetlife.com/AtaraxiA" target="_blank" rel="noopener noreferrer" aria-label="Contact AtaraxiA on FetLife">&#9993;</a>
+      </div>
       <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
     </div>
     <div class="hdr-line hdr-nav">
@@ -184,10 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 {% endunless %}
 <footer class="foot"><div class="foot-inner">
-<button id="to-top" class="to-top" title="Back to top" aria-label="Back to top">&#8593;</button>
-<a class="foot-toc tip" data-tip="Table of Contents" href="{{ '/toc.html' | relative_url }}" title="Table of Contents">TOC</a>
 <span class="hint">Try your arrow keys.</span>
-<a class="contact-ico tip" data-tip="Contact AtaraxiA on FetLife" href="https://fetlife.com/AtaraxiA" target="_blank" rel="noopener noreferrer" aria-label="Contact AtaraxiA on FetLife">&#9993;</a>
 <p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p>
 </div></footer>
 <span class="ver-hidden" title="site version">{{ site.rncom_version }}</span>
