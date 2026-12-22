@@ -1105,6 +1105,15 @@ body.pager-off .pager {
   }
 }
 
+/* v03.125: contact icon moved to the footer's lower-left; shrink it there on phones */
+@media (max-width: 700px) {
+  footer.foot .contact-ico {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+}
+
 /* Back-to-top button: inline in the footer row, just left of "Contact" */
 .to-top {
   width: 40px;
