@@ -241,8 +241,13 @@ body.theme-light .hdr-rule {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  text-decoration: none;
+  text-decoration: underline;  /* v03.122: visibly a link, not hidden */
   color: #fff;
+}
+
+/* v03.122: the [TOC] suffix on the banner title is plain weight (the title itself stays bold) */
+.banner-toc-suffix {
+  font-weight: normal;
 }
 
 /* v03.121: logo and title are separate links now (title page vs TOC) */
@@ -255,7 +260,7 @@ body.theme-light .hdr-rule {
 /* v03.121: LIB link in the header tools (replaces the old back-to-top arrow) - bold, not underlined */
 .lib-link {
   font-weight: bold;
-  text-decoration: none;
+  text-decoration: underline;  /* v03.122: visibly a link */
   color: #fff;
   font-size: 0.95em;
   letter-spacing: 0.06em;
