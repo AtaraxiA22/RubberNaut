@@ -950,6 +950,26 @@ body.theme-light .pagenav button {
   margin: 0.15em 0 0.25em;
 }
 
+/* v03.126: faint margin glyphs (fixed at the viewport edges, shown while hovering the text) */
+.margin-glyph {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.2em;
+  color: #444;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  z-index: 5;
+}
+#mg-left { left: 0.6vw; }
+#mg-right { right: 0.6vw; }
+body.margin-hint .margin-glyph { opacity: 1; }
+body.theme-light .margin-glyph { color: #bbb; }
+@media (max-width: 900px) {
+  .margin-glyph { display: none; }
+}
+
 @media (max-width: 700px) {
   body.cols-2 article.post .body,
   body.cols-3 article.post .body,
