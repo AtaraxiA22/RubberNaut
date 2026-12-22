@@ -1220,6 +1220,11 @@ footer.foot {
   opacity: 1;
 }
 
+/* v03.120: same tooltip when the .show class is set (tap-and-hold on touchscreens) */
+.tip.show::after {
+  opacity: 1;
+}
+
 /* Zoom-hint icon in the Settings panel: orange ⓘ, its tooltip wraps inside the panel */
 .fs-tip {
   color: #f90;

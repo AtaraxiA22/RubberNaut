@@ -203,6 +203,31 @@ document.addEventListener("click", function (e) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   document.dispatchEvent(new CustomEvent("rncom-reset-scroll"));
 });
+
+/* v03.120: tap-and-hold shows a .tip tooltip on touchscreens; a quick tap still clicks normally */
+(function () {
+  var holdTimer = null, shown = null, sx = 0, sy = 0;
+  function clearHold(cancel) {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    if (shown) {
+      shown.classList.remove("show");
+      if (cancel && cancel.cancelable) cancel.preventDefault();  // hold showed the tip -> don't also click
+      shown = null;
+    }
+  }
+  document.addEventListener("touchstart", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(".tip") : null;
+    if (!t) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    shown = null;
+    holdTimer = setTimeout(function () { t.classList.add("show"); shown = t; }, 500);
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10) clearHold(null);
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) { clearHold(e); });
+  document.addEventListener("touchcancel", function () { clearHold(null); });
+})();
 </script>
 </body>
 </html>
