@@ -21,11 +21,11 @@ layout: default
   </p>
   {% endif %}
   <p class="pagenav">
-    <button type="button" id="nav-prev-entry" class="tip" data-tip="Previous date" title="Previous date (older letter)"{% unless prev_url != "" %} hidden{% endunless %}>&darr;</button>
+    <button type="button" id="nav-prev-entry" class="tip" data-tip="Previous date" title="Previous date (older entry)"{% unless prev_url != "" %} hidden{% endunless %}>&uarr;</button>
     <button type="button" id="scr-prev" class="tip" data-tip="Previous page" title="Previous screen of text">&larr;</button>
-    <button type="button" id="nav-last" class="tip" data-tip="Jump to the chapter you were last reading" title="Last read" hidden>&#128278; Last Read</button>
+    <button type="button" id="nav-last" class="tip" data-tip="Jump to the date you were last reading" title="Last read" hidden>&#128278; Last Read</button>
     <button type="button" id="scr-next" class="tip" data-tip="Next page" title="Next screen of text">&rarr;</button>
-    <button type="button" id="nav-next-entry" class="tip" data-tip="Next date" title="Next date (newer letter)"{% unless next_url != "" %} hidden{% endunless %}>&uarr;</button>
+    <button type="button" id="nav-next-entry" class="tip" data-tip="Next date" title="Next date (newer entry)"{% unless next_url != "" %} hidden{% endunless %}>&darr;</button>
   </p>
   <h2 class="post-h2 vh">{{ page.storydate }} &ndash; {{ page.title }}</h2>
   <p class="meta">Posted here: {{ page.postdate }} UTC</p>
@@ -36,10 +36,11 @@ layout: default
 </article>
 <script>
 (function () {
-  // Keyboard: up/down ALWAYS go to the next/previous PostPage (next = newer story,
-  // matching the header's Next link; at the first/last entry they fall back to
-  // scrolling one screen in single-column scroll mode). Left/right page screens
-  // in multi-column mode and go to the prev/next PostPage in scroll mode.
+  // Keyboard (v03.113, Jack): up/down go to the previous/next PostPage (down = newer,
+  // like scrolling down for new material; matches the header and pagenav arrows).
+  // At the first/last entry they fall back to scrolling one screen in single-column
+  // scroll mode. Left/right page screens in multi-column mode and go to the
+  // prev/next PostPage in scroll mode.
   var PREV_URL = {% if prev_url != "" %}"{{ prev_url | relative_url }}"{% else %}""{% endif %};
   var NEXT_URL = {% if next_url != "" %}"{{ next_url | relative_url }}"{% else %}""{% endif %};
   document.addEventListener('keydown', function (e) {
@@ -48,11 +49,11 @@ layout: default
     if (twoCol && e.key === 'ArrowLeft') { scr(-1); e.preventDefault(); }
     else if (twoCol && e.key === 'ArrowRight') { scr(1); e.preventDefault(); }
     else if (e.key === 'ArrowUp') {
-      if (NEXT_URL) { location.href = NEXT_URL; }
+      if (PREV_URL) { location.href = PREV_URL; }
       else if (!twoCol) { window.scrollBy({ top: -Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
     }
     else if (e.key === 'ArrowDown') {
-      if (PREV_URL) { location.href = PREV_URL; }
+      if (NEXT_URL) { location.href = NEXT_URL; }
       else if (!twoCol) { window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: 'smooth' }); e.preventDefault(); }
     }
     else if (e.key === 'ArrowLeft' && PREV_URL) { location.href = PREV_URL; }
