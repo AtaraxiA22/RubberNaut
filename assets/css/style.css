@@ -669,6 +669,19 @@ body.theme-light .synopsis {
   color: #333;
 }
 
+/* v03.117: the synopsis is now the FIRST PARAGRAPH of the letter text (italic serif, flows with the
+   columns and pages away) instead of a separate top blockquote that stayed visible while paging */
+.synopsis-p {
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #ccc;
+  margin: 0 0 0.8em;
+}
+
+body.theme-light .synopsis-p {
+  color: #333;
+}
+
 /* TOC teaser line under each title (front matter 'teaser'; also the page meta description) */
 .teaser {
   font-size: 0.85em;
