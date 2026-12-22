@@ -857,6 +857,46 @@ body.pager-off .screenpager {
   display: none;
 }
 
+/* v03.112: page-nav row under the thumbnail strip on PostPages (replaces the old screenpager row below the synopsis) */
+.pagenav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.4em 0 0.8em;
+}
+.pagenav button {
+  border: 2px solid #666;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font-size: 1.05em;
+  font-weight: bold;
+  padding: 0.2em 0.6em;
+  cursor: pointer;
+}
+.pagenav button:hover {
+  border-color: #f90;
+  color: #f90;
+}
+.pagenav #nav-last {
+  border-radius: 999px;
+  font-weight: normal;
+}
+body.theme-light .pagenav button {
+  color: #222;
+}
+
+@media (max-width: 700px) {
+  .pagenav {
+    gap: 0.35em;
+  }
+  .pagenav button {
+    font-size: 0.95em;
+    padding: 0.15em 0.45em;
+  }
+}
+
 @media (max-width: 700px) {
   body.cols-2 article.post .body,
   body.cols-3 article.post .body,

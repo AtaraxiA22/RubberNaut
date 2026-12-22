@@ -20,15 +20,18 @@ layout: default
     {% endfor %}
   </p>
   {% endif %}
+  <p class="pagenav">
+    <button type="button" id="nav-prev-entry" class="tip" data-tip="Previous date" title="Previous date (older letter)"{% unless prev_url != "" %} hidden{% endunless %}>&darr;</button>
+    <button type="button" id="scr-prev" class="tip" data-tip="Previous page" title="Previous screen of text">&larr;</button>
+    <button type="button" id="nav-last" class="tip" data-tip="Jump to the chapter you were last reading" title="Last read" hidden>&#128278; Last Read</button>
+    <button type="button" id="scr-next" class="tip" data-tip="Next page" title="Next screen of text">&rarr;</button>
+    <button type="button" id="nav-next-entry" class="tip" data-tip="Next date" title="Next date (newer letter)"{% unless next_url != "" %} hidden{% endunless %}>&uarr;</button>
+  </p>
   <h2 class="post-h2 vh">{{ page.storydate }} &ndash; {{ page.title }}</h2>
   <p class="meta">Posted here: {{ page.postdate }} UTC</p>
   {% if page.synopsis %}
   <blockquote class="synopsis">{{ page.synopsis }}</blockquote>
   {% endif %}
-  <p class="screenpager">
-    <button type="button" id="scr-prev" title="Previous screen of text">&larr;</button>
-    <button type="button" id="scr-next" title="Next screen of text">&rarr;</button>
-  </p>
   <div class="body">{{ content }}</div>
 </article>
 <script>
@@ -82,10 +85,27 @@ layout: default
     curIdx = 0;
     if (body) body.scrollLeft = 0;
   });
+  function paging() {
+    var n = body ? (parseInt(getComputedStyle(body).columnCount, 10) || 1) : 1;
+    return n > 1 && !document.body.classList.contains('pager-off');
+  }
   var sp = document.getElementById('scr-prev');
   var sn = document.getElementById('scr-next');
-  if (sp) sp.addEventListener('click', function () { scr(-1); });
-  if (sn) sn.addEventListener('click', function () { scr(1); });
+  if (sp) sp.addEventListener('click', function () { if (paging()) scr(-1); else if (PREV_URL) location.href = PREV_URL; });
+  if (sn) sn.addEventListener('click', function () { if (paging()) scr(1); else if (NEXT_URL) location.href = NEXT_URL; });
+  // v03.112: pagenav row - date arrows + Last Read
+  var pe = document.getElementById('nav-prev-entry');
+  var ne = document.getElementById('nav-next-entry');
+  if (pe) pe.addEventListener('click', function () { if (PREV_URL) location.href = PREV_URL; });
+  if (ne) ne.addEventListener('click', function () { if (NEXT_URL) location.href = NEXT_URL; });
+  var lastBtn = document.getElementById('nav-last');
+  if (lastBtn) {
+    var lu = getCookie('rncom_last_url');
+    if (lu) {
+      lastBtn.hidden = false;
+      lastBtn.addEventListener('click', function () { location.href = lu; });
+    }
+  }
   // Click any story image in the text to open it full-size in a new window.
   // Each in-text image also gets an id (post-img-0, ...) in document order,
   // matching the front-matter image list the thumbnail strip points at.
@@ -127,6 +147,7 @@ layout: default
   }
   if (sd) {
     setCookie('rncom_last', sd);
+    setCookie('rncom_last_url', location.pathname);  // v03.112: for the Last Read button
     var save = function () { setCookie('rncom_pos', sd + ':' + (window.scrollY || 0)); };
     var t = null;
     window.addEventListener('scroll', function () {
