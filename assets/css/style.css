@@ -205,17 +205,23 @@ a:hover {
   z-index: 60;
   width: 48px;
   height: 48px;
-  font-size: 22px;
   border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: grab;
   touch-action: none;   /* pointer-drag moves the gear instead of scrolling the page */
   user-select: none;
   -webkit-user-select: none;
   box-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
+/* v03.136: larger, prominent gear glyph inside the SAME button size - inline SVG, so it
+   renders identically on phone/Windows/macOS and follows hover/theme color (currentColor) */
+.fab-gear svg { width: 28px; height: 28px; display: block; }
 .fab-gear.dragging { cursor: grabbing; opacity: 0.75; }
 @media (max-width: 700px) {
-  .fab-gear { width: 44px; height: 44px; font-size: 19px; right: 10px; bottom: 10px; }
+  .fab-gear { width: 44px; height: 44px; right: 10px; bottom: 10px; }
+  .fab-gear svg { width: 25px; height: 25px; }
 }
 
 .hdr-title .banner-home {
