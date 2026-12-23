@@ -1144,6 +1144,25 @@ body.pager-off .pager {
   }
 }
 
+/* v03.128: cellphone-only header/footer display */
+.bt-short { display: none; }
+.foot-gear { display: none; }
+@media (max-width: 700px) {
+  .bt-full { display: none; }
+  .bt-short { display: inline; }              /* short 'RUBBERNAUT' title */
+  .banner-toc-suffix { display: none; }       /* [TOC] removed on phone */
+  .hdr-tools { display: none; }                /* LIB removed on phone */
+  .hdr-title .settings-btn { display: none; } /* gear moves to the footer */
+  .foot-gear {
+    display: inline-flex;
+    margin: 0 auto;
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .hdr-nav .pagenav { justify-content: center; }  /* arrows centered on line 2 */
+}
+
 /* Back-to-top button: inline in the footer row, just left of "Contact" */
 .to-top {
   width: 40px;
