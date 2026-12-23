@@ -56,7 +56,6 @@
       <div class="hdr-tools">
         <a class="lib-link tip" data-tip="go to Library index" href="{{ '/' | relative_url }}" title="go to Library index">LIB</a>
       </div>
-      <button id="settings-btn" class="settings-btn" title="Settings" aria-label="Settings">&#9881;</button>
     </div>
     {% unless page.permalink == '/toc.html' %}
     <div class="hdr-line hdr-nav">
@@ -103,8 +102,9 @@
     <button type="button" data-set="pager" data-val="on">Prev/Next</button>
     <button type="button" data-set="pager" data-val="off">Scroll only</button>
   </p>
-  <p class="panel-actions"><button type="button" id="settings-reset">Reset</button><button type="button" id="settings-close">Close</button></p>
+  <p class="panel-actions"><button type="button" id="settings-reset">Reset</button><button type="button" id="gear-reset" title="Move the floating gear back to the lower-right corner">Gear to corner</button><button type="button" id="settings-close">Close</button></p>
 </div>
+<button id="fab-gear" class="settings-btn fab-gear" title="Settings - drag to move" aria-label="Settings">&#9881;</button>
 </header>
 {% endunless %}
 <main class="page">
@@ -146,11 +146,55 @@ document.addEventListener("DOMContentLoaded", function () {
       btns[i].classList.toggle("active", get(k) === v);
     }
   }
-  var gearBtns = document.querySelectorAll(".settings-btn");  // v03.128: header gear + footer gear (phone)
+  // v03.133: ONE floating Settings gear (.fab-gear, fixed lower-right, draggable with mouse or
+  // finger; the dropped position is remembered per device in localStorage rncom_gear_pos).
+  var fab = document.getElementById("fab-gear");
   var panel = document.getElementById("settings-panel");
-  if (panel) {
-    for (var gi = 0; gi < gearBtns.length; gi++) {
-      gearBtns[gi].addEventListener("click", function () { panel.hidden = !panel.hidden; });
+  if (panel && fab) {
+    var GEAR_KEY = "rncom_gear_pos";
+    var suppressClick = false, drag = null;
+    try {
+      var gp = JSON.parse(localStorage.getItem(GEAR_KEY) || "null");
+      if (gp && typeof gp.x === "number" && typeof gp.y === "number") {
+        fab.style.left = Math.max(0, Math.min(gp.x, window.innerWidth - fab.offsetWidth)) + "px";
+        fab.style.top = Math.max(0, Math.min(gp.y, window.innerHeight - fab.offsetHeight)) + "px";
+        fab.style.right = "auto"; fab.style.bottom = "auto";
+      }
+    } catch (e) {}
+    fab.addEventListener("pointerdown", function (e) {
+      drag = { x0: e.clientX, y0: e.clientY, ox: fab.offsetLeft, oy: fab.offsetTop, moved: false };
+      try { fab.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    fab.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 6) { drag.moved = true; fab.classList.add("dragging"); }
+      if (drag.moved) {
+        var nx = Math.max(0, Math.min(drag.ox + dx, window.innerWidth - fab.offsetWidth));
+        var ny = Math.max(0, Math.min(drag.oy + dy, window.innerHeight - fab.offsetHeight));
+        fab.style.left = nx + "px"; fab.style.top = ny + "px";
+        fab.style.right = "auto"; fab.style.bottom = "auto";
+      }
+    });
+    function endDrag() {
+      if (!drag) return;
+      if (drag.moved) {
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 80);
+        try { localStorage.setItem(GEAR_KEY, JSON.stringify({ x: fab.offsetLeft, y: fab.offsetTop })); } catch (e) {}
+      }
+      fab.classList.remove("dragging");
+      drag = null;
+    }
+    fab.addEventListener("pointerup", endDrag);
+    fab.addEventListener("pointercancel", endDrag);
+    fab.addEventListener("click", function () { if (suppressClick) return; panel.hidden = !panel.hidden; });
+    var gearReset = document.getElementById("gear-reset");
+    if (gearReset) {
+      gearReset.addEventListener("click", function () {
+        fab.style.left = ""; fab.style.top = ""; fab.style.right = ""; fab.style.bottom = "";
+        try { localStorage.removeItem(GEAR_KEY); } catch (e) {}
+      });
     }
     var btns = panel.querySelectorAll("button[data-set]");
     for (var i = 0; i < btns.length; i++) {
@@ -193,7 +237,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <a class="contact-ico tip" data-tip="Contact AtaraxiA on FetLife" href="https://fetlife.com/AtaraxiA" target="_blank" rel="noopener noreferrer" aria-label="Contact AtaraxiA on FetLife">&#9993;</a>
 <span class="ver" title="site build version">{{ site.rncom_version }}</span>
 <span class="hint">Try your arrow keys.</span>
-<button id="settings-btn-foot" class="settings-btn foot-gear" title="Settings" aria-label="Settings">&#9881;</button>
 <p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p>
 </div></footer>
 <span class="ver-hidden" title="site version">{{ site.rncom_version }}</span>
