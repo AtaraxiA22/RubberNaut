@@ -1160,7 +1160,8 @@ body.pager-off .pager {
     height: 34px;
     font-size: 17px;
   }
-  .hdr-nav .pagenav { justify-content: center; }  /* arrows centered on line 2 */
+  .hdr-nav .pagenav { justify-content: space-between; }  /* arrows spread across the full width */
+  .hdr-nav .pagenav button { flex: 1 1 auto; }         /* v03.129: buttons expand to fit */
 }
 
 /* Back-to-top button: inline in the footer row, just left of "Contact" */
