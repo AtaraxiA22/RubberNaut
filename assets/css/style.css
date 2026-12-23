@@ -523,6 +523,8 @@ th.col-title {
   display: flex;
   align-items: center;
   gap: 0.5em;
+  flex-wrap: nowrap;  /* v03.135: keep the sort row on one line */
+  white-space: nowrap;
 }
 th.col-title .sort-hint {
   margin: 0 auto;
@@ -803,24 +805,20 @@ body.theme-light .teaser {
   font-size: 0.85em;
   padding: 0.1em 0.55em;
 }
-.tocbar-hint {
-  color: #888;
-}
-body.theme-light .tocbar-hint {
-  color: #666;
-}
 
-/* v03.104: read/unread sort toggle in the TOC toolbar (same look as the mark-all buttons) */
+/* v03.104: read/unread sort toggle; v03.134: it moved into the title header next to the Date toggle.
+   v03.135: both sort toggles are FLATTENED (1px border, tight padding, no wrap) so the header row stays one line */
 .readsort {
   background: none;
-  border: 2px solid #666;
-  border-radius: 4px;
+  border: 1px solid #666;
+  border-radius: 3px;
   color: #fff;
   cursor: pointer;
   font-weight: normal;
   font-size: 0.85em;
-  padding: 0.1em 0.55em;
+  padding: 0.05em 0.4em;
   line-height: 1;
+  white-space: nowrap;
 }
 .readsort:hover {
   border-color: #f90;

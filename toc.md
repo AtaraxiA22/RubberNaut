@@ -4,7 +4,7 @@ title: "Table of Contents"
 permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
-<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="sortbtn markall" href="" title="Jump to the date you were last reading">Last Read</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button> <span class="tocbar-hint">(click badge to toggle)</span></p>
+<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="sortbtn markall" href="" title="Jump to the date you were last reading">Last Read</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button></p>
 <div class="toctable">
 <table class="toc" id="toctable">
 <thead>
@@ -75,7 +75,7 @@ permalink: /toc.html
     if (rb) {
       var isRead = (mode === 'read-unread' || mode === 'read-read');
       rb.classList.toggle('active', isRead);
-      rb.textContent = isRead ? (mode === 'read-unread' ? '\u21C5 Un/Read: unread first' : '\u21C5 Un/Read: read first') : '\u21C5 Un/Read';
+      rb.textContent = isRead ? (mode === 'read-unread' ? '\u25BC Un/Read' : '\u25B2 Un/Read') : '\u21C5 Un/Read';
     }
     /* v03.134: the Date sort toggle lives in the title header, same boxed look as Un/Read */
     var db = document.getElementById('sortdate');
