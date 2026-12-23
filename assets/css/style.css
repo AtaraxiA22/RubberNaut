@@ -516,9 +516,23 @@ td.col-thumb {
   width: 56px;
 }
 
-/* v03.105: the '(by story date)' title header is plain weight, not bold */
+/* v03.105: the title header is plain weight, not bold.
+   v03.134: it is a flex row - [up/down Date] toggle left, centered text-only hint, [up/down Un/Read] flush right */
 th.col-title {
   font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+th.col-title .sort-hint {
+  margin: 0 auto;
+  font-size: 0.85em;
+  color: #888;
+  white-space: nowrap;
+}
+body.theme-light th.col-title .sort-hint { color: #666; }
+@media (max-width: 700px) {
+  th.col-title .sort-hint { display: none; }  /* phones: no room for the middle hint */
 }
 
 .toc-thumb {
@@ -777,15 +791,13 @@ body.theme-light .teaser {
   border-color: #555;
   font-weight: normal;
 }
-/* v03.99: one compact toolbar line above the TOC - small font, not bold except the [Open last read] link */
+/* v03.99: one compact toolbar line above the TOC - small font.
+   v03.134: the Last Read link is boxed exactly like the Mark-all buttons */
 .tocbar {
   font-size: 0.8em;
   margin: 0.2em 0 0.6em;
 }
-.tocbar .lastread-link {
-  font-weight: bold;
-  font-style: italic;
-}
+.tocbar a.sortbtn { text-decoration: none; }
 .sortbtn.markall {
   font-weight: normal;
   font-size: 0.85em;

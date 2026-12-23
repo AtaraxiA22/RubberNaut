@@ -4,16 +4,13 @@ title: "Table of Contents"
 permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
-<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="lastread-link" href="">[Open last read]</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button> <button type="button" class="readsort" id="sortread" data-sort="read-unread" title="Sort by read/unread: unread first, tap again to flip">Sort: read &#8693;</button> <span class="tocbar-hint">(click badge to toggle)</span></p>
+<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="sortbtn markall" href="" title="Jump to the date you were last reading">Last Read</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button> <span class="tocbar-hint">(click badge to toggle)</span></p>
 <div class="toctable">
 <table class="toc" id="toctable">
 <thead>
 <tr>
   <th class="col-thumb"></th>
-  <th class="col-title">(by story date):<br/>
-    <button type="button" class="sortbtn" data-sort="title-desc" title="newest first">&#9660;</button>
-    <button type="button" class="sortbtn" data-sort="title-asc" title="oldest first">&#9650;</button>
-  </th>
+  <th class="col-title"><button type="button" class="readsort" id="sortdate" data-sort="title-desc" title="Sort by story date - tap to flip direction">&#8693; Date</button> <span class="sort-hint">&lt;-- toggle sorting --&gt;</span> <button type="button" class="readsort" id="sortread" data-sort="read-unread" title="Sort by read/unread - unread first, tap again to flip">&#8693; Un/Read</button></th>
   <th class="col-pub">PostDate:<br/>
     <button type="button" class="sortbtn" data-sort="pub-desc" title="newest first">&#9660;</button>
     <button type="button" class="sortbtn" data-sort="pub-asc" title="oldest first">&#9650;</button>
@@ -78,7 +75,14 @@ permalink: /toc.html
     if (rb) {
       var isRead = (mode === 'read-unread' || mode === 'read-read');
       rb.classList.toggle('active', isRead);
-      rb.textContent = isRead ? (mode === 'read-unread' ? 'Sort: read \u25BC unread first' : 'Sort: read \u25B2 read first') : 'Sort: read \u21C5';
+      rb.textContent = isRead ? (mode === 'read-unread' ? '\u21C5 Un/Read: unread first' : '\u21C5 Un/Read: read first') : '\u21C5 Un/Read';
+    }
+    /* v03.134: the Date sort toggle lives in the title header, same boxed look as Un/Read */
+    var db = document.getElementById('sortdate');
+    if (db) {
+      var isDate = (mode === 'title-desc' || mode === 'title-asc');
+      db.classList.toggle('active', isDate);
+      db.textContent = isDate ? (mode === 'title-desc' ? '\u25BC Date' : '\u25B2 Date') : '\u21C5 Date';
     }
   }
   var btns = document.querySelectorAll('.sortbtn');
@@ -90,6 +94,12 @@ permalink: /toc.html
   if (readBtn) readBtn.addEventListener('click', function () {
     var cur = getCookie('rncom_sort');
     applySort(cur === 'read-unread' ? 'read-read' : 'read-unread');
+  });
+  /* v03.134: date sort toggle (title header) - newest first by default, tap to flip to oldest first */
+  var dateBtn = document.getElementById('sortdate');
+  if (dateBtn) dateBtn.addEventListener('click', function () {
+    var cur = getCookie('rncom_sort');
+    applySort(cur === 'title-desc' ? 'title-asc' : 'title-desc');
   });
   applySort(getCookie('rncom_sort'));
   // v03.97: per-reader unread tracking in localStorage (rncom_read = JSON array of storydates)
