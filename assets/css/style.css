@@ -601,13 +601,16 @@ td.col-pub {
   color: #f90;
 }
 
-/* Title column: soft-wrap at 80 chars, wrapped lines indented (hanging indent) */
+/* Title column: soft-wrap at 80 chars; v03.130: truncate after two lines (ellipsis), one step smaller */
 td.col-title a {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   max-width: 80ch;
   overflow-wrap: anywhere;
-  padding-left: 1.2em;
-  text-indent: -1.2em;
+  font-size: 0.9em;
 }
 
 .sortbtn {
