@@ -24,7 +24,7 @@ layout: default
   {% endif %}
   <h2 class="post-h2 vh">{{ page.storydate }} &ndash; {{ page.title }}</h2>
   <p class="meta">Posted here: {{ page.postdate }} UTC</p>
-  <div class="body">{% if page.synopsis %}<p class="synopsis-p">{{ page.synopsis }}</p>{% endif %}{{ content }}</div>
+  <div class="body">{% if page.teaser %}<p class="teaser-p">{{ page.teaser }}</p>{% endif %}{{ content }}</div>
 </article>
 <script>
 (function () {

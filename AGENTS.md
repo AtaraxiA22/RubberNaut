@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.136).
+- Site version: the `rncom_version` setting in the site config (currently v03.137).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -93,10 +93,11 @@ important things to the repo.
   excluded from the Jekyll build via `exclude: archive`, and their old permalinks get redirect stubs in
   `redirects/` (layout: redirect, redirect_to the replacement). Images stay in resources/ untouched.
   v03.101) - better yet, keep them outside the clone entirely (e.g. ~/chapters/).
-- **Teaser length ruling (@26.1219, Jack's gavel: 20 wins):** `teaser` = ~20 words (15-25) because it doubles
-  as the page meta description / Google snippet (~155 chars max before truncation). `synopsis` may run longer
-  (~1000 chars, italic top-of-page blurb). Existing ~40-word teasers stay as-is (the TOC clamps them to
-  2 lines); all NEW teasers follow the ~20-word rule.
+- **Teaser/synopsis roles (user-set @26.1224, v03.137):** `teaser` = ~20 words (15-25), shown as the
+  italic top-of-page blurb and in the TOC. `synopsis` may run longer (~1000 chars) and supplies the page
+  meta description / Google snippet plus Open Graph/Twitter descriptions. Existing ~40-word teasers stay
+  as-is (the TOC clamps them to 2 lines); all NEW teasers follow the ~20-word rule. This reverses the
+  earlier roles; do not swap them back.
 - New pages are added with the publisher script `Rn_pub.v24.py` (repo root, current version; raw link:
   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name

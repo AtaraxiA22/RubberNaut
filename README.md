@@ -57,8 +57,8 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   (front matter `images:`; `image:` keeps the first image for the TOC row): clicking
   a thumbnail glides to that image in the text, and clicking an in-text image opens
   it full-size in a new window. Then an
-  optional italic top-of-page synopsis (front matter `synopsis`), and an optional teaser
-  (front matter `teaser`) shown in the TOC and used as the page's meta description. Prev/next
+  optional italic top-of-page teaser (front matter `teaser`), also shown in the TOC, and an
+  optional synopsis (front matter `synopsis`) used as the page's meta description. Prev/next
   story links live in the sticky header, and a circled **TOC** button sits in the
   footer just right of the ↑ button (same circle style; hover it for the instant
   "Table of Contents" tooltip — the header's [Table of Contents] link is always
@@ -107,9 +107,9 @@ The front matter carries the machine fields:
     storydate: "yyyy.mmdd-hhmm"          # the StoryDate (from the filename stamp)
     postdate: "yyyy.mmdd-hhmm"           # the PostDate, UTC, when the page was published
     image: "/resources/yyyy.mmdd-hhmm.jpg"
-    teaser: "~20 words; shown in the TOC and used as the page meta description"   # optional
+    teaser: "~20 words; shown at the top of the PostPage and in the TOC"       # optional
     synopsis: |                                                                # optional
-      ~1000-character italic top-of-page blurb ...
+      ~1000-character page meta description / Google snippet ...
     permalink: /chapters/yy-mmdd-slug/   # clean datestamp URL, e.g. /chapters/16-0104-the-hahnestery/
     ---
 
@@ -164,5 +164,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.136`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.137`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

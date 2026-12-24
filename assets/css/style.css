@@ -745,26 +745,26 @@ body.theme-light .synopsis {
   color: #333;
 }
 
-/* v03.117: the synopsis is now the FIRST PARAGRAPH of the letter text (italic serif, flows with the
+/* v03.137: the teaser is the FIRST PARAGRAPH of the letter text (italic serif, flows with the
    columns and pages away) instead of a separate top blockquote that stayed visible while paging */
-.synopsis-p {
+.teaser-p {
   font-style: italic;
   font-family: Georgia, "Times New Roman", serif;
   color: #ccc;
   margin: 0 0 0.8em;
 }
 
-body.theme-light .synopsis-p {
+body.theme-light .teaser-p {
   color: #333;
 }
 
-/* TOC teaser line under each title (front matter 'teaser'; also the page meta description) */
+/* TOC teaser line under each title (front matter 'teaser'; also shown at the top of the PostPage) */
 .teaser {
   font-size: 0.85em;
   color: #888;
   margin-top: 0.2em;
   /* v03.94: clamp the TOC teaser to 2 lines with an ellipsis so rows stay compact;
-     the full text is still in the page meta description and on hover (title attr) */
+     the full text is still at the top of the PostPage and on hover (title attr) */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
