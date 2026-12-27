@@ -357,6 +357,69 @@ body.titlepage main.title-main {
   color: #ccc;
 }
 
+.diary-novel {
+  position: relative;
+}
+
+.diary-novel-term {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+}
+
+.diary-novel-term:focus {
+  outline: 2px solid #f90;
+  outline-offset: 3px;
+}
+
+.diary-novel-note {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(100% + 0.75rem);
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: 36rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.8em 1em;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font-size: 0.95rem;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.diary-novel:hover .diary-novel-note,
+.diary-novel:focus-within .diary-novel-note {
+  opacity: 1;
+  visibility: visible;
+}
+
+.diary-novel-note em {
+  color: inherit;
+}
+
+@media (max-width: 700px) {
+  .diary-novel-note {
+    display: block;
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: 36rem;
+    margin: 0 auto 1em;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
 /* v03.90: the Nietzsche quote baked into the cover image, repeated as real text (readable on phones, indexable) */
 .cover-quote {
   max-width: 46ch;
