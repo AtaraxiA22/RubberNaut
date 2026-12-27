@@ -67,6 +67,7 @@ important things to the repo.
   as-is). The Table of Contents page builds itself from these files on every site build — no
   manual editing of the TOC.
 - **Standing subtitle (v03.138):** "A Diary Novel of Deep Rubber Fetish Mysticism in the Winter of Life" - TITLE PAGE ONLY (visible subtitle + its meta/OG on title.html), never on individual letters. Visible `Diary Novel` is italic and has the approved explanatory tooltip; on phones the passage appears as a static note below the subtitle. Site-wide meta description in _config.yml intentionally left unchanged.
+- **Root hub Diary Novel (v03.138):** the Journal panel on `/` (`home.html`) begins "An illustrated Diary Novel…" and uses the same approved tooltip and static phone note. Individual letters and the site-wide description remain unchanged.
 - **Date/time stamp standard (user-set @26.1219):** every stamp is exactly `yyyy.mmdd-HHMM - `
   (space-hyphen-space before any following text). The `Rn+` prefix, conventional date formats, and
   `@1000`-style watermark stamps are DEPRECATED. Story years: RubberNaut 2016-2020, Song of Mykora

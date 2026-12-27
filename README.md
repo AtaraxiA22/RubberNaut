@@ -9,7 +9,8 @@ expected). © 2026 by AtaraxiA — all rights reserved.
 
 - `/` — **hub page** (standalone, no header/footer; at the root since v03.85, was `/home.html` until v03.84): "RubberNaut"
   header + two stacked full-width image rows, Journal first then Manifesto, each with a linked title and ~20-word
-  synopsis; the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to local
+  synopsis. The Journal synopsis begins "An illustrated Diary Novel…" and uses the same explanatory tooltip and
+  static phone note as the title page (v03.138); the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to local
   permalinks, CC BY-SA lines replaced per @26.1128, no bare email) so it shows as a real page with no GitHub
   chrome. The old `/home.html` and `/hub.html` addresses redirect here. The Journal row links to `/title.html`
   (the journal title page, v03.86+), whose Table of Contents button then leads to `/toc.html`.
