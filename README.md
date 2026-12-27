@@ -23,7 +23,7 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   newest first); square `aspect-ratio` reserved for images so pages don't jump while loading.
 - `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): rounded logo and title
   (logo much larger, title ~33% smaller since v03.89), subtitle, "By AtaraxiA", © year, adult label, and a
-  [Table of Contents] link. The subtitle begins "A Diary Novel Tale…" (v03.138); italic **Diary Novel** has an
+  [Table of Contents] link. The subtitle begins "A Diary Novel of…" (v03.138); italic **Diary Novel** has an
   explanatory tooltip on larger screens and a static note below the subtitle on phones. The Nietzsche quote baked
   into the cover image is also printed as real text under the image (v03.90) so it stays readable on phones and is
   indexable by search engines. The title is split into two fixed lines (RUBBERNAUT / The Thalia Journals) and the

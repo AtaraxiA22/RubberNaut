@@ -66,7 +66,7 @@ important things to the repo.
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no
   manual editing of the TOC.
-- **Standing subtitle (v03.138):** "A Diary Novel Tale of Deep Rubber Fetish Mysticism in the Winter of Life" - TITLE PAGE ONLY (visible subtitle + its meta/OG on title.html), never on individual letters. Visible `Diary Novel` is italic and has the approved explanatory tooltip; on phones the passage appears as a static note below the subtitle. Site-wide meta description in _config.yml intentionally left unchanged.
+- **Standing subtitle (v03.138):** "A Diary Novel of Deep Rubber Fetish Mysticism in the Winter of Life" - TITLE PAGE ONLY (visible subtitle + its meta/OG on title.html), never on individual letters. Visible `Diary Novel` is italic and has the approved explanatory tooltip; on phones the passage appears as a static note below the subtitle. Site-wide meta description in _config.yml intentionally left unchanged.
 - **Date/time stamp standard (user-set @26.1219):** every stamp is exactly `yyyy.mmdd-HHMM - `
   (space-hyphen-space before any following text). The `Rn+` prefix, conventional date formats, and
   `@1000`-style watermark stamps are DEPRECATED. Story years: RubberNaut 2016-2020, Song of Mykora
