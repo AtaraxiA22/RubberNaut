@@ -9,7 +9,8 @@ expected). © 2026 by AtaraxiA — all rights reserved.
 
 - `/` — **hub page** (standalone, no header/footer; at the root since v03.85, was `/home.html` until v03.84): "RubberNaut"
   header + two stacked full-width image rows, Journal first then Manifesto, each with a linked title and ~20-word
-  synopsis; the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to local
+  synopsis. The Journal synopsis begins "An illustrated Diary Novel…" and uses the same explanatory tooltip and
+  static phone note as the title page (v03.138); the manifesto is mirrored into this repo at `/manifesto/` (rendered pages, links rewritten to local
   permalinks, CC BY-SA lines replaced per @26.1128, no bare email) so it shows as a real page with no GitHub
   chrome. The old `/home.html` and `/hub.html` addresses redirect here. The Journal row links to `/title.html`
   (the journal title page, v03.86+), whose Table of Contents button then leads to `/toc.html`.
@@ -23,10 +24,11 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   newest first); square `aspect-ratio` reserved for images so pages don't jump while loading.
 - `/title.html` — **Title Page** (minimal text-first, v03.71; moved from `/` at v03.85): rounded logo and title
   (logo much larger, title ~33% smaller since v03.89), subtitle, "By AtaraxiA", © year, adult label, and a
-  [Table of Contents] link. The Nietzsche quote baked into the cover image is also printed as real text under
-  the image (v03.90) so it stays readable on phones and is indexable by search engines. The title is split into
-  two fixed lines (RUBBERNAUT / The Thalia Journals) and the cover image opens `/cover.html`, a full-screen
-  viewer in a new tab (v03.91).
+  [Table of Contents] link. The subtitle begins "A Diary Novel of…" (v03.138); italic **Diary Novel** has an
+  explanatory tooltip on larger screens and a static note below the subtitle on phones. The Nietzsche quote baked
+  into the cover image is also printed as real text under the image (v03.90) so it stays readable on phones and is
+  indexable by search engines. The title is split into two fixed lines (RUBBERNAUT / The Thalia Journals) and the
+  cover image opens `/cover.html`, a full-screen viewer in a new tab (v03.91).
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
   `_journal/` collection. Each row starts with a 50×50 thumbnail of the page's first image, then a wide
   Title column (link text begins with the storydate, so its ↓/↑ header buttons sort by date — the separate
@@ -164,5 +166,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.137`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.138`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
