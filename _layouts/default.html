@@ -145,11 +145,22 @@ document.addEventListener("DOMContentLoaded", function () {
       var k = btns[i].getAttribute("data-set"), v = btns[i].getAttribute("data-val");
       btns[i].classList.toggle("active", get(k) === v);
     }
+    alignGear();
   }
-  // v03.133: ONE floating Settings gear (.fab-gear, fixed lower-right, draggable with mouse or
-  // finger; the dropped position is remembered per device in localStorage rncom_gear_pos).
+  // v03.133: ONE floating Settings gear (.fab-gear), aligned by default to the content
+  // column's right edge; draggable with mouse or finger and remembered per device.
   var fab = document.getElementById("fab-gear");
   var panel = document.getElementById("settings-panel");
+  function alignGear() {
+    var content = document.querySelector("main.page");
+    if (!content) return;
+    var rect = content.getBoundingClientRect();
+    var viewport = document.documentElement.clientWidth || window.innerWidth;
+    var gap = window.innerWidth <= 700 ? 10 : 14;
+    var right = Math.max(gap, viewport - rect.right + gap);
+    document.documentElement.style.setProperty("--gear-right", right + "px");
+  }
+  window.addEventListener("resize", alignGear);
   if (panel && fab) {
     var GEAR_KEY = "rncom_gear_pos";
     var suppressClick = false, drag = null;
@@ -194,6 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
       gearReset.addEventListener("click", function () {
         fab.style.left = ""; fab.style.top = ""; fab.style.right = ""; fab.style.bottom = "";
         try { localStorage.removeItem(GEAR_KEY); } catch (e) {}
+        alignGear();
       });
     }
     var btns = panel.querySelectorAll("button[data-set]");

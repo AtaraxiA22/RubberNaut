@@ -194,13 +194,12 @@ a:hover {
   margin-top: 0.2em;
 }
 
-/* v03.133: the Settings gear is now ONE floating button (.fab-gear) - fixed in the
-   lower-right corner on every page, visible while scrolling, draggable with mouse or
-   finger (position remembered per device in localStorage rncom_gear_pos). The old
-   header gear and phone footer gear are gone. */
+/* v03.133: the Settings gear is now ONE floating button (.fab-gear) - fixed and aligned
+   by default to the content column's right edge, visible while scrolling, draggable with
+   mouse or finger (position remembered per device in localStorage rncom_gear_pos). */
 .fab-gear {
   position: fixed;
-  right: 14px;
+  right: var(--gear-right, 14px);
   bottom: 14px;
   z-index: 60;
   width: 48px;
@@ -220,7 +219,7 @@ a:hover {
 .fab-gear svg { width: 28px; height: 28px; display: block; }
 .fab-gear.dragging { cursor: grabbing; opacity: 0.75; }
 @media (max-width: 700px) {
-  .fab-gear { width: 44px; height: 44px; right: 10px; bottom: 10px; }
+  .fab-gear { width: 44px; height: 44px; right: var(--gear-right, 10px); bottom: 10px; }
   .fab-gear svg { width: 25px; height: 25px; }
 }
 
@@ -1292,11 +1291,11 @@ body.pager-off .pager {
   color: #f90;
 }
 
-/* v03.133: the panel is fixed to the viewport and drops UP from the floating gear
-   (lower-right corner) - same place on every page and screen size */
+/* v03.133: the panel is fixed and shares the gear's default content-column alignment,
+   dropping up from the floating gear */
 .settings-panel {
   position: fixed;
-  right: 14px;
+  right: var(--gear-right, 14px);
   bottom: 74px;
   z-index: 55;
   width: 252px;

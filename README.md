@@ -71,8 +71,9 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   [Open My last Read]. The title page carries an "Adult Content" label and the site
   metadata includes adult rating tags.
 - **Every page except the title page** has a sticky header (logo + site title + [Table of
-  Contents] link at 12pt, always visible) and a ⚙ **Settings** button in the sticky header, flush right of the title line (always visible in both scroll and paging modes)
-  (stored in localStorage): Light/Dark theme, fixed 12pt reader text (Settings notes to
+  Contents] link at 12pt, always visible) and a ⚙ **Settings** button. The gear floats just inside the content
+  column's right edge by default, remains visible in both scroll and paging modes, and can be dragged; **Gear to corner**
+  restores the aligned position (v03.141). Settings are stored in localStorage: Light/Dark theme, fixed 12pt reader text (Settings notes to
   use browser zoom, with an instant tooltip showing the keys), 1–4 columns
   in the reader (screens under 700px always get 1 column; in column mode, in-text
   images are height-capped so they stay inline inside one column), Standard (Verdana) or OpenDyslexic font, width (arrow-symbol buttons:
@@ -167,5 +168,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.140`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.141`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
