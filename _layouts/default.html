@@ -76,35 +76,6 @@
     {% if page.storydate %}<div class="hdr-line hdr-page">{{ page.storydate }} &ndash; {{ page.title }}</div>{% endif %}
     <hr class="hdr-rule"/>
   </div>
-  <div id="settings-panel" class="settings-panel" hidden>
-  <p><strong>Settings</strong></p>
-  <p>Theme:
-    <button type="button" data-set="theme" data-val="dark">Dark</button>
-    <button type="button" data-set="theme" data-val="light">Light</button>
-  </p>
-  <p>Font size: use browser zoom <span class="tip fs-tip" data-tip="Ctrl-+ / Ctrl-- ; Mac: Cmd-+ / Cmd--">&#9432;</span></p>
-  <p>Font:
-    <button type="button" data-set="font" data-val="default">Standard</button>
-    <button type="button" data-set="font" data-val="dyslexic">OpenDyslexic</button>
-  </p>
-  <p>Columns:
-    <button type="button" data-set="cols" data-val="1">1</button>
-    <button type="button" data-set="cols" data-val="2">2</button>
-    <button type="button" data-set="cols" data-val="3">3</button>
-    <button type="button" data-set="cols" data-val="4">4</button>
-  </p>
-  <p>Width:
-    <button type="button" data-set="width" data-val="narrow" title="Narrow (60ch)">--&gt;|&lt;--</button>
-    <button type="button" data-set="width" data-val="standard" title="Standard (80ch)">||</button>
-    <button type="button" data-set="width" data-val="wide" title="Wide (100ch)">|&lt;-- --&gt;|</button>
-  </p>
-  <p>Paging:
-    <button type="button" data-set="pager" data-val="on">Prev/Next</button>
-    <button type="button" data-set="pager" data-val="off">Scroll only</button>
-  </p>
-  <p class="panel-actions"><button type="button" id="settings-reset">Reset</button><button type="button" id="gear-reset" title="Move the floating gear back to the lower-right corner">Gear to corner</button><button type="button" id="settings-close">Close</button></p>
-</div>
-<button id="fab-gear" class="settings-btn fab-gear" title="Settings - drag to move" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
 </header>
 {% endunless %}
 <main class="page">
@@ -145,69 +116,11 @@ document.addEventListener("DOMContentLoaded", function () {
       var k = btns[i].getAttribute("data-set"), v = btns[i].getAttribute("data-val");
       btns[i].classList.toggle("active", get(k) === v);
     }
-    alignGear();
   }
-  // v03.133: ONE floating Settings gear (.fab-gear), aligned by default to the content
-  // column's right edge; draggable with mouse or finger and remembered per device.
   var fab = document.getElementById("fab-gear");
   var panel = document.getElementById("settings-panel");
-  function alignGear() {
-    var content = document.querySelector("main.page");
-    if (!content) return;
-    var rect = content.getBoundingClientRect();
-    var viewport = document.documentElement.clientWidth || window.innerWidth;
-    var gap = window.innerWidth <= 700 ? 10 : 14;
-    var right = Math.max(gap, viewport - rect.right + gap);
-    document.documentElement.style.setProperty("--gear-right", right + "px");
-  }
-  window.addEventListener("resize", alignGear);
   if (panel && fab) {
-    var GEAR_KEY = "rncom_gear_pos";
-    var suppressClick = false, drag = null;
-    try {
-      var gp = JSON.parse(localStorage.getItem(GEAR_KEY) || "null");
-      if (gp && typeof gp.x === "number" && typeof gp.y === "number") {
-        fab.style.left = Math.max(0, Math.min(gp.x, window.innerWidth - fab.offsetWidth)) + "px";
-        fab.style.top = Math.max(0, Math.min(gp.y, window.innerHeight - fab.offsetHeight)) + "px";
-        fab.style.right = "auto"; fab.style.bottom = "auto";
-      }
-    } catch (e) {}
-    fab.addEventListener("pointerdown", function (e) {
-      drag = { x0: e.clientX, y0: e.clientY, ox: fab.offsetLeft, oy: fab.offsetTop, moved: false };
-      try { fab.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    fab.addEventListener("pointermove", function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 6) { drag.moved = true; fab.classList.add("dragging"); }
-      if (drag.moved) {
-        var nx = Math.max(0, Math.min(drag.ox + dx, window.innerWidth - fab.offsetWidth));
-        var ny = Math.max(0, Math.min(drag.oy + dy, window.innerHeight - fab.offsetHeight));
-        fab.style.left = nx + "px"; fab.style.top = ny + "px";
-        fab.style.right = "auto"; fab.style.bottom = "auto";
-      }
-    });
-    function endDrag() {
-      if (!drag) return;
-      if (drag.moved) {
-        suppressClick = true;
-        setTimeout(function () { suppressClick = false; }, 80);
-        try { localStorage.setItem(GEAR_KEY, JSON.stringify({ x: fab.offsetLeft, y: fab.offsetTop })); } catch (e) {}
-      }
-      fab.classList.remove("dragging");
-      drag = null;
-    }
-    fab.addEventListener("pointerup", endDrag);
-    fab.addEventListener("pointercancel", endDrag);
-    fab.addEventListener("click", function () { if (suppressClick) return; panel.hidden = !panel.hidden; });
-    var gearReset = document.getElementById("gear-reset");
-    if (gearReset) {
-      gearReset.addEventListener("click", function () {
-        fab.style.left = ""; fab.style.top = ""; fab.style.right = ""; fab.style.bottom = "";
-        try { localStorage.removeItem(GEAR_KEY); } catch (e) {}
-        alignGear();
-      });
-    }
+    fab.addEventListener("click", function () { panel.hidden = !panel.hidden; });
     var btns = panel.querySelectorAll("button[data-set]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
@@ -250,6 +163,37 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="ver" title="site build version">{{ site.rncom_version }}</span>
 <span class="hint">Try your arrow keys.</span>
 <p class="crline">&copy; <span class="cy">2026</span> by AtaraxiA - all rights reserved</p>
+  <div class="footer-gear">
+    <div id="settings-panel" class="settings-panel" hidden>
+    <p><strong>Settings</strong></p>
+    <p>Theme:
+      <button type="button" data-set="theme" data-val="dark">Dark</button>
+      <button type="button" data-set="theme" data-val="light">Light</button>
+    </p>
+    <p>Font size: use browser zoom <span class="tip fs-tip" data-tip="Ctrl-+ / Ctrl-- ; Mac: Cmd-+ / Cmd--">&#9432;</span></p>
+    <p>Font:
+      <button type="button" data-set="font" data-val="default">Standard</button>
+      <button type="button" data-set="font" data-val="dyslexic">OpenDyslexic</button>
+    </p>
+    <p>Columns:
+      <button type="button" data-set="cols" data-val="1">1</button>
+      <button type="button" data-set="cols" data-val="2">2</button>
+      <button type="button" data-set="cols" data-val="3">3</button>
+      <button type="button" data-set="cols" data-val="4">4</button>
+    </p>
+    <p>Width:
+      <button type="button" data-set="width" data-val="narrow" title="Narrow (60ch)">--&gt;|&lt;--</button>
+      <button type="button" data-set="width" data-val="standard" title="Standard (80ch)">||</button>
+      <button type="button" data-set="width" data-val="wide" title="Wide (100ch)">|&lt;-- --&gt;|</button>
+    </p>
+    <p>Paging:
+      <button type="button" data-set="pager" data-val="on">Prev/Next</button>
+      <button type="button" data-set="pager" data-val="off">Scroll only</button>
+    </p>
+    <p class="panel-actions"><button type="button" id="settings-reset">Reset</button><button type="button" id="settings-close">Close</button></p>
+  </div>
+  <button id="fab-gear" class="settings-btn fab-gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  </div>
 </div></footer>
 <span class="ver-hidden" title="site version">{{ site.rncom_version }}</span>
 <script>
