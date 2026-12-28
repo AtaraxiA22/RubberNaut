@@ -194,13 +194,13 @@ a:hover {
   margin-top: 0.2em;
 }
 
-/* v03.133: the Settings gear is now ONE floating button (.fab-gear) - fixed and aligned
-   by default to the content column's right edge, visible while scrolling, draggable with
-   mouse or finger (position remembered per device in localStorage rncom_gear_pos). */
+.footer-gear {
+  position: relative;
+  flex: none;
+}
+
 .fab-gear {
-  position: fixed;
-  right: var(--gear-right, 14px);
-  bottom: 14px;
+  position: static;
   z-index: 60;
   width: 48px;
   height: 48px;
@@ -208,18 +208,14 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: grab;
-  touch-action: none;   /* pointer-drag moves the gear instead of scrolling the page */
-  user-select: none;
-  -webkit-user-select: none;
+  cursor: pointer;
   box-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 /* v03.136: larger, prominent gear glyph inside the SAME button size - inline SVG, so it
    renders identically on phone/Windows/macOS and follows hover/theme color (currentColor) */
 .fab-gear svg { width: 28px; height: 28px; display: block; }
-.fab-gear.dragging { cursor: grabbing; opacity: 0.75; }
 @media (max-width: 700px) {
-  .fab-gear { width: 44px; height: 44px; right: var(--gear-right, 10px); bottom: 10px; }
+  .fab-gear { width: 44px; height: 44px; }
   .fab-gear svg { width: 25px; height: 25px; }
 }
 
@@ -926,7 +922,7 @@ body.theme-light tr.is-read td.col-title a { color: #777; }
   margin: 0.6em 0;
 }
 
-/* Footer copyright line — wraps to its own final row; nothing below it */
+/* Footer copyright line */
 .crline {
   margin-left: auto;
   text-align: right;
@@ -1291,12 +1287,10 @@ body.pager-off .pager {
   color: #f90;
 }
 
-/* v03.133: the panel is fixed and shares the gear's default content-column alignment,
-   dropping up from the floating gear */
 .settings-panel {
-  position: fixed;
-  right: var(--gear-right, 14px);
-  bottom: 74px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
   z-index: 55;
   width: 252px;
   border: 1px solid #555;
@@ -1338,9 +1332,8 @@ body.pager-off .pager {
 }
 
 /* Footer, aligned to the content column via .foot-inner (same max-width and
-   padding as .banner-inner). One flex row: [↑] [TOC] … Try your arrow keys. …
-   [✉ flush right]; the © line wraps to its own last row (nothing sits below
-   it). The settings gear + panel live in the sticky header instead. */
+   padding as .banner-inner). Flex row: contact, version, hint, copyright, then the
+   Settings gear; its panel opens above the gear. */
 footer.foot {
   position: relative;
   border-top: 1px solid #333;
