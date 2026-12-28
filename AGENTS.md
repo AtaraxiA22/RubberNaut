@@ -57,11 +57,12 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.140).
+- Site version: the `rncom_version` setting in the site config (currently v03.141).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
+- **Settings gear (v03.141):** the default fixed position is just inside the content column's right edge and is recalculated after width/font changes and window resizing. Manual drag positions are preserved; **Gear to corner** clears the saved position and restores alignment. Phones use a 10px edge gap.
 - Journal pages live in the `_journal/` collection as files named exactly
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no
