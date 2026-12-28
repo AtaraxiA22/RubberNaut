@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.139).
+- Site version: the `rncom_version` setting in the site config (currently v03.140).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -66,8 +66,9 @@ important things to the repo.
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no
   manual editing of the TOC.
-- **Standing subtitle (v03.138):** "A Diary Novel of Deep Rubber Fetish Mysticism in the Winter of Life" - TITLE PAGE ONLY (visible subtitle + its meta/OG on title.html), never on individual letters. Visible `Diary Novel` is italic and has the approved explanatory tooltip; on phones the passage appears as a static note below the subtitle. Site-wide meta description in _config.yml intentionally left unchanged.
-- **Root hub Diary Novel (v03.138):** the Journal panel on `/` (`home.html`) begins "An illustrated Diary Novel…" and uses the same approved tooltip and static phone note. Individual letters and the site-wide description remain unchanged.
+- **Standing subtitle (v03.138):** "A Diary Novel of Deep Rubber Fetish Mysticism in the Winter of Life" is the title-page subtitle (visible text + title metadata), not automatically inserted into individual letters. Visible `Diary Novel` is italic with the approved tooltip and static phone note. The site-wide description in _config.yml also uses Diary Novel wording (v03.140).
+- **Root hub Diary Novel (v03.138):** the Journal panel on `/` (`home.html`) begins "An illustrated Diary Novel…" and uses the same approved tooltip and static phone note. Individual letters keep their own curated text.
+- **Global Diary Novel wording (v03.140):** use "diary novel" instead of the retired wording everywhere, with "An" changed to "A" where required. Do not restore the retired phrase during later edits or publishing.
 - **Diary Novel help text (v03.139):** on both `/title.html` and `/`, the desktop hover/focus tooltip and static phone note use different approved plain-text passages, both ending "have lived it." The older "will appeal to you" wording and italic markup inside the help text are retired.
 - **Date/time stamp standard (user-set @26.1219):** every stamp is exactly `yyyy.mmdd-HHMM - `
   (space-hyphen-space before any following text). The `Rn+` prefix, conventional date formats, and
