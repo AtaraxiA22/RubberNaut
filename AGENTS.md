@@ -29,7 +29,7 @@ important things to the repo.
 - When asking Jack a multiple-choice question, ALWAYS include an "Other" option so he
   can answer in his own words.
 - He is slightly color-tone blind, so be careful with anything that depends on
-  telling colors apart (for example the orange PostDate text on the site).
+  telling colors apart (for example the orange active sort button on the site).
 - The author signature is always "AtaraxiA" — never "Ataraxia". Never "correct" this
   spelling anywhere: file headers, copyright lines, page text.
 - Jack works on big screens (three monitors, 2560×1440) on Linux, almost never uses a
@@ -57,12 +57,13 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.142).
+- Site version: the `rncom_version` setting in the site config (currently v03.143).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - **Settings gear (v03.142):** the gear is inline in the footer immediately after the copyright on every page using the default layout. It scrolls with the page; dragging and **Gear to corner** are removed. The Settings panel opens above the gear.
+- **TOC tools (v03.143):** Diary Date and Posted Date are toggle sort buttons beside a TOC-only search field; Un/Read sits in the toolbar before All read / All unread. Last Read has a bold orange outline. The toggle-sorting hint and separate PostDate column are removed. Teaser post dates inherit the teaser font/color; posts without teasers get no separate date line. Search covers titles, diary dates, post dates, and teasers only, not full PostPage text. Toolbars wrap and search takes a full row on phones.
 - Journal pages live in the `_journal/` collection as files named exactly
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no
@@ -100,7 +101,7 @@ important things to the repo.
 - **Teaser/synopsis roles (user-set @26.1224, v03.137):** `teaser` = ~20 words (15-25), shown as the
   italic top-of-page blurb and in the TOC. `synopsis` may run longer (~1000 chars) and supplies the page
   meta description / Google snippet plus Open Graph/Twitter descriptions. Existing ~40-word teasers stay
-  as-is (the TOC clamps them to 2 lines); all NEW teasers follow the ~20-word rule. This reverses the
+  as-is (the TOC shows the full teaser and appends the post date); all NEW teasers follow the ~20-word rule. This reverses the
   earlier roles; do not swap them back.
 - New pages are added with the publisher script `Rn_pub.v24.py` (repo root, current version; raw link:
   https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py), which

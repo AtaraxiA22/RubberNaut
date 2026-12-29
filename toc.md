@@ -4,17 +4,13 @@ title: "Table of Contents"
 permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
-<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="sortbtn markall" href="" title="Jump to the date you were last reading">Last Read</a></span> <button type="button" class="sortbtn markall" data-mark="all-read" title="Mark every entry read">Mark all read</button> <button type="button" class="sortbtn markall" data-mark="all-unread" title="Mark every entry unread">Mark all unread</button></p>
+<p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="sortbtn toolbtn lastreadbtn" href="" title="Jump to the date you were last reading">Last Read</a></span> <button type="button" class="readsort toolbtn" id="sortread" data-sort="read-unread" title="Sort by read/unread - unread first, tap again to flip">&#8645; Un/Read</button> <button type="button" class="sortbtn toolbtn" data-mark="all-read" title="Mark every entry read">All read</button> <button type="button" class="sortbtn toolbtn" data-mark="all-unread" title="Mark every entry unread">All unread</button></p>
 <div class="toctable">
 <table class="toc" id="toctable">
 <thead>
 <tr>
   <th class="col-thumb"></th>
-  <th class="col-title"><button type="button" class="readsort" id="sortdate" data-sort="title-desc" title="Sort by story date - tap to flip direction">&#8693; Date</button> <span class="sort-hint">&lt;-- toggle sorting --&gt;</span> <button type="button" class="readsort" id="sortread" data-sort="read-unread" title="Sort by read/unread - unread first, tap again to flip">&#8693; Un/Read</button></th>
-  <th class="col-pub">PostDate:<br/>
-    <button type="button" class="sortbtn" data-sort="pub-desc" title="newest first">&#9660;</button>
-    <button type="button" class="sortbtn" data-sort="pub-asc" title="oldest first">&#9650;</button>
-  </th>
+  <th class="col-title"><div class="toc-tools"><button type="button" class="readsort" id="sortdate" data-sort="title-desc" title="Sort by diary date - tap to flip direction">&#8645; Diary Date</button> <button type="button" class="readsort" id="sortpub" data-sort="pub-desc" title="Sort by post date - newest first, tap to flip">&#8645; Posted Date</button> <div class="tocsearch" role="search"><label class="vh" for="tocsearch">Search titles, diary dates, post dates, and teasers</label><input type="search" id="tocsearch" placeholder="Search TOC" title="Search titles, diary dates, post dates, and teasers" autocomplete="off" aria-controls="tocbody"/> <button type="button" class="sortbtn toolbtn" id="clearsearch" title="Clear search">Clear</button></div></div></th>
 </tr>
 </thead>
 <tbody id="tocbody">
@@ -22,12 +18,12 @@ permalink: /toc.html
 {% for post in posts %}
 <tr data-story="{{ post.storydate }}" data-pub="{{ post.postdate }}">
   <td class="col-thumb"><div class="thumbwrap">{% if post.image %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ post.image | relative_url }}" alt="{{ post.title }}"/></a>{% else %}<a href="{{ post.url | relative_url }}" title="Open page"><img class="toc-thumb" src="{{ '/assets/img/toc-placeholder.png' | relative_url }}" alt=""/></a>{% endif %}<button type="button" class="readbadge" data-story="{{ post.storydate }}" title="Click to toggle read/unread">unread</button></div></td>
-  <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a>{% if post.teaser %}<div class="teaser" title="{{ post.teaser | escape }}">{{ post.teaser }}</div>{% endif %}</td>
-  <td class="col-pub">{{ post.postdate }}</td>
+  <td class="col-title"><a href="{{ post.url | relative_url }}">{{ post.storydate }} - {{ post.title }}</a>{% if post.teaser %}<div class="teaser" title="{{ post.teaser | escape }} Post date {{ post.postdate | escape }}">{{ post.teaser }} <span class="teaser-postdate">Post date {{ post.postdate }}</span></div>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>
 </table>
+<p class="tocnoresults" id="tocnoresults" role="status" aria-live="polite" hidden>No matching entries.</p>
 </div>
 <script>
 (function () {
@@ -51,13 +47,16 @@ permalink: /toc.html
     'read-unread': ['__read', false],
     'read-read': ['__read', true]
   };
+  function paintToggle(mode, id, firstMode, secondMode, label) {
+    var button = document.getElementById(id);
+    if (!button) return;
+    var state = mode === firstMode ? 1 : mode === secondMode ? 2 : 0;
+    button.classList.toggle('active', state !== 0);
+    button.textContent = (state === 1 ? '\u25BC ' : state === 2 ? '\u25B2 ' : '\u21C5 ') + label;
+  }
   function applySort(mode) {
     if (!SORTS[mode]) mode = 'title-desc';
     setCookie('rncom_sort', mode);
-    var btns = document.querySelectorAll('.sortbtn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('active', btns[i].getAttribute('data-sort') === mode);
-    }
     var attr = SORTS[mode][0], desc = SORTS[mode][1];
     var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
     rows.sort(function (a, b) {
@@ -71,37 +70,25 @@ permalink: /toc.html
       return desc ? (ka < kb ? 1 : ka > kb ? -1 : 0) : (ka < kb ? -1 : ka > kb ? 1 : 0);
     });
     rows.forEach(function (r) { tbody.appendChild(r); });
-    var rb = document.getElementById('sortread');
-    if (rb) {
-      var isRead = (mode === 'read-unread' || mode === 'read-read');
-      rb.classList.toggle('active', isRead);
-      rb.textContent = isRead ? (mode === 'read-unread' ? '\u25BC Un/Read' : '\u25B2 Un/Read') : '\u21C5 Un/Read';
-    }
-    /* v03.134: the Date sort toggle lives in the title header, same boxed look as Un/Read */
-    var db = document.getElementById('sortdate');
-    if (db) {
-      var isDate = (mode === 'title-desc' || mode === 'title-asc');
-      db.classList.toggle('active', isDate);
-      db.textContent = isDate ? (mode === 'title-desc' ? '\u25BC Date' : '\u25B2 Date') : '\u21C5 Date';
-    }
+    paintToggle(mode, 'sortdate', 'title-desc', 'title-asc', 'Diary Date');
+    paintToggle(mode, 'sortpub', 'pub-desc', 'pub-asc', 'Posted Date');
+    paintToggle(mode, 'sortread', 'read-unread', 'read-read', 'Un/Read');
   }
-  var btns = document.querySelectorAll('.sortbtn');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].addEventListener('click', function () { applySort(this.getAttribute('data-sort')); });
-  }
-  /* v03.104: read/unread sort toggle - unread first, tap again to flip */
-  var readBtn = document.getElementById('sortread');
-  if (readBtn) readBtn.addEventListener('click', function () {
-    var cur = getCookie('rncom_sort');
-    applySort(cur === 'read-unread' ? 'read-read' : 'read-unread');
-  });
-  /* v03.134: date sort toggle (title header) - newest first by default, tap to flip to oldest first */
   var dateBtn = document.getElementById('sortdate');
   if (dateBtn) dateBtn.addEventListener('click', function () {
     var cur = getCookie('rncom_sort');
     applySort(cur === 'title-desc' ? 'title-asc' : 'title-desc');
   });
-  applySort(getCookie('rncom_sort'));
+  var pubBtn = document.getElementById('sortpub');
+  if (pubBtn) pubBtn.addEventListener('click', function () {
+    var cur = getCookie('rncom_sort');
+    applySort(cur === 'pub-desc' ? 'pub-asc' : 'pub-desc');
+  });
+  var readBtn = document.getElementById('sortread');
+  if (readBtn) readBtn.addEventListener('click', function () {
+    var cur = getCookie('rncom_sort');
+    applySort(cur === 'read-unread' ? 'read-read' : 'read-unread');
+  });
   // v03.97: per-reader unread tracking in localStorage (rncom_read = JSON array of storydates)
   var READKEY = 'rncom_read';
   function getRead() { try { return JSON.parse(localStorage.getItem(READKEY) || '[]'); } catch (e) { return []; } }
@@ -125,9 +112,9 @@ permalink: /toc.html
     var ix = read.indexOf(sd);
     if (ix === -1) { read.push(sd); } else { read.splice(ix, 1); }
     setRead(read); paintRead();
-    applySort(getCookie('rncom_sort'));  // v03.104: keep a read-sort live while toggling badges
+    applySort(getCookie('rncom_sort'));
   });
-  var markBtns = document.querySelectorAll('.markall');
+  var markBtns = document.querySelectorAll('[data-mark]');
   for (var i = 0; i < markBtns.length; i++) {
     markBtns[i].addEventListener('click', function () {
       var all = [];
@@ -136,11 +123,45 @@ permalink: /toc.html
         for (var j = 0; j < rows.length; j++) all.push(rows[j].getAttribute('data-story'));
       }
       setRead(all); paintRead();
-      applySort(getCookie('rncom_sort'));  // v03.104: re-apply after mark-all
+      applySort(getCookie('rncom_sort'));
     });
   }
+  var searchInput = document.getElementById('tocsearch');
+  var clearSearch = document.getElementById('clearsearch');
+  var noResults = document.getElementById('tocnoresults');
+  function applyFilter() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var terms = query ? query.split(/\s+/) : [];
+    var rows = tbody.querySelectorAll('tr');
+    var visible = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var title = rows[i].querySelector('.col-title');
+      var text = (rows[i].getAttribute('data-story') + ' ' + rows[i].getAttribute('data-pub') + ' ' + (title ? title.textContent : '')).toLowerCase();
+      var show = true;
+      for (var j = 0; j < terms.length; j++) {
+        if (text.indexOf(terms[j]) === -1) { show = false; break; }
+      }
+      rows[i].hidden = !show;
+      if (show) visible++;
+    }
+    if (noResults) noResults.hidden = !query || visible !== 0;
+  }
+  function resetSearch() {
+    if (!searchInput) return;
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && searchInput.value) { ev.preventDefault(); resetSearch(); }
+    });
+  }
+  if (clearSearch) clearSearch.addEventListener('click', resetSearch);
   paintRead();
-  applySort(getCookie('rncom_sort'));  // v03.104: paint badges BEFORE the initial sort so read-sort sees them
+  applySort(getCookie('rncom_sort'));
+  applyFilter();
   var last = getCookie('rncom_last');
   var lr = document.querySelector('.lastread');
   var link = document.getElementById('lastread-link');

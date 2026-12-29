@@ -32,17 +32,19 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   cover image opens `/cover.html`, a full-screen viewer in a new tab (v03.91).
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
   `_journal/` collection. Each row starts with a 50×50 thumbnail of the page's first image, then a wide
-  Title column (link text begins with the storydate, so its ↓/↑ header buttons sort by date — the separate
-  StoryDate column was removed in v03.95) plus the teaser line clamped to 2 lines, then PostDate (UTC,
-  orange, fixed 14ch, also ↓/↑ sortable). Clicking re-sorts the table live and remembers the choice in a
-  cookie (default: title/date, newest first). If a "last read" cookie exists, an
-  [Open My last Read] link appears above the table. On phones (<=700px, v03.96) the table grows with
-  the page (single scroll, no inner scroll box) and the PostDate column is hidden. Each title carries a
-  read/unread badge (v03.97; smaller and moved under the thumbnail since v03.98): per-browser in localStorage
-  (`rncom_read`), defaults to unread, flips to read when the chapter is opened, click the badge to toggle.
-  Above the table one small toolbar line (v03.99): [Open last read] (bold-italic, when available),
-  Mark all read / Mark all unread buttons (not bold), a 'Sort: read' toggle (unread first, tap to flip;
-  v03.104), and a '(click badge to toggle)' hint.
+  Title column whose link text begins with the storydate, plus its full teaser. Each teaser ends with
+  `Post date` and the UTC postdate in the same font and color (v03.143); posts without teasers
+  do not gain a separate date line. The separate StoryDate and PostDate columns are removed. The
+  [Diary Date] and [Posted Date] buttons toggle their sort directions, and the choice is remembered in
+  a cookie (default: Diary Date, newest first). A Search TOC box filters titles, diary dates, post dates,
+  and teasers; Clear or Escape resets it, and a no-match message appears when needed. It does not search
+  full PostPage text. If a "last read" cookie exists, a highlighted [Last Read] link appears above the
+  table. On phones (<=700px, v03.96) the table grows with the page (single scroll, no inner scroll box),
+  the toolbar wraps, and search takes a full row. Each title carries a read/unread badge (v03.97; smaller
+  and moved under the thumbnail since v03.98): per-browser in localStorage (`rncom_read`), defaults to
+  unread, flips to read when the chapter is opened, click the badge to toggle. Above the table the toolbar
+  (v03.99, revised v03.143) holds [Last Read] (bold orange outline when available), the [Un/Read] sort
+  toggle (unread first, tap to flip), and [All read] / [All unread].
 - **Contact** (flush right in the footer row, every page incl. the title page): an envelope icon
   linking to `https://fetlife.com/AtaraxiA`, opened in a new tab — FetLife members can
   private-message AtaraxiA straight from his profile. Hovering the icon instantly shows
@@ -167,5 +169,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.142`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.143`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.

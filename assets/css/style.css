@@ -537,7 +537,7 @@ h1 {
 }
 
 .lastread {
-  margin: 0.2em 0 0.8em;
+  margin: 0;
 }
 
 .toctable {
@@ -588,25 +588,44 @@ td.col-thumb {
   width: 56px;
 }
 
-/* v03.105: the title header is plain weight, not bold.
-   v03.134: it is a flex row - [up/down Date] toggle left, centered text-only hint, [up/down Un/Read] flush right */
+/* v03.105: the title header is plain weight, not bold. */
 th.col-title {
   font-weight: normal;
+}
+.toc-tools {
   display: flex;
   align-items: center;
   gap: 0.5em;
-  flex-wrap: nowrap;  /* v03.135: keep the sort row on one line */
-  white-space: nowrap;
+  flex-wrap: wrap;
+  width: 100%;
 }
-th.col-title .sort-hint {
-  margin: 0 auto;
+.tocsearch {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  flex: 1 1 18em;
+  min-width: 12em;
+  margin-left: auto;
+}
+.tocsearch input {
+  flex: 1 1 8em;
+  box-sizing: border-box;
+  min-width: 0;
+  background: #000;
+  border: 1px solid #666;
+  border-radius: 3px;
+  color: #fff;
+  font: inherit;
   font-size: 0.85em;
-  color: #888;
-  white-space: nowrap;
+  line-height: 1.2;
+  padding: 0.35em 0.5em;
 }
-body.theme-light th.col-title .sort-hint { color: #666; }
+.tocsearch input::placeholder { color: #888; opacity: 1; }
+.tocsearch input:focus { outline: 2px solid #f90; outline-offset: 1px; }
+body.theme-light .tocsearch input { background: #fff; border-color: #999; color: #222; }
+body.theme-light .tocsearch input::placeholder { color: #666; }
 @media (max-width: 700px) {
-  th.col-title .sort-hint { display: none; }  /* phones: no room for the middle hint */
+  .tocsearch { flex: 1 0 100%; min-width: 0; margin-left: 0; }
 }
 
 .toc-thumb {
@@ -694,17 +713,7 @@ body.theme-light .hub-cell { border-color: #bbb; }
 body.theme-light .hub-syn { color: #555; }
 body.theme-light .hub-link, body.theme-light .hublink a { color: #c60; }
 
-/* v03.95: StoryDate column removed; the Title column is wide (table-layout: fixed gives it
-   all remaining width) and its link text begins with the storydate, so its sort buttons
-   order by date. PostDate keeps a fixed 14ch so the full stamp never clips */
-th.col-pub {
-  width: 14ch;
-}
-
-td.col-pub {
-  white-space: nowrap;
-  color: #f90;
-}
+/* v03.95: StoryDate column removed; the Title column takes the remaining width. */
 
 /* Title column: soft-wrap at 80 chars; v03.130: truncate after two lines (ellipsis), one step smaller.
    v03.132: hard fallback for browsers without line-clamp - fixed line-height 1.5 and
@@ -829,17 +838,22 @@ body.theme-light .teaser-p {
   font-size: 0.85em;
   color: #888;
   margin-top: 0.2em;
-  /* v03.94: clamp the TOC teaser to 2 lines with an ellipsis so rows stay compact;
-     the full text is still at the top of the PostPage and on hover (title attr) */
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 body.theme-light .teaser {
   color: #555;
 }
+.teaser-postdate {
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+.tocnoresults {
+  margin: 0.6em;
+  color: #888;
+}
+body.theme-light .tocnoresults { color: #555; }
+table.toc tr[hidden] { display: none; }
 
 /* v03.97: per-reader read/unread badge (localStorage rncom_read); v03.98: smaller, sits under the thumbnail */
 .thumbwrap {
@@ -865,21 +879,35 @@ body.theme-light .teaser {
   border-color: #555;
   font-weight: normal;
 }
-/* v03.99: one compact toolbar line above the TOC - small font.
-   v03.134: the Last Read link is boxed exactly like the Mark-all buttons */
+/* v03.99: one compact toolbar above the TOC - small font. */
 .tocbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
   font-size: 0.8em;
   margin: 0.2em 0 0.6em;
 }
 .tocbar a.sortbtn { text-decoration: none; }
-.sortbtn.markall {
+.toolbtn {
   font-weight: normal;
   font-size: 0.85em;
   padding: 0.1em 0.55em;
+  margin-left: 0;
+  white-space: nowrap;
 }
+.tocbar .lastreadbtn {
+  border-width: 3px;
+  border-color: #f90;
+  color: #f90;
+  font-weight: bold;
+  padding: 0.05em 0.45em;
+}
+.tocbar .lastreadbtn:hover { background: #f90; border-color: #f90; color: #000; }
+body.theme-light .tocbar .lastreadbtn { border-color: #c60; color: #222; }
+body.theme-light .tocbar .lastreadbtn:hover { background: #c60; border-color: #c60; color: #000; }
 
-/* v03.104: read/unread sort toggle; v03.134: it moved into the title header next to the Date toggle.
-   v03.135: both sort toggles are FLATTENED (1px border, tight padding, no wrap) so the header row stays one line */
+/* Sort toggles share a compact outlined style. */
 .readsort {
   background: none;
   border: 1px solid #666;
@@ -1102,16 +1130,10 @@ body.theme-light .margin-glyph { color: #bbb; }
     display: none;
   }
 
-  /* v03.96: on phones the TOC grows with the page (one scroll, no nested scroll box)
-     and the PostDate column is hidden - the title text already begins with the story date */
+  /* v03.96: on phones the TOC grows with the page (one scroll, no nested scroll box) */
   .toctable {
     max-height: none;
     overflow-y: visible;
-  }
-
-  table.toc th.col-pub,
-  table.toc td.col-pub {
-    display: none;
   }
 }
 
