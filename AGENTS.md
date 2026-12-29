@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.145).
+- Site version: the `rncom_version` setting in the site config (currently v03.146).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -68,6 +68,7 @@ important things to the repo.
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no
   manual editing of the TOC.
+- **Single visible title (v03.146):** the sticky header's StoryDate + title line is the only visible chapter title. Genie letter packages must keep the canonical filename and start with the salutation or prose, not a chapter title, StoryDate/title line, or Word Title/Heading 1. Unique subtitles remain as ordinary italic prose; salutations, captions, sidecars, and story-text title mentions stay unchanged. Rn_pub.v25 removes leading duplicates and no longer auto-inserts an H1. Preserve front matter and permalinks when cleaning existing posts, and review unique subtitles rather than blindly deleting them.
 - **Standing subtitle (v03.138):** "A Diary Novel of Deep Rubber Fetish Mysticism in the Winter of Life" is the title-page subtitle (visible text + title metadata), not automatically inserted into individual letters. Visible `Diary Novel` is italic with the approved tooltip and static phone note. The site-wide description in _config.yml also uses Diary Novel wording (v03.140).
 - **Root hub Diary Novel (v03.138):** the Journal panel on `/` (`home.html`) begins "An illustrated Diary Novel…" and uses the same approved tooltip and static phone note. Individual letters keep their own curated text.
 - **Global Diary Novel wording (v03.140):** use "diary novel" instead of the retired wording everywhere, with "An" changed to "A" where required. Do not restore the retired phrase during later edits or publishing.
@@ -80,7 +81,7 @@ important things to the repo.
   creation** (e.g. `2016.0109-1006.01.jpg`, `…1006.02.jpg`) — the publisher NEVER renames or bumps
   loose images (v21 keeps their original filenames). `.ssnn` (seconds+nanos together) remains
   reserved for bulk file renames only. Letter/post stamps stay plain `HHMM`. v20 adds FOLDER MODE: point the picker (or the
-  headless CLI `python3 Rn_pub.v20.py --site ROOT <folder>`) at a chapter folder `yyyy.mmdd-hhmm - Title/`
+  headless CLI `python3 Rn_pub.v25.py --site ROOT <folder>`) at a chapter folder `yyyy.mmdd-hhmm - Title/`
   and every letter inside is published; sidecars named `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` /
   `<stamp>.alts.txt` in the folder are used (letter-basename form still works); loose image files in the
   folder are staged into `resources/` with ticked-up minute names and links rewritten; if both .md and
@@ -103,8 +104,8 @@ important things to the repo.
   meta description / Google snippet plus Open Graph/Twitter descriptions. Existing ~40-word teasers stay
   as-is (the TOC shows the full teaser and appends the post date); all NEW teasers follow the ~20-word rule. This reverses the
   earlier roles; do not swap them back.
-- New pages are added with the publisher script `Rn_pub.v24.py` (repo root, current version; raw link:
-  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py), which
+- New pages are added with the publisher script `Rn_pub.v25.py` (repo root, current version; raw link:
+  https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v25.py), which
   is a GUI app. **Standing rules for the script (user-set @26.1124):** the short name
   is `Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12, user-set @26.1214); EVERY new iteration increments the version number in both the
   file name and APP_VERSION (v02 → v03 …) — if in doubt, increment it. **If Jack ever
@@ -130,9 +131,7 @@ important things to the repo.
   date, URL, or copyright/license line baked into the image — the site renders its own
   "©{year} by AtaraxiA - all rights reserved" (@26.1128; CC BY-SA is deprecated and must
   never appear). Alt text per image via the `<name>.alts.txt` sidecar.
-- The publisher script (v07+) resolves the Site folder to the repo root (walking up from subfolders like _journal) and inserts the chapter title (from the filename) as an H1 at
-  the top of the story text when the docx has no Title/Heading-styled line, so every
-  PostPage opens with a visible title. It also warns (in its log) when a docx has >4
+- The publisher script (v07+) resolves the Site folder to the repo root (walking up from subfolders like _journal). Since v25, the filename-supplied sticky-header title is the only visible chapter title; leading duplicate title blocks are removed and unique subtitles are preserved as italic prose. It also warns (in its log) when a docx has >4
   images or Pillow is missing, and keeps a post's permalink stable when re-published.
 
 ## Delivery
