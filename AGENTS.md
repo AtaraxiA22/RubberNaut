@@ -57,13 +57,13 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.143).
+- Site version: the `rncom_version` setting in the site config (currently v03.144).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
   visible in the page footer.
 - **Settings gear (v03.142):** the gear is inline in the footer immediately after the copyright on every page using the default layout. It scrolls with the page; dragging and **Gear to corner** are removed. The Settings panel opens above the gear.
-- **TOC tools (v03.143):** Diary Date and Posted Date are toggle sort buttons beside a TOC-only search field; Un/Read sits in the toolbar before All read / All unread. Last Read has a bold orange outline. The toggle-sorting hint and separate PostDate column are removed. Teaser post dates inherit the teaser font/color; posts without teasers get no separate date line. Search covers titles, diary dates, post dates, and teasers only, not full PostPage text. Toolbars wrap and search takes a full row on phones.
+- **TOC tools (v03.144):** Diary Date and Posted Date are toggle sort buttons beside a TOC-only search field in a row above the table, left-aligned with Last Read; Un/Read sits in the toolbar before All read / All unread. Last Read has a bold orange outline. The toggle-sorting hint and separate PostDate column are removed. Teaser post dates inherit the teaser font and use orange text (darker orange in the light theme); posts without teasers get no separate date line. Search covers titles, diary dates, post dates, and teasers only, not full PostPage text. Toolbars wrap and search takes a full row on phones.
 - Journal pages live in the `_journal/` collection as files named exactly
   `yyyy.mmdd-hhmm - Page Title.md` (a collection, not `_posts/`, so the names are collected
   as-is). The Table of Contents page builds itself from these files on every site build — no

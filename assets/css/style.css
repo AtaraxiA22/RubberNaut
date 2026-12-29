@@ -588,16 +588,13 @@ td.col-thumb {
   width: 56px;
 }
 
-/* v03.105: the title header is plain weight, not bold. */
-th.col-title {
-  font-weight: normal;
-}
 .toc-tools {
   display: flex;
   align-items: center;
   gap: 0.5em;
   flex-wrap: wrap;
   width: 100%;
+  margin: 0 0 0.6em;
 }
 .tocsearch {
   display: flex;
@@ -844,10 +841,11 @@ body.theme-light .teaser {
   color: #555;
 }
 .teaser-postdate {
-  color: inherit;
+  color: #f90;
   font: inherit;
   white-space: nowrap;
 }
+body.theme-light .teaser-postdate { color: #a85b00; }
 .tocnoresults {
   margin: 0.6em;
   color: #888;

@@ -5,14 +5,9 @@ permalink: /toc.html
 ---
 <h1>Table of Contents</h1>
 <p class="tocbar"><span class="lastread" hidden><a id="lastread-link" class="sortbtn toolbtn lastreadbtn" href="" title="Jump to the date you were last reading">Last Read</a></span> <button type="button" class="readsort toolbtn" id="sortread" data-sort="read-unread" title="Sort by read/unread - unread first, tap again to flip">&#8645; Un/Read</button> <button type="button" class="sortbtn toolbtn" data-mark="all-read" title="Mark every entry read">All read</button> <button type="button" class="sortbtn toolbtn" data-mark="all-unread" title="Mark every entry unread">All unread</button></p>
+<div class="toc-tools"><button type="button" class="readsort" id="sortdate" data-sort="title-desc" title="Sort by diary date - tap to flip direction">&#8645; Diary Date</button> <button type="button" class="readsort" id="sortpub" data-sort="pub-desc" title="Sort by post date - newest first, tap to flip">&#8645; Posted Date</button> <div class="tocsearch" role="search"><label class="vh" for="tocsearch">Search titles, diary dates, post dates, and teasers</label><input type="search" id="tocsearch" placeholder="Search TOC" title="Search titles, diary dates, post dates, and teasers" autocomplete="off" aria-controls="tocbody"/> <button type="button" class="sortbtn toolbtn" id="clearsearch" title="Clear search">Clear</button></div></div>
 <div class="toctable">
 <table class="toc" id="toctable">
-<thead>
-<tr>
-  <th class="col-thumb"></th>
-  <th class="col-title"><div class="toc-tools"><button type="button" class="readsort" id="sortdate" data-sort="title-desc" title="Sort by diary date - tap to flip direction">&#8645; Diary Date</button> <button type="button" class="readsort" id="sortpub" data-sort="pub-desc" title="Sort by post date - newest first, tap to flip">&#8645; Posted Date</button> <div class="tocsearch" role="search"><label class="vh" for="tocsearch">Search titles, diary dates, post dates, and teasers</label><input type="search" id="tocsearch" placeholder="Search TOC" title="Search titles, diary dates, post dates, and teasers" autocomplete="off" aria-controls="tocbody"/> <button type="button" class="sortbtn toolbtn" id="clearsearch" title="Clear search">Clear</button></div></div></th>
-</tr>
-</thead>
 <tbody id="tocbody">
 {% assign posts = site.journal | sort: "storydate" %}
 {% for post in posts %}
