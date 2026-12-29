@@ -57,8 +57,9 @@ expected). © 2026 by AtaraxiA — all rights reserved.
   no query strings — old `/pages/<storydate>.html` URLs keep working via the redirect
   stubs in `redirects/`). Each PostPage carries the site title as an H1 and the
   storydate + chapter title as an H2, both visually hidden in the text area (they
-  repeat the sticky header; they stay in the page for search engines/screen readers,
-  and the chapter title also appears at the top of the story text from the .docx).
+  repeat the sticky header and stay in the page for search engines/screen readers).
+  The sticky header's date-and-title line is the only visible chapter title (v03.146);
+  the story body begins with the teaser or prose, not another chapter heading.
   Below them: a strip of small thumbnails — one bookmark per image in the page
   (front matter `images:`; `image:` keeps the first image for the TOC row): clicking
   a thumbnail glides to that image in the text, and clicking an in-text image opens
@@ -123,13 +124,13 @@ Images extracted from .docx pages are stored in `resources/` named
 `yyyy.mmdd-hhmm.<ext>` (minutes ticked up by 1 for each additional image:
 `-1432`, `-1433`, …).
 
-## Adding pages: Rn_pub.v24.py
+## Adding pages: Rn_pub.v25.py
 
-Run `python3 Rn_pub.v24.py` (needs PySide6 and Pillow; without arguments it opens the GUI; with
-arguments it runs headless: `python3 Rn_pub.v24.py --site ROOT <file-or-folder>...`). Raw download link:
-https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v24.py
+Run `python3 Rn_pub.v25.py` (needs PySide6 and Pillow; without arguments it opens the GUI; with
+arguments it runs headless: `python3 Rn_pub.v25.py --site ROOT <file-or-folder>...`). Raw download link:
+https://raw.githubusercontent.com/AtaraxiA22/RubberNaut/main/Rn_pub.v25.py
 The script is named
-`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18); the deprecated `Rn+` prefix is never emitted and out-of-range story years warn (v19); folder mode (v20): pick a whole chapter folder `yyyy.mmdd-hhmm - Title/` and every letter inside is published — sidecars `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` / `<stamp>.alts.txt` in the folder are used (letter-basename form still works), loose image files are staged into `resources/` KEEPING their hand-versioned names (no auto-bumping, v21); canvas-sanitized slug filenames auto-converted to protocol (v22); a front matter block already in a source .md is stripped (v23); images referenced but not in the folder are pulled from the clone's resources//assets/img/ (v24), and if both .md and .docx share a stamp+title the .md wins — every new iteration increments the version number (if in doubt,
+`Rn_pub.vxx.py` (renamed from `Rn_pubdocx.vxx.py` at v12; .md journal files accepted from v13; from v14 their image links are auto-repaired (escaped brackets unescaped, baseurl prefix added, unsafe URL chars percent-encoded, any backslash-escaping removed (v15/v16); site-relative image links in .md also become TOC/PostPage thumbnails (v17); already percent-encoded image URLs are no longer double-encoded (v18); the deprecated `Rn+` prefix is never emitted and out-of-range story years warn (v19); folder mode (v20): pick a whole chapter folder `yyyy.mmdd-hhmm - Title/` and every letter inside is published — sidecars `<stamp>.teaser.txt` / `<stamp>.synopsis.txt` / `<stamp>.alts.txt` in the folder are used (letter-basename form still works), loose image files are staged into `resources/` KEEPING their hand-versioned names (no auto-bumping, v21); canvas-sanitized slug filenames auto-converted to protocol (v22); a front matter block already in a source .md is stripped (v23); images referenced but not in the folder are pulled from the clone's resources//assets/img/ (v24). v25 keeps one visible chapter title by removing leading duplicates and preserving unique subtitles as italic prose. If both .md and .docx share a stamp+title the .md wins — every new iteration increments the version number (if in doubt,
 increment it). Optional sidecar files next to each .docx — `<name>.teaser.txt`,
 `<name>.synopsis.txt`, and `<name>.alts.txt` (one alt-text line per image, in document
 order) — are written into the post's front matter / image alt attributes. It opens the
@@ -146,12 +147,12 @@ skipped. For each valid file the script:
    optimized for the web (photos become JPEG quality 85, max side 1600px — typically ~10x
    smaller than a raw PNG; a fully opaque alpha channel is dropped first, so RGBA PNG
    photos also become JPEGs; real transparency is kept as optimized PNG),
-3. if the docx has no Title/Heading-styled line, inserts the chapter title (from the
-   filename) as an H1 at the very top of the story text, so every PostPage opens with a
-   visible chapter title; otherwise warns in the log when Pillow is missing (images
-   stored unoptimized), when a docx has more than 4 images (planned max per PostPage),
-   and when overwriting an existing post (the permalink is kept stable on overwrite;
-   a different docx with the same title gets the `-hhmm` suffix),
+3. removes a leading duplicate chapter title or StoryDate/title line and preserves any
+   unique subtitle as italic prose (v25); the filename supplies the single visible title
+   in the sticky header. Also warns in the log when Pillow is missing (images stored
+   unoptimized), when a docx has more than 4 images (planned max per PostPage), and when
+   overwriting an existing post (the permalink is kept stable on overwrite; a different
+   docx with the same title gets the `-hhmm` suffix),
 4. resolves the Site folder to the repo ROOT automatically (if pointed at a subfolder
    like `_journal`, it walks up to the folder containing `_config.yml` and says so),
    logs everything in its window; the optional [Commit && push] button runs
@@ -170,5 +171,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.145`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.146`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
