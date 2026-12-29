@@ -33,10 +33,11 @@ expected). © 2026 by AtaraxiA — all rights reserved.
 - `/toc.html` — **Table of Contents**: a scrollable table (12px font) generated from the
   `_journal/` collection. Each row starts with a 50×50 thumbnail of the page's first image, then a wide
   Title column whose link text begins with the storydate, plus its full teaser. Each teaser ends with
-  `Post date` and the UTC postdate in the same font and color (v03.143); posts without teasers
+  `Post date` and the UTC postdate in the same font, with orange date text (v03.144); posts without teasers
   do not gain a separate date line. The separate StoryDate and PostDate columns are removed. The
   [Diary Date] and [Posted Date] buttons toggle their sort directions, and the choice is remembered in
-  a cookie (default: Diary Date, newest first). A Search TOC box filters titles, diary dates, post dates,
+  a cookie (default: Diary Date, newest first). The sort-and-search row sits above the table at the same
+  left margin as Last Read (v03.144). A Search TOC box filters titles, diary dates, post dates,
   and teasers; Clear or Escape resets it, and a no-match message appears when needed. It does not search
   full PostPage text. If a "last read" cookie exists, a highlighted [Last Read] link appears above the
   table. On phones (<=700px, v03.96) the table grows with the page (single scroll, no inner scroll box),
@@ -169,5 +170,5 @@ remembers the path in `RNcom_publish_docx.config.txt` next to the script.
 ## Version
 
 The site calls itself **RNcom** and shows its version in the footer of every
-page (`rncom_version` in `_config.yml`, currently `v03.143`). Bump the second number with
+page (`rncom_version` in `_config.yml`, currently `v03.144`). Bump the second number with
 every group of changes, so you can always see at a glance which build is live.
