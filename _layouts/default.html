@@ -28,6 +28,8 @@
 <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }} - RSS feed" href="{{ site.url }}/feed.xml"/>
 <title>{% if page.title %}{{ page.title }} &mdash; {% endif %}{{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.rncom_version }}"/>
+{% if page.search %}<link rel="stylesheet" href="{{ '/pagefind/pagefind-ui.css' | relative_url }}"/>
+<link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}?v={{ site.rncom_version }}"/>{% endif %}
 <script type="application/ld+json">
 {% if page.storydate %}{
   "@context": "https://schema.org",
@@ -44,6 +46,8 @@
   "url": "{{ site.url }}{{ page.url }}"
 }{% endif %}
 </script>
+{% if page.search %}<script defer src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/search.js' | relative_url }}?v={{ site.rncom_version }}"></script>{% endif %}
 </head>
 <body>
 {% unless page.layout == 'title' %}
@@ -53,6 +57,7 @@
       <a class="banner-logo-link" href="{{ '/title.html' | relative_url }}" title="go to Journal Title Page"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="RUBBERNAUT logo"/></a>
       <a class="banner-home" href="{{ '/toc.html' | relative_url }}" title="Go to Journal Table of Contents"><span class="banner-title"><span class="bt-full">{{ site.title }}</span><span class="bt-short">RUBBERNAUT</span></span> <span class="banner-toc-suffix">[TOC]</span></a>
       <a class="banner-toc-mini" href="{{ '/toc.html' | relative_url }}" title="Go to Journal Table of Contents">&#8249;TOC</a>
+      <a class="banner-search-link" href="{{ '/search.html' | relative_url }}" title="Search every letter in the journal">Search</a>
       <div class="hdr-tools">
         <a class="lib-link tip" data-tip="go to Library index" href="{{ '/' | relative_url }}" title="go to Library index">LIB</a>
       </div>

@@ -1,0 +1,82 @@
+.journal-search {
+  --pagefind-ui-primary: #f90;
+  --pagefind-ui-text: #fff;
+  --pagefind-ui-background: #111;
+  --pagefind-ui-border: #555;
+  --pagefind-ui-tag: #222;
+  --pagefind-ui-border-radius: 4px;
+  --pagefind-ui-font: Verdana, Tahoma, "Segoe UI", Arial, sans-serif;
+  --pagefind-ui-scale: 0.9;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+body.theme-light .journal-search {
+  --pagefind-ui-primary: #a85b00;
+  --pagefind-ui-text: #222;
+  --pagefind-ui-background: #fff;
+  --pagefind-ui-border: #999;
+  --pagefind-ui-tag: #eee;
+}
+
+.journal-search .pagefind-ui__search-input.pagefind-ui__search-input {
+  font-size: 18px;
+}
+
+.journal-search .pagefind-ui__results-area.pagefind-ui__results-area,
+.journal-search .pagefind-ui__result-inner.pagefind-ui__result-inner {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.journal-search .pagefind-ui__result-title.pagefind-ui__result-title {
+  max-width: 100%;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.journal-search .pagefind-ui__result-excerpt.pagefind-ui__result-excerpt {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.journal-search .pagefind-ui__message.pagefind-ui__message {
+  height: auto;
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+
+.journal-search .pagefind-ui__result-excerpt mark {
+  background: #f90;
+  color: #000;
+}
+
+body.theme-light .journal-search .pagefind-ui__result-excerpt mark {
+  background: #ffd54d;
+  color: #000;
+}
+
+.search-alternative {
+  margin-top: 1em;
+}
+
+@media (max-width: 700px) {
+  .journal-search {
+    --pagefind-ui-scale: 0.8;
+  }
+
+  .journal-search .pagefind-ui__search-input.pagefind-ui__search-input {
+    font-size: 16px;
+  }
+
+  .journal-search .pagefind-ui__result-title.pagefind-ui__result-title {
+    font-size: 18px;
+  }
+
+  .journal-search .pagefind-ui__result-excerpt.pagefind-ui__result-excerpt {
+    font-size: 14px;
+  }
+}
