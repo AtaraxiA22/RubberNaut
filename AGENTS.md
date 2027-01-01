@@ -57,7 +57,7 @@ important things to the repo.
   site pages + _journal, /robots.txt points to it. Submit the sitemap in Google Search Console.
 - SEO extras (v03.88): JSON-LD structured data on all layouts (WebSite on hub/title, BlogPosting on PostPages),
   /feed.xml RSS feed (head auto-discovery link), square aspect-ratio reserved on images (no layout jump).
-- Site version: the `rncom_version` setting in the site config (currently v03.146).
+- Site version: the `rncom_version` setting in the site config (currently v03.147).
   The stylesheet link on every page carries `?v={{ site.rncom_version }}` so browsers always fetch the
   fresh CSS after a version bump (no more stale-cache surprises like the v03.91 title layout, fixed in v03.92).
   Bump the second number by 1 for each group of changes, so the live build is always
@@ -94,10 +94,11 @@ important things to the repo.
   v03.101). IMAGE-PULL (v24, per Genie's zip-package workflow): a bare-filename image link whose file is
   not in the chapter folder is pulled from the clone's resources/ or assets/img/ (keeper JPGs), so a
   zip of texts+sidecars+manifest is the whole job when the images are already in the repo; brand-new
-  canvas images still get dropped into the chapter folder once. ARCHIVE CONVENTION (v03.106): superseded letters (e.g. the four 2016.0104 parts replaced by
-  Parts A/B) are git-mv'd to `archive/` at the repo root - committed (the vault, originals of record),
+  canvas images still get dropped into the chapter folder once. ARCHIVE CONVENTION (v03.106): superseded letters are git-mv'd to `archive/` at the repo root - committed (the vault, originals of record),
   excluded from the Jekyll build via `exclude: archive`, and their old permalinks get redirect stubs in
   `redirects/` (layout: redirect, redirect_to the replacement). Images stay in resources/ untouched.
+  The 2016.0104 consolidation (v03.147) archives Parts 1–4 and A/B; all six old permalinks redirect to
+  `/chapters/16-0104-the-bus-day-one/`.
   v03.101) - better yet, keep them outside the clone entirely (e.g. ~/chapters/).
 - **Teaser/synopsis roles (user-set @26.1224, v03.137):** `teaser` = ~20 words (15-25), shown as the
   italic top-of-page blurb and in the TOC. `synopsis` may run longer (~1000 chars) and supplies the page
