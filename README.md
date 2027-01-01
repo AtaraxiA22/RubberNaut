@@ -96,6 +96,21 @@ there is no separate TOC file to edit. (The folder is `_journal/`, not `_posts/`
 Jekyll only auto-collects date-prefixed filenames from `_posts/`; a collection accepts
 our `yyyy.mmdd-hhmm - Title` names as-is.)
 
+## Full-text search
+
+`/search.html` uses Pagefind 1.6.0 to search the text of published PostPages. Each result
+links to its chapter and shows a highlighted excerpt. Only the marked PostPage body is
+indexed, so the TOC, title page, search page, redirects, and manifesto are not included;
+the existing TOC filter still searches only titles, dates, and teasers. The search page
+has phone-safe wrapping, a 16px phone input, and light/dark theme styling.
+
+`.github/workflows/pages.yml` builds Jekyll and then runs Pagefind, so newly published
+letters are included after the next successful build. Branch and pull-request builds
+validate and upload an artifact without deploying. Only a push or manual dispatch on
+`main` runs the deploy job. GitHub Pages must use **GitHub Actions** as its source for
+that deploy job; the legacy Pages builder cannot run the required post-build Pagefind
+step.
+
 ## Page files
 
 Each journal page is one file in `_journal/` named:
