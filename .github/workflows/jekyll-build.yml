@@ -1,0 +1,25 @@
+name: Check Jekyll build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify the repaired page and images
+        run: |
+          test -s _site/chapters/16-0105-first-day-or-the-house-that-hands-out-merit-badges/index.html
+          test -s _site/resources/2016.0105-2131.jpg
+          test -s _site/resources/2016.0105-2132.jpg
