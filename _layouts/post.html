@@ -22,9 +22,9 @@ layout: default
     {% endfor %}
   </p>
   {% endif %}
-  <h2 class="post-h2 vh">{{ page.storydate }} &ndash; {{ page.title }}</h2>
+  <h2 class="post-h2 vh" data-pagefind-meta="title">{{ page.storydate }} &ndash; {{ page.title }}</h2>
   <p class="meta">Posted here: {{ page.postdate }} UTC</p>
-  <div class="body">{% if page.teaser %}<p class="teaser-p">{{ page.teaser }}</p>{% endif %}{{ content }}</div>
+  <div class="body" data-pagefind-body>{% if page.teaser %}<p class="teaser-p">{{ page.teaser }}</p>{% endif %}{{ content }}</div>
 </article>
 <script>
 (function () {

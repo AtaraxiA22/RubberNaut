@@ -1512,4 +1512,36 @@ footer.foot .foot-toc:hover {
   color: #f90;
 }
 
+.banner-search-link {
+  margin-left: auto;
+  padding-left: 0.6em;
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.banner-search-link:hover {
+  color: #f90;
+}
+
+body.theme-light .banner-search-link {
+  color: #00c;
+}
+
+body.theme-light .banner-search-link:hover {
+  color: #f90;
+}
+
+.hdr-tools {
+  margin-left: 0.45em;
+}
+
+@media (max-width: 700px) {
+  .banner-search-link {
+    padding-left: 0.4em;
+    font-size: 0.7em;
+  }
+}
 
